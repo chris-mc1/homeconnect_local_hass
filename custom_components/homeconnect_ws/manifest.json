@@ -4,6 +4,9 @@
   "after_dependencies": [
     "file_upload"
   ],
+  "categories": [
+    "appliances_cleaning"
+  ],
   "codeowners": [
     "@chris-mc1"
   ],
