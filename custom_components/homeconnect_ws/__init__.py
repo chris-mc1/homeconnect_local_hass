@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-import voluptuous as vol
+import probatio
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_DESCRIPTION
 from homeassistant.exceptions import ServiceValidationError
@@ -54,14 +54,14 @@ if TYPE_CHECKING:
 
 _LOGGER = logging.getLogger(__name__)
 
-CONFIG_SCHEMA = vol.Schema(
+CONFIG_SCHEMA = probatio.Schema(
     {
         DOMAIN: {
-            vol.Optional(CONF_DEV_OVERRIDE_HOST): str,
-            vol.Optional(CONF_DEV_OVERRIDE_PSK): str,
+            probatio.Optional(CONF_DEV_OVERRIDE_HOST): str,
+            probatio.Optional(CONF_DEV_OVERRIDE_PSK): str,
         }
     },
-    extra=vol.ALLOW_EXTRA,
+    extra=probatio.ALLOW_EXTRA,
 )
 
 

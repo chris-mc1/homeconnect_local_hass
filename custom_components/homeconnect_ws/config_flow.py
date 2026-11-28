@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING, Any, TypedDict
 from zipfile import ZipFile
 
 import homeassistant.helpers.config_validation as cv
-import voluptuous as vol
+import probatio
 from homeassistant.components.file_upload import process_uploaded_file
 from homeassistant.config_entries import SOURCE_IGNORE, ConfigFlow
 from homeassistant.const import (
@@ -61,14 +61,14 @@ if TYPE_CHECKING:
 
 _LOGGER = logging.getLogger(__name__)
 
-CONFIG_FILE_SCHEMA = vol.Schema(
+CONFIG_FILE_SCHEMA = probatio.Schema(
     {
-        vol.Required(CONF_FILE): FileSelector(config=FileSelectorConfig(accept=".zip")),
+        probatio.Required(CONF_FILE): FileSelector(config=FileSelectorConfig(accept=".zip")),
     }
 )
-CONFIG_HOST_SCHEMA = vol.Schema(
+CONFIG_HOST_SCHEMA = probatio.Schema(
     {
-        vol.Required(CONF_HOST): cv.string,
+        probatio.Required(CONF_HOST): cv.string,
     }
 )
 
@@ -235,9 +235,9 @@ class HomeConnectConfigFlow(ConfigFlow, domain=DOMAIN):
             await self.async_set_unique_id(appliance_options[0]["value"])
             return await self.async_step_set_data()
         _LOGGER.debug("Found %s Appliances not setup", len(appliance_options))
-        schema = vol.Schema(
+        schema = probatio.Schema(
             {
-                vol.Required(CONF_DEVICE): SelectSelector(
+                probatio.Required(CONF_DEVICE): SelectSelector(
                     SelectSelectorConfig(options=appliance_options, sort=True)
                 )
             }
