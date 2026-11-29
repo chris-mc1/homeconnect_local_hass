@@ -1070,7 +1070,7 @@ wheels = [
 
 [[package]]
 name = "homeconnect-websocket"
-version = "1.5.5"
+version = "1.5.6"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
@@ -1078,9 +1078,9 @@ dependencies = [
     { name = "pycryptodome" },
     { name = "xmltodict" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/9c/0c/295800e6f9b727ccf9833b8372244e1ef1da3f5e29c4623f20adcdcc0789/homeconnect_websocket-1.5.5.tar.gz", hash = "sha256:90a4f591637887dd9fbc8209580c8a061e352a4cfc307fb98509638196e6ef7f", size = 34075, upload-time = "2026-10-19T19:31:40.903Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e3/79/a3a909a897935619c076609a3d0bf6a046bcc8f08a512572d943279570a2/homeconnect_websocket-1.5.6.tar.gz", hash = "sha256:43469d6b0de224f077ef39044c0edf770a47885d390f6a2d2cf49d4347bf9946", size = 34679, upload-time = "2026-11-26T12:09:39.999Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/89/4f/2017bc1b3bb7f3039c90b03eb7f532e94573c8a0d21d1ffd2bd4a3393a28/homeconnect_websocket-1.5.5-py3-none-any.whl", hash = "sha256:b4b01bd12a1fb003c8ff3dbab48f0cb823c6c59c058c782a5a1f63170f6776fc", size = 30800, upload-time = "2026-10-19T19:31:39.377Z" },
+    { url = "https://files.pythonhosted.org/packages/c5/b9/d1f2c2c53d6e6a63079e7392a5f08dd8bdb314fe453e04322b0b6e408196/homeconnect_websocket-1.5.6-py3-none-any.whl", hash = "sha256:54adcc86e0f825fc67a5279725ef44ea8db3106e60cd336f75b33edc26bd956e", size = 32159, upload-time = "2026-11-26T12:09:38.725Z" },
 ]
 
 [[package]]
@@ -1107,7 +1107,7 @@ test = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "homeconnect-websocket", specifier = "==1.5.5" }]
+requires-dist = [{ name = "homeconnect-websocket", specifier = "==1.5.6" }]
 
 [package.metadata.requires-dev]
 dev = [
