@@ -306,6 +306,8 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             key="sensor_program_progress",
             entity="BSH.Common.Option.ProgramProgress",
             native_unit_of_measurement=PERCENTAGE,
+            # While a delayed start waits, the appliance counts the wait in it
+            zero_while_delayed_start=True,
         ),
         HCSensorEntityDescription(
             key="sensor_water_forecast",

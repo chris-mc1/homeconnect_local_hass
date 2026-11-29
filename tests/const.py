@@ -159,6 +159,12 @@ ENTITY_DESCRIPTIONS: _EntityDescriptionsType = {
     "sensor": [
         HCSensorEntityDescription(key="Test.Sensor", name="Sensor", entity="Test.Sensor"),
         HCSensorEntityDescription(
+            key="Test.Progress",
+            name="Progress",
+            entity="Test.Sensor",
+            zero_while_delayed_start=True,
+        ),
+        HCSensorEntityDescription(
             key="Test.Sensor.Enum",
             name="Sensor.Enum",
             entity="Test.Sensor.Enum",
@@ -244,6 +250,13 @@ DEVICE_DESCRIPTION = DeviceDescription(
             },
             available=True,
             access=Access.READ_WRITE,
+        ),
+        EntityDescription(
+            uid=150,
+            name="BSH.Common.Status.OperationState",
+            enumeration={"0": "Ready", "1": "DelayedStart", "2": "Run"},
+            available=True,
+            access=Access.READ,
         ),
         EntityDescription(
             uid=104,

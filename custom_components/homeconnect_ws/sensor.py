@@ -14,6 +14,8 @@ from .helpers import create_entities
 
 _LOGGER = logging.getLogger(__name__)
 
+OPERATION_STATE = "BSH.Common.Status.OperationState"
+
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
     from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -60,8 +62,17 @@ class HCSensor(HCEntity, SensorEntity):
             else:
                 self._attr_options = [str(value) for value in self._entity.enum.values()]
 
+        self._operation_state = None
+        if entity_description.zero_while_delayed_start:
+            self._operation_state = runtime_data.appliance.entities.get(OPERATION_STATE)
+            if self._operation_state is not None:
+                # Updated when the operation state changes too
+                self._entities.append(self._operation_state)
+
     @property
     def native_value(self) -> int | float | str:
+        if self._operation_state is not None and self._operation_state.value == "DelayedStart":
+            return 0
         if self._entity.value is None:
             return None
         if self._entity.enum and self.entity_description.has_state_translation:
