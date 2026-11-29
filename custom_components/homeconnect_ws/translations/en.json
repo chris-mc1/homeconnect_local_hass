@@ -218,6 +218,9 @@
       },
       "switch_hob_energy_consumption_indication": {
         "name": "Energy Consumption indication"
+      },
+      "switch_laundry_washer_dryer_wrinkle_guard_boost": {
+        "name": "Wrinkle guard boost"
       }
     },
     "binary_sensor": {
@@ -3482,6 +3485,43 @@
         "state": {
           "turnofflight": "Turn off",
           "keeplighton": "Keep on"
+        }
+      },
+      "select_laundry_washer_dryer_program_mode": {
+        "name": "Program mode",
+        "state": {
+          "washing": "Washing",
+          "washinganddrying": "Washing and drying",
+          "drying": "Drying"
+        }
+      },
+      "select_laundry_washer_dryer_activity_after_washing": {
+        "name": "Activity after washing",
+        "state": {
+          "programoverview": "Program overview",
+          "continuedrying": "Continue drying",
+          "drumdry": "Drum dry"
+        }
+      },
+      "select_laundry_washer_dryer_refresh_intensity": {
+        "name": "Refresh intensity",
+        "state": {
+          "light": "Light",
+          "normal": "Normal",
+          "intensive": "Intensive"
+        }
+      },
+      "select_laundry_washer_dryer_refresh_textile_type": {
+        "name": "Refresh textile type",
+        "state": {
+          "cotton": "Cotton",
+          "down": "Down",
+          "suit": "Suit",
+          "cashmere": "Cashmere",
+          "shirt": "Shirt",
+          "silk": "Silk",
+          "waterproof": "Waterproof",
+          "woolcoat": "Wool coat"
         }
       }
     },

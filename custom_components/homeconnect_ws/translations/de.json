@@ -208,6 +208,9 @@
       },
       "switch_extra_rinse": {
         "name": "Extra Spülen"
+      },
+      "switch_laundry_washer_dryer_wrinkle_guard_boost": {
+        "name": "Knitterschutz Boost"
       }
     },
     "binary_sensor": {
@@ -2521,6 +2524,43 @@
           "none": "Keine",
           "basiccarbonfilter": "Standard-Kohlefilter",
           "regenerativecarbonfilter": "Regenerierbarer Kohlefilter"
+        }
+      },
+      "select_laundry_washer_dryer_program_mode": {
+        "name": "Programmmodus",
+        "state": {
+          "washing": "Waschen",
+          "washinganddrying": "Waschen und Trocknen",
+          "drying": "Trocknen"
+        }
+      },
+      "select_laundry_washer_dryer_activity_after_washing": {
+        "name": "Aktivität nach dem Waschen",
+        "state": {
+          "programoverview": "Programmübersicht",
+          "continuedrying": "Weiter trocknen",
+          "drumdry": "Trommel trocknen"
+        }
+      },
+      "select_laundry_washer_dryer_refresh_intensity": {
+        "name": "Auffrischungsintensität",
+        "state": {
+          "light": "Leicht",
+          "normal": "Normal",
+          "intensive": "Intensiv"
+        }
+      },
+      "select_laundry_washer_dryer_refresh_textile_type": {
+        "name": "Auffrischen Textilart",
+        "state": {
+          "cotton": "Baumwolle",
+          "down": "Daunen",
+          "suit": "Anzug",
+          "cashmere": "Kaschmir",
+          "shirt": "Hemd",
+          "silk": "Seide",
+          "waterproof": "Wasserdicht",
+          "woolcoat": "Wollmantel"
         }
       }
     },
