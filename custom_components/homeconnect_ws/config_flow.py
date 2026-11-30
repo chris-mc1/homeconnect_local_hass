@@ -6,7 +6,7 @@ import json
 import logging
 import random
 import re
-from asyncio import Event, wait_for
+from asyncio import Event, open_connection, wait_for
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, TypedDict
 from zipfile import ZipFile
@@ -367,6 +367,32 @@ class HomeConnectConfigFlow(ConfigFlow, domain=DOMAIN):
             return self.async_abort(reason="invalid_profile_file")
 
         return await self.async_step_test_connection()
+
+    async def async_step_reconfigure(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Change the Appliance Host / IP-Address of an existing entry."""
+        entry = self._get_reconfigure_entry()
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            host = user_input[CONF_HOST].strip()
+            port = 443 if entry.data.get(CONF_MODE) == "TLS" else 80
+            try:
+                _reader, writer = await wait_for(open_connection(host, port), timeout=10)
+                writer.close()
+                await writer.wait_closed()
+            except (OSError, TimeoutError) as ex:
+                _LOGGER.debug("Reconfigure: can't reach %s:%s: %s", host, port, ex)
+                errors["base"] = "cannot_connect"
+            else:
+                # manual host: zeroconf discovery must not overwrite it again
+                return self.async_update_reload_and_abort(
+                    entry, data_updates={CONF_HOST: host, CONF_MANUAL_HOST: True}
+                )
+        schema = self.add_suggested_values_to_schema(
+            CONFIG_HOST_SCHEMA, {CONF_HOST: entry.data[CONF_HOST]}
+        )
+        return self.async_show_form(step_id="reconfigure", data_schema=schema, errors=errors)
 
     async def async_step_zeroconf(self, discovery_info: ZeroconfServiceInfo) -> FlowResult:
         try:

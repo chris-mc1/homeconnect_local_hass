@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import time
 from typing import TYPE_CHECKING
@@ -18,7 +19,13 @@ from homeconnect_websocket import (
     HomeAppliance,
 )
 
-from .const import CONF_AES_IV, CONF_PSK, MAX_RECONECT_TIME
+from .const import (
+    CONF_AES_IV,
+    CONF_PSK,
+    CONNECT_RETRY_DELAY_MAX,
+    CONNECT_RETRY_DELAY_MIN,
+    MAX_RECONECT_TIME,
+)
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -76,6 +83,7 @@ class HomeConnectCoordinator(DataUpdateCoordinator):
     async def _connect(self) -> None:
         self.logger.debug("Connecting to %s", self.appliance.info.get("vib"))
         first_failure = True
+        retry_delay = CONNECT_RETRY_DELAY_MIN
         while self._connecting:
             try:
                 await self.appliance.connect()
@@ -100,6 +108,12 @@ class HomeConnectCoordinator(DataUpdateCoordinator):
                 await self.appliance.close()
                 msg = f"Can't connect to {self.config_entry.data[CONF_HOST]}"
                 self.logger.exception(msg)
+            # Wait before the next attempt. Without this, a connect() that fails immediately
+            # (e.g. "Network is unreachable") never yields to the event loop and blocks
+            # Home Assistant.
+            if self._connecting:
+                await asyncio.sleep(retry_delay)
+                retry_delay = min(retry_delay * 2, CONNECT_RETRY_DELAY_MAX)
 
     async def _async_update_data(self) -> None:
         return None
