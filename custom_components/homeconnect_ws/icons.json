@@ -16,6 +16,9 @@
             "switch_vario_speed_plus": {
                 "default": "mdi:timer-play-outline"
             },
+            "switch_vario_speed": {
+                "default": "mdi:timer-play-outline"
+            },
             "switch_silence_on_demand": {
                 "default": "mdi:volume-off"
             },
