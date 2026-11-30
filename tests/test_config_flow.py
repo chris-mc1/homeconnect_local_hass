@@ -739,3 +739,60 @@ async def test_process_profile(
     }
 
     mock_process_uploaded_file.assert_called_with(hass, UPLOADED_FILE)
+
+
+async def test_reconfigure_host(
+    hass: HomeAssistant,
+    monkeypatch: pytest.MonkeyPatch,
+    mock_setup_entry: AsyncMock,
+) -> None:
+    """Test changing the host of an existing entry."""
+    mock_config = MockConfigEntry(
+        domain=DOMAIN,
+        data={**MOCK_CONFIG_DATA, "mode": "TLS"},
+        unique_id=MOCK_TLS_DEVICE_ID,
+    )
+    mock_config.add_to_hass(hass)
+
+    writer = MagicMock()
+    writer.wait_closed = AsyncMock()
+    open_connection = AsyncMock(return_value=(MagicMock(), writer))
+    monkeypatch.setattr(config_flow, "open_connection", open_connection)
+
+    result = await mock_config.start_reconfigure_flow(hass)
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "reconfigure"
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_HOST: " washer.local "}
+    )
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "reconfigure_successful"
+    open_connection.assert_awaited_once_with("washer.local", 443)
+    assert mock_config.data[CONF_HOST] == "washer.local"
+    assert mock_config.data[CONF_MANUAL_HOST] is True
+
+
+async def test_reconfigure_host_unreachable(
+    hass: HomeAssistant,
+    monkeypatch: pytest.MonkeyPatch,
+    mock_setup_entry: AsyncMock,
+) -> None:
+    """Test reconfigure with an unreachable host keeps the old one."""
+    mock_config = MockConfigEntry(
+        domain=DOMAIN,
+        data=MOCK_CONFIG_DATA,
+        unique_id=MOCK_AES_DEVICE_ID,
+    )
+    mock_config.add_to_hass(hass)
+    open_connection = AsyncMock(side_effect=OSError("Network is unreachable"))
+    monkeypatch.setattr(config_flow, "open_connection", open_connection)
+
+    result = await mock_config.start_reconfigure_flow(hass)
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_HOST: "5.6.7.8"}
+    )
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"] == {"base": "cannot_connect"}
+    open_connection.assert_awaited_once_with("5.6.7.8", 80)
+    assert mock_config.data[CONF_HOST] == "1.2.3.4"
