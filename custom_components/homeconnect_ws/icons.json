@@ -135,6 +135,18 @@
                     "on": "mdi:snowflake-check"
                 }
             },
+            "binary_sensor_ice_hopper_presence": {
+                "default": "mdi:tray",
+                "state": {
+                    "off": "mdi:tray-remove"
+                }
+            },
+            "binary_sensor_empty_ice_hopper": {
+                "default": "mdi:snowflake",
+                "state": {
+                    "on": "mdi:snowflake-off"
+                }
+            },
             "binary_sensor_ice_expired": {
                 "default": "mdi:snowflake",
                 "state": {
