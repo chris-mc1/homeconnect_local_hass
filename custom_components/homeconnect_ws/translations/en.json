@@ -438,6 +438,9 @@
       "binary_sensor_ice_hopper_full": {
         "name": "Ice hopper full"
       },
+      "binary_sensor_ice_hopper_presence": {
+        "name": "Ice hopper in place"
+      },
       "binary_sensor_ice_expired": {
         "name": "Ice expired"
       },
