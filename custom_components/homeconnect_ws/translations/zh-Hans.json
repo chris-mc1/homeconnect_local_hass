@@ -2,35 +2,36 @@
   "config": {
     "step": {
       "upload": {
-        "title": "Add new Home Connect Appliances",
-        "description": "Upload your Profile file",
+        "title": "添加 Home Connect 家电",
+        "description": "上传设备配置文件",
         "data": {
-          "file": "Profile file"
+          "file": "设备配置文件"
         }
       },
       "device_select": {
-        "title": "Select your Appliance",
-        "description": "Select the Appliance you want to setup"
+        "title": "选择家电",
+        "description": "选择要设置的家电"
       },
       "host": {
-        "title": "Enter Hostname",
-        "description": "Try manually entering your Appliance Hostname or IP-Address",
+        "title": "输入主机名",
+        "description": "尝试手动输入家电的主机名或 IP 地址",
         "data": {
-          "host": "Host / IP-Address"
+          "host": "主机名或 IP 地址"
         }
       }
     },
     "error": {
-      "cannot_connect": "Connection to Appliance failed",
-      "already_configured": "This Appliance is already configured"
+      "cannot_connect": "无法连接到家电",
+      "already_configured": "此家电已配置"
     },
     "abort": {
-      "auth_failed": "Authentication failed",
-      "reauth_successful": "Re-authentication successful",
-      "invalid_profile_file": "Profile File is invalid",
-      "profile_file_parser_error": "Profile File is invalid: {error}",
-      "appliance_not_in_profile_file": "Profile File dose not contain profile for this Appliance",
-      "all_setup": "All Appliances in this Profile File are already setup"
+      "auth_failed": "身份验证失败",
+      "reauth_successful": "重新验证成功",
+      "invalid_profile_file": "设备配置文件无效",
+      "profile_file_parser_error": "设备配置文件无效：{error}",
+      "appliance_not_in_profile_file": "配置文件中没有此家电的配置",
+      "all_setup": "此配置文件中的所有家电均已设置",
+      "failed_to_write_profile_file": "无法保存设备配置文件"
     }
   },
   "entity": {
