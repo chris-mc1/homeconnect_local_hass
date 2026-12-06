@@ -3611,7 +3611,7 @@
   "services": {
     "start_program": {
       "name": "Start Program",
-      "description": "Start the selected Program",
+      "description": "Start a Program on the Appliance",
       "fields": {
         "device_id": {
           "name": "Appliance",
@@ -3624,6 +3624,18 @@
         "finish_in": {
           "name": "Finish in",
           "description": "Time the Program should be finished in"
+        },
+        "program": {
+          "name": "Program",
+          "description": "Start this Program directly instead of the selected Program, e.g. Cooking.Common.Program.Hood.Venting"
+        },
+        "options": {
+          "name": "Options",
+          "description": "Program option values by option name, e.g. Cooking.Common.Option.Hood.VentingLevel: 3"
+        },
+        "select_only": {
+          "name": "Select only",
+          "description": "Only select the given Program instead of starting it. Needs Program. Use it for Programs that the Appliance refuses to start directly, e.g. BSH.Common.Program.GuidedProgram on a Cookit, where the Appliance still has to confirm the start"
         }
       }
     },
@@ -3658,6 +3670,15 @@
     },
     "no_program_selected": {
       "message": "No Program selected"
+    },
+    "option_not_available": {
+      "message": "Option is not available on this Appliance"
+    },
+    "program_not_available": {
+      "message": "Program is not available on this Appliance"
+    },
+    "select_only_without_program": {
+      "message": "Select only needs a Program to select"
     },
     "auth_failed": {
       "message": "Authentication failed {host}"

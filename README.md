@@ -34,6 +34,53 @@ To use this integration, you must first create a Home Connect account and connec
 - Select Appliance: Select the Appliance you want to setup
 - Host / IP-Address: Manually enter your Appliance Hostname or IP-Address
 
+## Actions
+
+### `homeconnect_ws.start_program`
+
+Starts a Program on the Appliance.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `device_id` | yes | The Appliance to start the Program on |
+| `start_in` | no | Delay the Program start |
+| `finish_in` | no | Time the Program should be finished in |
+| `program` | no | Name of the Program to start, as shown by the *Selected Program* entity. Without this field, the currently selected Program is started |
+| `options` | no | Program option values by option name, eg. `Cooking.Common.Option.Hood.VentingLevel: 3` |
+| `select_only` | no | Only select the given Program, don't start it. Requires `program` |
+
+A named `program` is started with only the given `options`, the already selected Program is started with its whole option set.
+
+Some Appliances refuse to start certain Programs directly, eg. a Cookit expects `BSH.Common.Program.GuidedProgram` to be selected and the start to be confirmed on the Appliance. For those, set `select_only: true` and start the Program on the Appliance.
+
+```yaml
+action: homeconnect_ws.start_program
+data:
+  device_id: 6c3d4b4e0e0b4c0eb87b0e0e0e0e0e0e
+  program: BSH.Common.Program.GuidedProgram
+  options:
+    BSH.Common.Option.SourceId: 0f1d1043-2086-4696-a654-e1d300b6ad80
+  select_only: true
+```
+
+### `homeconnect_ws.set_start_in`
+
+Sets the start delay of the selected Program.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `device_id` | yes | The Appliance to set the start delay on |
+| `start_in` | yes | The start delay |
+
+### `homeconnect_ws.set_finish_in`
+
+Sets the time the selected Program should be finished in.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `device_id` | yes | The Appliance to set the finish time on |
+| `finish_in` | yes | The time the Program should be finished in |
+
 ## Remove integration
 
 This integration follows standard integration removal, no extra steps are required.
