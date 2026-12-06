@@ -78,6 +78,54 @@ async def test_start_program_named_without_options(
     )
 
 
+async def test_start_program_select_only(
+    hass: HomeAssistant,
+    mock_appliance: MockAppliance,
+    patch_entity_description: None,
+) -> None:
+    """Test selecting a named program writes to SelectedProgram instead of starting it."""
+    device_id = await _setup_device(hass)
+
+    await hass.services.async_call(
+        DOMAIN,
+        "start_program",
+        {
+            "device_id": device_id,
+            "program": "Test.Program.Program1",
+            "options": {"Test.Option1": 3},
+            "select_only": True,
+        },
+        blocking=True,
+    )
+
+    mock_appliance.session.send_sync.assert_awaited_once()
+    message = mock_appliance.session.send_sync.await_args_list[0].args[0]
+    assert message.resource == "/ro/selectedProgram"
+    assert message.data["program"] == 500
+    # which options are sent along a select depends on the fullOptionSet flag of the
+    # SelectedProgram root, so only the given option is checked here
+    assert {"uid": 401, "value": 3} in message.data["options"]
+
+
+async def test_start_program_select_only_without_program(
+    hass: HomeAssistant,
+    mock_appliance: MockAppliance,
+    patch_entity_description: None,
+) -> None:
+    """Test select only without a program raises."""
+    device_id = await _setup_device(hass)
+
+    with pytest.raises(ServiceValidationError) as exc_info:
+        await hass.services.async_call(
+            DOMAIN,
+            "start_program",
+            {"device_id": device_id, "select_only": True},
+            blocking=True,
+        )
+    assert exc_info.value.translation_key == "select_only_without_program"
+    mock_appliance.session.send_sync.assert_not_awaited()
+
+
 async def test_start_program_unknown_program(
     hass: HomeAssistant,
     mock_appliance: MockAppliance,

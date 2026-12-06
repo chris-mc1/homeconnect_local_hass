@@ -21,6 +21,10 @@ start_program:
       required: false
       selector:
         object:
+    select_only:
+      required: false
+      selector:
+        boolean:
 
 set_start_in:
   fields:
