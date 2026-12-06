@@ -3611,7 +3611,7 @@
   "services": {
     "start_program": {
       "name": "Start Program",
-      "description": "Start the selected Program",
+      "description": "Start a Program on the Appliance",
       "fields": {
         "device_id": {
           "name": "Appliance",

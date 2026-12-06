@@ -8,6 +8,7 @@ import pytest
 from custom_components.homeconnect_ws.const import DOMAIN
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import device_registry as dr
+from homeconnect_websocket.errors import CodeResponsError
 from homeconnect_websocket.message import Action, Message
 
 from . import setup_config_entry
@@ -76,6 +77,33 @@ async def test_start_program_named_without_options(
             data={"program": 500, "options": []},
         )
     )
+
+
+async def test_start_program_selected_program(
+    hass: HomeAssistant,
+    mock_appliance: MockAppliance,
+    patch_entity_description: None,
+) -> None:
+    """Test starting without a program starts the selected Program with its option set."""
+    device_id = await _setup_device(hass)
+    await mock_appliance.entities["Test.SelectedProgram"].update({"value": 500})
+    await mock_appliance.entities["Test.Option1"].update({"value": 7})
+
+    await hass.services.async_call(
+        DOMAIN,
+        "start_program",
+        {"device_id": device_id},
+        blocking=True,
+    )
+
+    mock_appliance.session.send_sync.assert_awaited_once()
+    message = mock_appliance.session.send_sync.await_args_list[0].args[0]
+    assert message.resource == "/ro/activeProgram"
+    assert message.data["program"] == 500
+    # unlike a named Program, the selected Program is started with its whole option set,
+    # as fullOptionSet is not set to false on the roots of this test Appliance
+    assert {"uid": 401, "value": 7} in message.data["options"]
+    assert {option["uid"] for option in message.data["options"]} == {401, 402}
 
 
 async def test_start_program_select_only(
@@ -166,3 +194,72 @@ async def test_start_program_unknown_option(
         )
     assert exc_info.value.translation_key == "option_not_available"
     mock_appliance.session.send_sync.assert_not_awaited()
+
+
+async def test_start_program_no_program_selected(
+    hass: HomeAssistant,
+    mock_appliance: MockAppliance,
+    patch_entity_description: None,
+) -> None:
+    """Test starting without a program while nothing is selected raises."""
+    device_id = await _setup_device(hass)
+
+    with pytest.raises(ServiceValidationError) as exc_info:
+        await hass.services.async_call(
+            DOMAIN,
+            "start_program",
+            {"device_id": device_id},
+            blocking=True,
+        )
+    assert exc_info.value.translation_key == "no_program_selected"
+    mock_appliance.session.send_sync.assert_not_awaited()
+
+
+async def test_start_program_appliance_error(
+    hass: HomeAssistant,
+    mock_appliance: MockAppliance,
+    patch_entity_description: None,
+) -> None:
+    """Test an error response to a Program start is reported."""
+    device_id = await _setup_device(hass)
+    mock_appliance.session.send_sync.side_effect = CodeResponsError(512, "/ro/activeProgram")
+
+    with pytest.raises(ServiceValidationError) as exc_info:
+        await hass.services.async_call(
+            DOMAIN,
+            "start_program",
+            {"device_id": device_id, "program": "Test.Program.Program1"},
+            blocking=True,
+        )
+    assert exc_info.value.translation_key == "start_program_error"
+    assert exc_info.value.translation_placeholders == {
+        "code": 512,
+        "resource": "/ro/activeProgram",
+    }
+
+
+async def test_start_program_select_only_appliance_error(
+    hass: HomeAssistant,
+    mock_appliance: MockAppliance,
+    patch_entity_description: None,
+) -> None:
+    """Test an error response to a Program select is reported."""
+    device_id = await _setup_device(hass)
+    mock_appliance.session.send_sync.side_effect = CodeResponsError(510, "/ro/selectedProgram")
+
+    with pytest.raises(ServiceValidationError) as exc_info:
+        await hass.services.async_call(
+            DOMAIN,
+            "start_program",
+            {
+                "device_id": device_id,
+                "program": "Test.Program.Program1",
+                "select_only": True,
+            },
+            blocking=True,
+        )
+    assert exc_info.value.translation_key == "start_program_error"
+    assert exc_info.value.translation_placeholders == {
+        "code": 510,
+        "resource": "/ro/selectedProgram",
+    }
