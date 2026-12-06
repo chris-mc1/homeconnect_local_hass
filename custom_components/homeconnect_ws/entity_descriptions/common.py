@@ -19,7 +19,9 @@ from homeassistant.const import (
     PERCENTAGE,
     SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
     EntityCategory,
+    UnitOfEnergy,
     UnitOfTime,
+    UnitOfVolume,
 )
 from homeconnect_websocket.entities import Execution
 
@@ -403,6 +405,21 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             native_unit_of_measurement=SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
             entity_category=EntityCategory.DIAGNOSTIC,
             entity_registry_enabled_default=False,
+        ),
+        HCSensorEntityDescription(
+            key="sensor_energy_consumed",
+            entity="BSH.Common.Status.Program.All.Energy.Consumed",
+            device_class=SensorDeviceClass.ENERGY,
+            native_unit_of_measurement=UnitOfEnergy.WATT_HOUR,
+            suggested_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
+            state_class=SensorStateClass.TOTAL_INCREASING,
+        ),
+        HCSensorEntityDescription(
+            key="sensor_water_consumed",
+            entity="BSH.Common.Status.Program.All.Water.Consumed",
+            device_class=SensorDeviceClass.WATER,
+            native_unit_of_measurement=UnitOfVolume.MILLILITERS,
+            state_class=SensorStateClass.TOTAL_INCREASING,
         ),
         generate_door_state,
     ],

@@ -240,9 +240,6 @@
                     "ajar": "mdi:door-open"
                 }
             },
-            "sensor_laundry_spin_speed": {
-                "default": "mdi:office-building-cog"
-            },
             "sensor_estimated_remaining_program_time": {
                 "default": "mdi:progress-clock"
             },
@@ -296,6 +293,15 @@
             },
             "sensor_coffeemaker_process_phase": {
                 "default": "mdi:state-machine"
+            },
+            "sensor_water_consumed": {
+                "default": "mdi:water"
+            },
+            "sensor_energy_consumed": {
+                "default": "mdi:lightning-bolt"
+            },
+            "sensor_laundry_peak_spin_speed": {
+                "default": "mdi:lightning-bolt"
             }
         },
         "select": {
