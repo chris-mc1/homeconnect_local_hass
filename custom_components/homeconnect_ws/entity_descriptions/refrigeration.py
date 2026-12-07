@@ -8,7 +8,7 @@ from homeassistant.components.binary_sensor import BinarySensorDeviceClass
 from homeassistant.components.number import NumberDeviceClass, NumberMode
 from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
 from homeassistant.components.switch import SwitchDeviceClass
-from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfTemperature
+from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfTemperature, UnitOfTime
 
 from .descriptions_definitions import (
     HCBinarySensorEntityDescription,
@@ -276,6 +276,11 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity="Refrigeration.Common.Command.Dispenser.WaterFilterReset",
             entity_category=EntityCategory.CONFIG,
         ),
+        HCButtonEntityDescription(
+            key="button_refrigerator_open_door",
+            entity="BSH.Common.Command.OpenDoor",
+            entity_registry_enabled_default=False,
+        ),
     ],
     "sensor": [
         HCSensorEntityDescription(
@@ -376,6 +381,24 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             mode=NumberMode.AUTO,
             step=1,
         ),
+        HCNumberEntityDescription(
+            key="number_door_assistant_timeout_freezer",
+            entity="Refrigeration.Common.Setting.Door.AssistantTimeoutFreezer",
+            native_unit_of_measurement=UnitOfTime.SECONDS,
+            device_class=NumberDeviceClass.DURATION,
+            entity_category=EntityCategory.CONFIG,
+            mode=NumberMode.AUTO,
+            step=1,
+        ),
+        HCNumberEntityDescription(
+            key="number_door_assistant_timeout_fridge",
+            entity="Refrigeration.Common.Setting.Door.AssistantTimeoutFridge",
+            native_unit_of_measurement=UnitOfTime.SECONDS,
+            device_class=NumberDeviceClass.DURATION,
+            entity_category=EntityCategory.CONFIG,
+            mode=NumberMode.AUTO,
+            step=1,
+        ),
         generate_internal_light_brightness,
     ],
     "switch": [
@@ -442,6 +465,12 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity_category=EntityCategory.CONFIG,
         ),
         HCSwitchEntityDescription(
+            key="switch_refrigerator_door_assistant_fridge",
+            entity="Refrigeration.Common.Setting.Door.AssistantFridge",
+            device_class=SwitchDeviceClass.SWITCH,
+            entity_category=EntityCategory.CONFIG,
+        ),
+        HCSwitchEntityDescription(
             key="switch_refrigeration_light_internal",
             entity="Refrigeration.Common.Setting.Light.Internal.Power",
             device_class=SwitchDeviceClass.SWITCH,
@@ -476,12 +505,28 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity="Refrigeration.Common.Setting.Door.AssistantTriggerFreezer",
             device_class=SensorDeviceClass.ENUM,
             has_state_translation=True,
+            entity_category=EntityCategory.CONFIG,
+        ),
+        HCSelectEntityDescription(
+            key="select_refrigerator_door_assistant_fridge_trigger",
+            entity="Refrigeration.Common.Setting.Door.AssistantTriggerFridge",
+            device_class=SensorDeviceClass.ENUM,
+            has_state_translation=True,
+            entity_category=EntityCategory.CONFIG,
         ),
         HCSelectEntityDescription(
             key="select_refrigerator_door_assistant_freezer_force",
             entity="Refrigeration.Common.Setting.Door.AssistantForceFreezer",
             device_class=SensorDeviceClass.ENUM,
             has_state_translation=True,
+            entity_category=EntityCategory.CONFIG,
+        ),
+        HCSelectEntityDescription(
+            key="select_refrigerator_door_assistant_fridge_force",
+            entity="Refrigeration.Common.Setting.Door.AssistantForceFridge",
+            device_class=SensorDeviceClass.ENUM,
+            has_state_translation=True,
+            entity_category=EntityCategory.CONFIG,
         ),
         HCSelectEntityDescription(
             key="select_chiller_common_preset",

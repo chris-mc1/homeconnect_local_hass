@@ -195,6 +195,9 @@
       "switch_refrigerator_door_assistant_freezer": {
         "name": "Freezer Door Assistant"
       },
+      "switch_refrigerator_door_assistant_fridge": {
+        "name": "Fridge Door Assistant"
+      },
       "switch_refrigeration_light_internal": {
         "name": "Internal Light"
       },
@@ -3433,6 +3436,22 @@
           "highforce": "High"
         }
       },
+      "select_refrigerator_door_assistant_fridge_trigger": {
+        "name": "Fridge Door Assistant trigger",
+        "state": {
+          "push": "Push",
+          "pull": "Pull",
+          "pushpull": "PushPull"
+        }
+      },
+      "select_refrigerator_door_assistant_fridge_force": {
+        "name": "Fridge Door Assistant force",
+        "state": {
+          "lowforce": "Low",
+          "middleforce": "Middle",
+          "highforce": "High"
+        }
+      },
       "select_chiller_common_preset": {
         "name": "Chiller preset",
         "state": {
@@ -3559,6 +3578,9 @@
       },
       "button_water_filter_reset": {
         "name": "Water filter reset"
+      },
+      "button_refrigerator_open_door": {
+        "name": "Open door"
       }
     },
     "number": {
@@ -3624,6 +3646,12 @@
       },
       "number_setting_alarm_clock_groupe": {
         "name": "Alarm Clock{group_name}"
+      },
+      "number_door_assistant_timeout_freezer": {
+        "name": "Freezer Door Assistant timeout"
+      },
+      "number_door_assistant_timeout_fridge": {
+        "name": "Fridge Door Assistant timeout"
       }
     },
     "light": {
