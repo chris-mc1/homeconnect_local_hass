@@ -30,6 +30,13 @@ CONSUMER_PRODUCTS_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             value_on={"Present"},
             value_off={"Off", "Confirmed"},
         ),
+        HCBinarySensorEntityDescription(
+            key="binary_sensor_coffeemaker_door",
+            entity="ConsumerProducts.CoffeeMaker.Event.CloseDoor",
+            device_class=BinarySensorDeviceClass.DOOR,
+            value_on={"Present", "Confirmed"},
+            value_off={"Off"},
+        ),
     ],
     "event_sensor": [
         HCSensorEntityDescription(

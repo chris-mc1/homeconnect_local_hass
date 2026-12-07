@@ -464,6 +464,9 @@
       },
       "binary_sensor_alarm_clock_elapsed": {
         "name": "Alarm Clock Elapsed"
+      },
+      "binary_sensor_coffeemaker_door": {
+        "name": "Door"
       }
     },
     "sensor": {
