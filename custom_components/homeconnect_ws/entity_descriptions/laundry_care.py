@@ -399,6 +399,11 @@ LAUNDRY_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             has_state_translation=True,
             entity_registry_enabled_default=False,
         ),
+        HCSelectEntityDescription(
+            key="select_laundry_soak_temperature",
+            entity="LaundryCare.Washer.Option.SoakTemperature",
+            has_state_translation=True,
+        ),
     ],
     "number": [
         HCNumberEntityDescription(
