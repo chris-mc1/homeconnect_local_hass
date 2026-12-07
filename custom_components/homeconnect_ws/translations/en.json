@@ -218,6 +218,9 @@
       },
       "switch_hob_energy_consumption_indication": {
         "name": "Energy Consumption indication"
+      },
+      "switch_eco_dry": {
+        "name": "EcoDry"
       }
     },
     "binary_sensor": {
