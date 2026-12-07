@@ -104,17 +104,45 @@ def generate_power_switch(appliance: HomeAppliance) -> EntityDescriptions:
     return entity_descriptions
 
 
-def generate_door_state(appliance: HomeAppliance) -> HCSensorEntityDescription | None:
+APPLIANCE_SPECIFIC_DOORS = frozenset(
+    {
+        "Refrigeration.Common.Status.Door.ChillerCommon",
+        "Refrigeration.Common.Status.Door.Freezer",
+        "Refrigeration.Common.Status.Door.Refrigerator",
+        "Refrigeration.FridgeFreezer.Status.ChillerCommon",
+        "Refrigeration.FridgeFreezer.Status.DoorFreezer",
+        "Refrigeration.FridgeFreezer.Status.DoorRefrigerator",
+    }
+)
+
+
+def generate_door_state(appliance: HomeAppliance) -> EntityDescriptions:
     """Get Door sensor description."""
-    entity = appliance.entities.get("BSH.Common.Status.DoorState")
-    if entity and len(entity.enum) > 2:
-        return HCSensorEntityDescription(
-            key="sensor_door_state",
-            entity="BSH.Common.Status.DoorState",
-            device_class=SensorDeviceClass.ENUM,
-            has_state_translation=True,
-        )
-    return None
+    descriptions = EntityDescriptions()
+
+    ## Appliance does not have specific door sensors
+    if APPLIANCE_SPECIFIC_DOORS.isdisjoint(appliance.entities):
+        descriptions["binary_sensor"] = [
+            HCBinarySensorEntityDescription(
+                key="binary_sensor_door_state",
+                entity="BSH.Common.Status.DoorState",
+                device_class=BinarySensorDeviceClass.DOOR,
+                value_on={"Open", "Ajar"},
+                value_off={"Closed", "Locked"},
+            )
+        ]
+
+        entity = appliance.entities.get("BSH.Common.Status.DoorState")
+        if entity and len(entity.enum) > 2:
+            descriptions["sensor"] = [
+                HCSensorEntityDescription(
+                    key="sensor_door_state",
+                    entity="BSH.Common.Status.DoorState",
+                    device_class=SensorDeviceClass.ENUM,
+                    has_state_translation=True,
+                )
+            ]
+    return descriptions
 
 
 def generate_program(appliance: HomeAppliance) -> EntityDescriptions:
@@ -214,13 +242,6 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         ),
     ],
     "binary_sensor": [
-        HCBinarySensorEntityDescription(
-            key="binary_sensor_door_state",
-            entity="BSH.Common.Status.DoorState",
-            device_class=BinarySensorDeviceClass.DOOR,
-            value_on={"Open", "Ajar"},
-            value_off={"Closed", "Locked"},
-        ),
         HCBinarySensorEntityDescription(
             key="binary_sensor_aqua_stop",
             device_class=BinarySensorDeviceClass.PROBLEM,
@@ -421,7 +442,6 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             native_unit_of_measurement=UnitOfVolume.MILLILITERS,
             state_class=SensorStateClass.TOTAL_INCREASING,
         ),
-        generate_door_state,
     ],
     "start_button": [generate_start_button],
     "switch": [
@@ -466,5 +486,5 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         ),
     ],
     "wifi": [generate_wifi],
-    "dynamic": [generate_power_switch, generate_program],
+    "dynamic": [generate_power_switch, generate_program, generate_door_state],
 }
