@@ -19,11 +19,9 @@
             "switch_silence_on_demand": {
                 "default": "mdi:volume-off"
             },
-            "switch_extra_dry": {},
             "switch_speed_on_demand": {
                 "default": "mdi:speedometer"
             },
-            "switch_info_light": {},
             "switch_brilliance_dry": {
                 "default": "mdi:shimmer"
             },
@@ -59,8 +57,6 @@
             }
         },
         "binary_sensor": {
-            "connection": {},
-            "binary_sensor_door_state": {},
             "binary_sensor_intensiv_zone_active": {
                 "default": "mdi:arrow-decision"
             },
@@ -73,7 +69,6 @@
             "binary_sensor_pretreatment_active": {
                 "default": "mdi:pot-steam-outline"
             },
-            "binary_sensor_eco_dry_active": {},
             "binary_sensor_aqua_stop": {
                 "default": "mdi:water-check-outline",
                 "state": {
@@ -86,7 +81,6 @@
                     "on": "mdi:water-remove-outline"
                 }
             },
-            "binary_sensor_bean_container_empty": {},
             "binary_remote_start_allowed": {
                 "state": {
                     "on": "mdi:remote",
@@ -191,9 +185,6 @@
             "sensor_program_phase": {
                 "default": "mdi:progress-check"
             },
-            "sensor_active_program": {},
-            "sensor_rinse_aid": {},
-            "sensor_salt": {},
             "sensor_water_tank": {
                 "default": "mdi:water",
                 "state": {
@@ -210,9 +201,6 @@
                     "full": "mdi:tray-alert"
                 }
             },
-            "sensor_start_in": {},
-            "sensor_count_started": {},
-            "sensor_end_trigger": {},
             "sensor_interval_time_off": {
                 "default": "mdi:timer-pause-outline"
             },
@@ -305,11 +293,9 @@
             }
         },
         "select": {
-            "select_drying_assistant_all_programs": {},
             "select_hot_water": {
                 "default": "mdi:water-thermometer-outline"
             },
-            "select_rinse_aid": {},
             "select_sound_level_signal": {
                 "default": "mdi:volume-high",
                 "state": {
@@ -319,7 +305,6 @@
                     "off": "mdi:volume-off"
                 }
             },
-            "select_water_hardness": {},
             "select_shot_count": {
                 "default": "mdi:coffee"
             },
@@ -334,18 +319,15 @@
                     "permanentremotestart": "mdi:remote"
                 }
             },
-            "select_program": {},
             "select_sensitivity_turbidity": {
                 "default": "mdi:water-opacity"
             },
-            "select_eco_as_default": {},
             "select_power_state": {
                 "default": "mdi:power"
             },
             "select_coffee_temperature": {
                 "default": "mdi:thermometer"
             },
-            "select_bean_amount": {},
             "select_beverage_size": {
                 "default": "mdi:resize"
             },
@@ -396,7 +378,6 @@
             }
         },
         "number": {
-            "number_fill_quantity": {},
             "number_idos1_base_level": {
                 "default": "mdi:tune"
             },
