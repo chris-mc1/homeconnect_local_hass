@@ -53,7 +53,7 @@ def generate_start_button(appliance: HomeAppliance) -> EntityDescriptions:
     """Get Start Button description."""
     programs = list(
         filter(
-            lambda program: program.execution == Execution.SELECT_AND_START,
+            lambda program: program.execution in (Execution.SELECT_AND_START, Execution.NONE),
             appliance.programs.values(),
         )
     )
