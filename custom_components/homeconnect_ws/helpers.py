@@ -136,6 +136,11 @@ def error_decorator[T](func: Callable[..., Coroutine[T]]) -> Callable[..., Corou
                 translation_domain=DOMAIN,
                 translation_key="connection_error",
             ) from exc
+        except TimeoutError as exc:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN,
+                translation_key="timeout_error",
+            ) from exc
 
     return wrap
 

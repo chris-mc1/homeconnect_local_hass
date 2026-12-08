@@ -3787,6 +3787,9 @@
     },
     "event_unknown": {
       "message": "Event unknown"
+    },
+    "timeout_error": {
+      "message": "Appliance did not respond"
     }
   }
 }
