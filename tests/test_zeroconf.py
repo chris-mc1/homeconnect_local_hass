@@ -170,6 +170,36 @@ async def test_zeroconf_update_host(
     mock_setup_entry.assert_not_awaited()
 
 
+async def test_zeroconf_keeps_host_announced_among_several_addresses(
+    hass: HomeAssistant,
+    mock_setup_entry: AsyncMock,
+) -> None:
+    """Test the host is not replaced while it is one of the announced addresses."""
+    mock_config = MockConfigEntry(
+        domain=DOMAIN,
+        data={**MOCK_CONFIG_DATA, CONF_HOST: "127.0.0.2"},
+        unique_id=MOCK_TLS_DEVICE_ID,
+    )
+    mock_config.add_to_hass(hass)
+    discovery_info = ZeroconfServiceInfo(
+        ip_address=ip_address("fe80::1"),
+        ip_addresses=[ip_address("fe80::1"), ip_address("127.0.0.2")],
+        hostname=MOCK_ZEROCONF_DATA.hostname,
+        name=MOCK_ZEROCONF_DATA.name,
+        port=MOCK_ZEROCONF_DATA.port,
+        properties=MOCK_ZEROCONF_DATA.properties,
+        type=MOCK_ZEROCONF_DATA.type,
+    )
+
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_ZEROCONF}, data=discovery_info
+    )
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+    assert mock_config.data[CONF_HOST] == "127.0.0.2"
+
+
 async def test_zeroconf_update_manual_host(
     hass: HomeAssistant,
     mock_setup_entry: AsyncMock,
