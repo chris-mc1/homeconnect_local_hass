@@ -21,6 +21,9 @@ from custom_components.homeconnect_ws.entity_descriptions import (
     HCSwitchEntityDescription,
     _EntityDescriptionsType,
 )
+from custom_components.homeconnect_ws.entity_descriptions.descriptions_definitions import (
+    HCEventEntityDescription,
+)
 from homeassistant.components.diagnostics import REDACTED
 from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.const import CONF_DESCRIPTION, CONF_DEVICE_ID, CONF_HOST, CONF_NAME
@@ -129,7 +132,7 @@ ENTITY_DESCRIPTIONS: _EntityDescriptionsType = {
     ],
     "event_sensor": [
         HCSensorEntityDescription(
-            key="Test.Event",
+            key="Test.Event_Sensor",
             name="Sensor.Event",
             entities=[
                 "Test.Event2",
@@ -225,6 +228,14 @@ ENTITY_DESCRIPTIONS: _EntityDescriptionsType = {
             entity="Test.Lighting",
             color_entity="Test.LightingCustomColor",
             color_mode_entity="Test.LightingColor",
+        ),
+    ],
+    "event": [
+        HCEventEntityDescription(
+            key="Test.Event",
+            name="Event",
+            entity="Test.Event1",
+            event_type="test_event",
         ),
     ],
 }

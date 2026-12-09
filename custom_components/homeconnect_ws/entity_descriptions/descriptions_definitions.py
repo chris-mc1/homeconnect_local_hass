@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, Literal, NotRequired, TypedDict
 
 from homeassistant.components.binary_sensor import BinarySensorEntityDescription
 from homeassistant.components.button import ButtonEntityDescription
+from homeassistant.components.event import EventEntityDescription
 from homeassistant.components.fan import FanEntityDescription
 from homeassistant.components.light import LightEntityDescription
 from homeassistant.components.number import NumberEntityDescription
@@ -112,6 +113,12 @@ class HCFanEntityDescription(HCEntityDescription, FanEntityDescription, frozen_o
     available_access: tuple[Access] = (Access.READ_WRITE,)
 
 
+class HCEventEntityDescription(HCEntityDescription, EventEntityDescription, frozen_or_thawed=True):
+    """Description for Event Entity."""
+
+    event_type: str
+
+
 class EntityDescriptions(TypedDict):
     """Entity descriptions by type."""
 
@@ -128,6 +135,7 @@ class EntityDescriptions(TypedDict):
     wifi: list[HCSensorEntityDescription]
     light: list[HCLightEntityDescription]
     fan: list[HCFanEntityDescription]
+    event: list[HCEventEntityDescription]
 
 
 _EntityDescriptionsDefinitionsType = dict[
@@ -145,6 +153,7 @@ _EntityDescriptionsDefinitionsType = dict[
         "wifi",
         "light",
         "fan",
+        "event",
         "dynamic",
     ],
     list[
@@ -168,6 +177,7 @@ _EntityDescriptionsType = dict[
         "wifi",
         "light",
         "fan",
+        "event",
     ],
     list[HCEntityDescription],
 ]
