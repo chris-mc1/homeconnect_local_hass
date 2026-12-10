@@ -116,7 +116,7 @@ class HCFanEntityDescription(HCEntityDescription, FanEntityDescription, frozen_o
 class HCEventEntityDescription(HCEntityDescription, EventEntityDescription, frozen_or_thawed=True):
     """Description for Event Entity."""
 
-    event_type: str
+    events: dict[str, str]
 
 
 class EntityDescriptions(TypedDict):

@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import TYPE_CHECKING
 
-from homeassistant.components.event import EventEntityStateAttribute
+from homeassistant.components.event import EventEntityCapabilityAttribute, EventEntityStateAttribute
 from homeassistant.const import ATTR_FRIENDLY_NAME, STATE_UNKNOWN
 
 from . import setup_config_entry
@@ -15,6 +15,12 @@ if TYPE_CHECKING:
     from freezegun.api import FrozenDateTimeFactory
     from homeassistant.core import HomeAssistant
     from homeconnect_websocket.testutils import MockAppliance
+
+
+DATETIME_1_STR = "2026-12-09T11:06:53.493+00:00"
+DATETIME_2_STR = "2026-12-09T11:07:53.493+00:00"
+DATETIME_1 = datetime.strptime(DATETIME_1_STR, "%Y-%m-%dT%H:%M:%S.%f%z")
+DATETIME_2 = datetime.strptime(DATETIME_2_STR, "%Y-%m-%dT%H:%M:%S.%f%z")
 
 
 async def test_setup(
@@ -30,6 +36,10 @@ async def test_setup(
     assert state.state == STATE_UNKNOWN
     assert state.name == "Fake_brand HomeAppliance Event"
     assert state.attributes[ATTR_FRIENDLY_NAME] == "Fake_brand HomeAppliance Event"
+    assert state.attributes[EventEntityCapabilityAttribute.EVENT_TYPES] == [
+        "test_event_1",
+        "test_event_2",
+    ]
 
 
 async def test_event_on(
@@ -41,17 +51,25 @@ async def test_event_on(
     """Test event triggered by on."""
     await setup_config_entry(hass, CONFIG_ENTRIES[0])
 
-    start_time_str = "2026-12-09T11:06:53.493+00:00"
-    start_time = datetime.strptime(start_time_str, "%Y-%m-%dT%H:%M:%S.%f%z")
-    freezer.move_to(start_time)
+    freezer.move_to(DATETIME_1)
 
     await mock_appliance.entities["Test.Event1"].update({"value": 1})
     await hass.async_block_till_done()
 
     state = hass.states.get("event.fake_brand_homeappliance_event")
     assert state
-    assert state.state == start_time_str
-    assert state.attributes[EventEntityStateAttribute.EVENT_TYPE] == "test_event"
+    assert state.state == DATETIME_1_STR
+    assert state.attributes[EventEntityStateAttribute.EVENT_TYPE] == "test_event_1"
+
+    freezer.move_to(DATETIME_2)
+
+    await mock_appliance.entities["Test.Event2"].update({"value": 1})
+    await hass.async_block_till_done()
+
+    state = hass.states.get("event.fake_brand_homeappliance_event")
+    assert state
+    assert state.state == DATETIME_2_STR
+    assert state.attributes[EventEntityStateAttribute.EVENT_TYPE] == "test_event_2"
 
 
 async def test_event_off(
@@ -63,22 +81,20 @@ async def test_event_off(
     """Test event not triggered by off state."""
     await setup_config_entry(hass, CONFIG_ENTRIES[0])
 
-    start_time_str = "2026-12-09T11:06:53.493+00:00"
-    start_time = datetime.strptime(start_time_str, "%Y-%m-%dT%H:%M:%S.%f%z")
-    freezer.move_to(start_time)
+    freezer.move_to(DATETIME_1)
 
     await mock_appliance.entities["Test.Event1"].update({"value": 1})
     await hass.async_block_till_done()
 
-    start_time.min = 7
-    freezer.move_to(start_time)
+    freezer.move_to(DATETIME_2)
 
     await mock_appliance.entities["Test.Event1"].update({"value": 0})
     await hass.async_block_till_done()
 
     state = hass.states.get("event.fake_brand_homeappliance_event")
     assert state
-    assert state.state == start_time_str
+    assert state.state == DATETIME_1_STR
+    assert state.attributes[EventEntityStateAttribute.EVENT_TYPE] == "test_event_1"
 
 
 async def test_event_repeat(
@@ -90,23 +106,22 @@ async def test_event_repeat(
     """Test event not triggered by repeated on state."""
     await setup_config_entry(hass, CONFIG_ENTRIES[0])
 
-    start_time_str = "2026-12-09T11:06:53.493+00:00"
-    start_time = datetime.strptime(start_time_str, "%Y-%m-%dT%H:%M:%S.%f%z")
-    freezer.move_to(start_time)
+    freezer.move_to(DATETIME_1)
 
     await mock_appliance.entities["Test.Event1"].update({"value": 1})
     await hass.async_block_till_done()
 
     state = hass.states.get("event.fake_brand_homeappliance_event")
     assert state
-    assert state.state == start_time_str
+    assert state.state == DATETIME_1_STR
+    assert state.attributes[EventEntityStateAttribute.EVENT_TYPE] == "test_event_1"
 
-    start_time.min = 7
-    freezer.move_to(start_time)
+    freezer.move_to(DATETIME_2)
 
     await mock_appliance.entities["Test.Event1"].update({"value": 1})
     await hass.async_block_till_done()
 
     state = hass.states.get("event.fake_brand_homeappliance_event")
     assert state
-    assert state.state == start_time_str
+    assert state.state == DATETIME_1_STR
+    assert state.attributes[EventEntityStateAttribute.EVENT_TYPE] == "test_event_1"

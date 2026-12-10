@@ -234,8 +234,11 @@ ENTITY_DESCRIPTIONS: _EntityDescriptionsType = {
         HCEventEntityDescription(
             key="Test.Event",
             name="Event",
-            entity="Test.Event1",
-            event_type="test_event",
+            events={
+                "Test.Event1": "test_event_1",
+                "Test.Event2": "test_event_2",
+                "Test.Event3_None": "test_event_none",  # non-existent
+            },
         ),
     ],
 }
