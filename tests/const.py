@@ -11,8 +11,10 @@ from custom_components.homeconnect_ws.const import (
     DOMAIN,
 )
 from custom_components.homeconnect_ws.entity_descriptions import (
+    EventTypeMapping,
     HCBinarySensorEntityDescription,
     HCButtonEntityDescription,
+    HCEventEntityDescription,
     HCFanEntityDescription,
     HCLightEntityDescription,
     HCNumberEntityDescription,
@@ -20,9 +22,6 @@ from custom_components.homeconnect_ws.entity_descriptions import (
     HCSensorEntityDescription,
     HCSwitchEntityDescription,
     _EntityDescriptionsType,
-)
-from custom_components.homeconnect_ws.entity_descriptions.descriptions_definitions import (
-    HCEventEntityDescription,
 )
 from homeassistant.components.diagnostics import REDACTED
 from homeassistant.components.sensor import SensorDeviceClass
@@ -232,12 +231,19 @@ ENTITY_DESCRIPTIONS: _EntityDescriptionsType = {
     ],
     "event": [
         HCEventEntityDescription(
-            key="Test.Event",
-            name="Event",
+            key="Test.Event.1",
+            name="Event.1",
             events={
-                "Test.Event1": "test_event_1",
-                "Test.Event2": "test_event_2",
-                "Test.Event3_None": "test_event_none",  # non-existent
+                "Test.Event1": EventTypeMapping(on="test_event_1"),
+                "Test.Event2": EventTypeMapping(on="test_event_2"),
+                "Test.Event3_None": EventTypeMapping(on="test_event_none"),  # non-existent
+            },
+        ),
+        HCEventEntityDescription(
+            key="Test.Event.2",
+            name="Event.2",
+            events={
+                "Test.Event1": EventTypeMapping(on="test_event_1_on", off="test_event_1_off"),
             },
         ),
     ],

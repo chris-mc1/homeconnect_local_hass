@@ -11,9 +11,11 @@ from .consumer_products import CONSUMER_PRODUCTS_ENTITY_DESCRIPTIONS
 from .cooking import COOKING_ENTITY_DESCRIPTIONS
 from .descriptions_definitions import (
     EntityDescriptions,
+    EventTypeMapping,
     HCBinarySensorEntityDescription,
     HCButtonEntityDescription,
     HCEntityDescription,
+    HCEventEntityDescription,
     HCFanEntityDescription,
     HCLightEntityDescription,
     HCNumberEntityDescription,
@@ -97,9 +99,11 @@ def get_available_entities(appliance: HomeAppliance) -> EntityDescriptions:  # n
 
 __all__ = [
     "EntityDescriptions",
+    "EventTypeMapping",
     "HCBinarySensorEntityDescription",
     "HCButtonEntityDescription",
     "HCEntityDescription",
+    "HCEventEntityDescription",
     "HCFanEntityDescription",
     "HCLightEntityDescription",
     "HCNumberEntityDescription",

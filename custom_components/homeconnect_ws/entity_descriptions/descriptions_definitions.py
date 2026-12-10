@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import TYPE_CHECKING, Literal, NotRequired, TypedDict
+from typing import TYPE_CHECKING, Literal, NamedTuple, NotRequired, TypedDict
 
 from homeassistant.components.binary_sensor import BinarySensorEntityDescription
 from homeassistant.components.button import ButtonEntityDescription
@@ -113,10 +113,17 @@ class HCFanEntityDescription(HCEntityDescription, FanEntityDescription, frozen_o
     available_access: tuple[Access] = (Access.READ_WRITE,)
 
 
+class EventTypeMapping(NamedTuple):
+    """Mapping of on/off events to Event types."""
+
+    on: str | None = None
+    off: str | None = None
+
+
 class HCEventEntityDescription(HCEntityDescription, EventEntityDescription, frozen_or_thawed=True):
     """Description for Event Entity."""
 
-    events: dict[str, str]
+    events: dict[str, EventTypeMapping]
 
 
 class EntityDescriptions(TypedDict):

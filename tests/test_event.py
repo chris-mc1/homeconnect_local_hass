@@ -31,14 +31,24 @@ async def test_setup(
     """Test setting up entity."""
     await setup_config_entry(hass, CONFIG_ENTRIES[0])
 
-    state = hass.states.get("event.fake_brand_homeappliance_event")
+    state = hass.states.get("event.fake_brand_homeappliance_event_1")
     assert state
     assert state.state == STATE_UNKNOWN
-    assert state.name == "Fake_brand HomeAppliance Event"
-    assert state.attributes[ATTR_FRIENDLY_NAME] == "Fake_brand HomeAppliance Event"
+    assert state.name == "Fake_brand HomeAppliance Event.1"
+    assert state.attributes[ATTR_FRIENDLY_NAME] == "Fake_brand HomeAppliance Event.1"
     assert state.attributes[EventEntityCapabilityAttribute.EVENT_TYPES] == [
         "test_event_1",
         "test_event_2",
+    ]
+
+    state = hass.states.get("event.fake_brand_homeappliance_event_2")
+    assert state
+    assert state.state == STATE_UNKNOWN
+    assert state.name == "Fake_brand HomeAppliance Event.2"
+    assert state.attributes[ATTR_FRIENDLY_NAME] == "Fake_brand HomeAppliance Event.2"
+    assert state.attributes[EventEntityCapabilityAttribute.EVENT_TYPES] == [
+        "test_event_1_on",
+        "test_event_1_off",
     ]
 
 
@@ -56,20 +66,29 @@ async def test_event_on(
     await mock_appliance.entities["Test.Event1"].update({"value": 1})
     await hass.async_block_till_done()
 
-    state = hass.states.get("event.fake_brand_homeappliance_event")
+    state = hass.states.get("event.fake_brand_homeappliance_event_1")
     assert state
     assert state.state == DATETIME_1_STR
     assert state.attributes[EventEntityStateAttribute.EVENT_TYPE] == "test_event_1"
+
+    state = hass.states.get("event.fake_brand_homeappliance_event_2")
+    assert state
+    assert state.state == DATETIME_1_STR
+    assert state.attributes[EventEntityStateAttribute.EVENT_TYPE] == "test_event_1_on"
 
     freezer.move_to(DATETIME_2)
 
     await mock_appliance.entities["Test.Event2"].update({"value": 1})
     await hass.async_block_till_done()
 
-    state = hass.states.get("event.fake_brand_homeappliance_event")
+    state = hass.states.get("event.fake_brand_homeappliance_event_1")
     assert state
     assert state.state == DATETIME_2_STR
     assert state.attributes[EventEntityStateAttribute.EVENT_TYPE] == "test_event_2"
+
+    state = hass.states.get("event.fake_brand_homeappliance_event_2")
+    assert state
+    assert state.state == DATETIME_1_STR
 
 
 async def test_event_off(
@@ -91,10 +110,15 @@ async def test_event_off(
     await mock_appliance.entities["Test.Event1"].update({"value": 0})
     await hass.async_block_till_done()
 
-    state = hass.states.get("event.fake_brand_homeappliance_event")
+    state = hass.states.get("event.fake_brand_homeappliance_event_1")
     assert state
     assert state.state == DATETIME_1_STR
     assert state.attributes[EventEntityStateAttribute.EVENT_TYPE] == "test_event_1"
+
+    state = hass.states.get("event.fake_brand_homeappliance_event_2")
+    assert state
+    assert state.state == DATETIME_2_STR
+    assert state.attributes[EventEntityStateAttribute.EVENT_TYPE] == "test_event_1_off"
 
 
 async def test_event_repeat(
@@ -111,17 +135,27 @@ async def test_event_repeat(
     await mock_appliance.entities["Test.Event1"].update({"value": 1})
     await hass.async_block_till_done()
 
-    state = hass.states.get("event.fake_brand_homeappliance_event")
+    state = hass.states.get("event.fake_brand_homeappliance_event_1")
     assert state
     assert state.state == DATETIME_1_STR
     assert state.attributes[EventEntityStateAttribute.EVENT_TYPE] == "test_event_1"
+
+    state = hass.states.get("event.fake_brand_homeappliance_event_2")
+    assert state
+    assert state.state == DATETIME_1_STR
+    assert state.attributes[EventEntityStateAttribute.EVENT_TYPE] == "test_event_1_on"
 
     freezer.move_to(DATETIME_2)
 
     await mock_appliance.entities["Test.Event1"].update({"value": 1})
     await hass.async_block_till_done()
 
-    state = hass.states.get("event.fake_brand_homeappliance_event")
+    state = hass.states.get("event.fake_brand_homeappliance_event_1")
     assert state
     assert state.state == DATETIME_1_STR
     assert state.attributes[EventEntityStateAttribute.EVENT_TYPE] == "test_event_1"
+
+    state = hass.states.get("event.fake_brand_homeappliance_event_2")
+    assert state
+    assert state.state == DATETIME_1_STR
+    assert state.attributes[EventEntityStateAttribute.EVENT_TYPE] == "test_event_1_on"

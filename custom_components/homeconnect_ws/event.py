@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 from homeassistant.components.event import EventEntity
 
@@ -32,7 +32,7 @@ class HCEventSensor(HCEntity, EventEntity):
     """Event Entity."""
 
     entity_description: HCEventEntityDescription
-    _last_states: dict[str, Any | None]
+    _last_states: dict[str, bool | None]
 
     def __init__(
         self,
@@ -43,10 +43,13 @@ class HCEventSensor(HCEntity, EventEntity):
         self._attr_event_types = []
         self._last_states = {}
 
-        for entity_name, event_type in entity_description.events.items():
+        for entity_name, event_types in entity_description.events.items():
             if entity_name in runtime_data.appliance.entities:
                 self._entities.append(self._runtime_data.appliance.entities[entity_name])
-                self._attr_event_types.append(event_type)
+                if event_types.on is not None:
+                    self._attr_event_types.append(event_types.on)
+                if event_types.off is not None:
+                    self._attr_event_types.append(event_types.off)
                 self._last_states[entity_name] = None
 
     @property
@@ -57,8 +60,14 @@ class HCEventSensor(HCEntity, EventEntity):
         )
 
     async def callback(self, entity: HcEntity) -> None:
-        value = entity.value
-        if value == "Present" and value != self._last_states[entity.name]:
-            self._last_states[entity.name] = value
-            self._trigger_event(self.entity_description.events[entity.name])
+        is_on = entity.value == "Present"
+        if is_on == self._last_states[entity.name]:
+            return
+        event_types = self.entity_description.events[entity.name]
+        if is_on and event_types.on is not None:
+            self._trigger_event(event_types.on)
             self.async_write_ha_state()
+        elif event_types.off is not None:
+            self._trigger_event(event_types.off)
+            self.async_write_ha_state()
+        self._last_states[entity.name] = is_on
