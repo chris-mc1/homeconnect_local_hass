@@ -19,6 +19,9 @@ from custom_components.homeconnect_ws.entity_descriptions.common import (
     generate_power_switch,
     generate_program,
 )
+from custom_components.homeconnect_ws.entity_descriptions.descriptions_definitions import (
+    HCEventEntityDescription,
+)
 from custom_components.homeconnect_ws.entity_descriptions.refrigeration import (
     generate_internal_light,
     generate_internal_light_brightness,
@@ -286,6 +289,48 @@ async def test_internal_light_brightness(mock_homeconnect_appliance: MockApplian
     assert generate_internal_light_brightness(appliance) is None
 
 
+EVENT = {
+    "event": [
+        HCEventEntityDescription(
+            key="Test.Event_1",
+            events={
+                "Test.Event1": "",
+                "Test.Event2": "",
+                "Test.Event3_None": "",  # non-existent
+            },
+        ),
+        HCEventEntityDescription(
+            key="Test.Event_2",
+            events={
+                "Test.Event3_None": "",  # non-existent
+            },
+        ),
+    ]
+}
+
+
+async def test_event_description(
+    mock_appliance: MockAppliance, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Test Event entity availability check."""
+    monkeypatch.setattr(
+        entity_descriptions,
+        "get_all_entity_description",
+        Mock(return_value=EVENT),
+    )
+    entities = entity_descriptions.get_available_entities(mock_appliance)
+    assert entities["event"] == [
+        HCEventEntityDescription(
+            key="Test.Event_1",
+            events={
+                "Test.Event1": "",
+                "Test.Event2": "",
+                "Test.Event3_None": "",
+            },
+        )
+    ]
+
+
 TRANSLATION_DOMAINS = {
     "active_program": "sensor",
     "binary_sensor": "binary_sensor",
@@ -300,6 +345,7 @@ TRANSLATION_DOMAINS = {
     "start_button": "button",
     "switch": "switch",
     "wifi": "sensor",
+    "event": "event",
 }
 
 

@@ -48,7 +48,7 @@ def get_all_entity_description() -> _EntityDescriptionsDefinitionsType:
     return ALL_ENTITY_DESCRIPTIONS
 
 
-def get_available_entities(appliance: HomeAppliance) -> EntityDescriptions:
+def get_available_entities(appliance: HomeAppliance) -> EntityDescriptions:  # noqa: PLR0912
     """Get all available Entity descriptions."""
     available_entities: _EntityDescriptionsType = {
         "button": [],
@@ -79,12 +79,17 @@ def get_available_entities(appliance: HomeAppliance) -> EntityDescriptions:
             if callable(description):
                 if dynamic_description := description(appliance):
                     available_entities[description_type].append(dynamic_description)
+            elif description_type == "event":
+                all_subscribed_entities = set(description.events.keys())
+                if appliance_entities.intersection(all_subscribed_entities):
+                    available_entities[description_type].append(description)
             else:
                 all_subscribed_entities = set()
                 if description.entity:
                     all_subscribed_entities.add(description.entity)
                 if description.entities:
                     all_subscribed_entities.update(description.entities)
+
                 if appliance_entities.issuperset(all_subscribed_entities):
                     available_entities[description_type].append(description)
     return available_entities
