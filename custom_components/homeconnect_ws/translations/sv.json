@@ -205,6 +205,18 @@
       },
       "switch_extra_rinse": {
         "name": "Extra sköljning"
+      },
+      "switch_cup_warmer": {
+        "name": "Koppvärmare"
+      },
+      "switch_refrigerator_dispenser_party_mode": {
+        "name": "Dispenser – partyläge"
+      },
+      "switch_pretreatment": {
+        "name": "Förbehandling"
+      },
+      "switch_hob_energy_consumption_indication": {
+        "name": "Visning av energiförbrukning"
       }
     },
     "binary_sensor": {
@@ -413,6 +425,45 @@
       },
       "binary_sensor_oven_alarm_clock_elapsed": {
         "name": "Alarm – tid slut{group_name}"
+      },
+      "binary_sensor_intensiv_zone_active": {
+        "name": "Intensivzon aktiv"
+      },
+      "binary_sensor_half_load_active": {
+        "name": "Halv maskin aktiv"
+      },
+      "binary_sensor_hygiene_plus_active": {
+        "name": "Hygiene Plus aktiv"
+      },
+      "binary_sensor_pretreatment_active": {
+        "name": "Förbehandling aktiv"
+      },
+      "binary_sensor_idos_open_tray": {
+        "name": "i-DOS – låda öppen"
+      },
+      "binary_sensor_release_rinse_hold_pending": {
+        "name": "Sköljstopp – väntar på frigivning"
+      },
+      "binary_sensor_water_filter_almost_full": {
+        "name": "Vattenfilter nästan fullt"
+      },
+      "binary_sensor_ice_hopper_full": {
+        "name": "Isbehållare full"
+      },
+      "binary_sensor_ice_expired": {
+        "name": "Isen har gått ut"
+      },
+      "binary_sensor_water_expired": {
+        "name": "Vattnet har gått ut"
+      },
+      "binary_sensor_party_mode_empty_ice_hopper": {
+        "name": "Partyläge – isbehållare tom"
+      },
+      "binary_sensor_temperature_alarm_chiller_common": {
+        "name": "Temperaturlarm – kylzon"
+      },
+      "binary_sensor_alarm_clock_elapsed": {
+        "name": "Alarm – tid slut"
       }
     },
     "sensor": {
@@ -620,7 +671,146 @@
           "consumerproducts_coffeemaker_program_cleaningmodes_replacewaterfilter": "Byt vattenfilter",
           "consumerproducts_coffeemaker_program_cleaningmodes_rinsemilksystem": "Skölj mjölksystem",
           "consumerproducts_coffeemaker_program_cleaningmodes_rinsewaterfilter": "Skölj vattenfilter",
-          "consumerproducts_coffeemaker_program_cleaningmodes_specialrinsing": "Specialsköljning"
+          "consumerproducts_coffeemaker_program_cleaningmodes_specialrinsing": "Specialsköljning",
+          "laundrycare_washerdryer_program_labeleu19_labeleu19_eco4060": "Eco 40–60",
+          "laundrycare_washerdryer_program_cotton_cotton_cotton": "Bomull",
+          "laundrycare_washerdryer_program_mix_hhmix_hhmix": "Mix",
+          "laundrycare_washerdryer_program_easycare_hhsynthetics_hhsynthetics": "Strykfritt",
+          "laundrycare_washerdryer_program_delicatessilk_delicatessilk_delicatessilk": "Fintvätt/siden",
+          "laundrycare_washerdryer_program_wool_wool_wool": "Ylle",
+          "laundrycare_washerdryer_program_spin_spin_spindrain": "Snurra och pumpa ner",
+          "laundrycare_washerdryer_program_rinse_rinse_rinse": "Sköljning",
+          "laundrycare_washerdryer_program_sportfitness_sportfitness_sportfitness": "Sportkläder",
+          "laundrycare_washerdryer_program_fastwashdry_wd45_wd45": "Wash&Dry 45",
+          "laundrycare_washerdryer_program_refreshwd_refresh_refresh": "Fräscha upp",
+          "laundrycare_washerdryer_program_automatic30_auto30_auto30": "Automatisk skontvätt",
+          "laundrycare_washerdryer_program_automatic4060_auto40_auto40": "Auto 40°",
+          "laundrycare_washerdryer_program_laundrywarming_laundrywarming_laundrywarming": "Uppvärmning av tvätt",
+          "laundrycare_washerdryer_program_hygienedrylaundry_fasthygiene_fasthygiene": "Snabb hygien",
+          "laundrycare_washerdryer_program_drumcleandry_drumcare_drumcare": "Trumskötsel och torkning",
+          "laundrycare_washerdryer_program_moistremove_drumdry_drumdry": "Fuktborttagning",
+          "laundrycare_washerdryer_program_shirtsblouses_shirtsblouses_shirtsblouses": "Skjortor",
+          "laundrycare_washerdryer_program_cotton_cottonkidswear_cottonkidswear": "Barnkläder",
+          "laundrycare_washerdryer_program_plushtoy_plushtoy_plushtoy": "Mjukisdjur",
+          "cooking_oven_program_cleaning_easyclean": "Rengöring: EasyClean",
+          "cooking_oven_program_cleaning_pyrolysis": "Rengöring: Pyrolys",
+          "cooking_oven_program_dish_automatic_conv_belly": "Auto: Sidfläsk",
+          "cooking_oven_program_dish_automatic_conv_bonelesslegoflambmedium": "Auto: Benfri lammstek (medium)",
+          "cooking_oven_program_dish_automatic_conv_bonelessporkneckjoint": "Auto: Benfri fläskkarré",
+          "cooking_oven_program_dish_automatic_conv_gooselegs": "Auto: Gåsben",
+          "cooking_oven_program_dish_automatic_conv_jointofporkwithcracklingegshoulder": "Auto: Fläskstek med svål (bog)",
+          "cooking_oven_program_dish_automatic_conv_jointofveallean": "Auto: Kalvstek (mager)",
+          "cooking_oven_program_dish_automatic_conv_legoflambonthebonewelldone": "Auto: Lammstek med ben (genomstekt)",
+          "cooking_oven_program_dish_automatic_conv_meatloafmadefromfreshmincedmeat": "Auto: Köttfärslimpa av färsk köttfärs",
+          "cooking_oven_program_dish_automatic_conv_roastporkloin": "Auto: Stekt fläskkarré",
+          "cooking_oven_program_dish_automatic_conv_sirloinmedium": "Auto: Ytterfilé (medium)",
+          "cooking_oven_program_dish_automatic_conv_slowroastjoint": "Auto: Långsamstekt stek",
+          "cooking_oven_program_dish_automatic_conv_stewwithmeat": "Auto: Köttgryta",
+          "cooking_oven_program_dish_automatic_conv_turkeybreast": "Auto: Kalkonbröst",
+          "cooking_oven_program_dish_automatic_conv_unstuffedduck": "Auto: Ofylld anka",
+          "cooking_oven_program_dish_automatic_conv_unstuffedsmallturkey": "Auto: Ofylld liten kalkon",
+          "cooking_oven_program_dish_recommendation_conv_bakesavouryfreshcookedingredients": "Rekommendation: Baka salta färska ingredienser",
+          "cooking_oven_program_dish_recommendation_conv_bonlessrolledshoulder": "Rekommendation: Benfri rullad bog",
+          "cooking_oven_program_dish_recommendation_conv_chickenparts": "Rekommendation: Kycklingdelar",
+          "cooking_oven_program_dish_recommendation_conv_chips": "Rekommendation: Pommes frites",
+          "cooking_oven_program_dish_recommendation_conv_freshlasagne": "Rekommendation: Färsk lasagne",
+          "cooking_oven_program_dish_recommendation_conv_fruitcrumble": "Rekommendation: Fruktcrumble",
+          "cooking_oven_program_dish_recommendation_conv_halvedchicken": "Rekommendation: Halv kyckling",
+          "cooking_oven_program_dish_recommendation_conv_loinjoint": "Rekommendation: Ländstek",
+          "cooking_oven_program_dish_recommendation_conv_meatprobe_bonelesslegoflambmedium": "Köttprobe: Benfri lammstek (medium)",
+          "cooking_oven_program_dish_recommendation_conv_meatprobe_jointofporkwithcracklingegshoulder": "Köttprobe: Fläskstek med svål (bog)",
+          "cooking_oven_program_dish_recommendation_conv_meatprobe_jointofveallean": "Köttprobe: Kalvstek (mager)",
+          "cooking_oven_program_dish_recommendation_conv_meatprobe_loinjoint": "Köttprobe: Ländstek",
+          "cooking_oven_program_dish_recommendation_conv_meatprobe_roastporkloin": "Köttprobe: Stekt fläskkarré",
+          "cooking_oven_program_dish_recommendation_conv_meatprobe_sirloinmedium": "Köttprobe: Ytterfilé (medium)",
+          "cooking_oven_program_dish_recommendation_conv_muffins": "Rekommendation: Muffins",
+          "cooking_oven_program_dish_recommendation_conv_partcookedbreadrollsorbaguette": "Rekommendation: Halvbakade frallor eller baguette",
+          "cooking_oven_program_dish_recommendation_conv_pizzathickcrust1slicefrozen": "Rekommendation: Pizza tjock botten, 1 bit (fryst)",
+          "cooking_oven_program_dish_recommendation_conv_pizzathincrust1slice": "Rekommendation: Pizza tunn botten, 1 bit",
+          "cooking_oven_program_dish_recommendation_conv_porkroast": "Rekommendation: Fläskstek",
+          "cooking_oven_program_dish_recommendation_conv_potatogratinrawingredients4cmdeep": "Rekommendation: Potatisgratäng, råa ingredienser, 4 cm djup",
+          "cooking_oven_program_dish_recommendation_conv_roastwholefish": "Rekommendation: Ugnsstekt hel fisk",
+          "cooking_oven_program_dish_recommendation_conv_scones": "Rekommendation: Scones",
+          "cooking_oven_program_dish_recommendation_conv_topsideandtoprump": "Rekommendation: Innanlår och rumpstek",
+          "cooking_oven_program_dish_recommendation_conv_turkeycrownbritishstyle": "Rekommendation: Kalkonkrona, brittisk stil",
+          "cooking_oven_program_dish_recommendation_conv_wholebakedpotatoes": "Rekommendation: Hela ugnsbakade potatisar",
+          "cooking_oven_program_heatingmode_3dhotair": "3D-varmluft",
+          "cooking_oven_program_heatingmode_airfry": "Air Fry",
+          "cooking_oven_program_heatingmode_grilllargearea": "Grill – stor yta",
+          "cooking_oven_program_heatingmode_hotairgentle": "Skonsam varmluft",
+          "cooking_oven_program_heatingmode_letrest": "Vila",
+          "cooking_oven_program_heatingmode_preheating": "Förvärmning",
+          "cooking_oven_program_subsequentmode_continuecooking": "Efterföljande läge: Fortsätt tillagning",
+          "cooking_oven_program_subsequentmode_keepwarm": "Efterföljande läge: Varmhållning",
+          "cooking_oven_program_subsequentmode_leavetorest": "Efterföljande läge: Låt vila",
+          "cooking_oven_program_subsequentmode_startbaking": "Efterföljande läge: Starta bakning",
+          "cooking_hob_program_dish_fryingsensor_bacon": "Steksensor: Bacon",
+          "cooking_hob_program_dish_fryingsensor_bechamelsauce": "Steksensor: Béchamelsås",
+          "cooking_hob_program_dish_fryingsensor_cheesesauce": "Steksensor: Ostsås",
+          "cooking_hob_program_dish_fryingsensor_chickennuggetsfrozen": "Steksensor: Kycklingnuggets (frysta)",
+          "cooking_hob_program_dish_fryingsensor_chop": "Steksensor: Kotlett",
+          "cooking_hob_program_dish_fryingsensor_creamsauce": "Steksensor: Gräddsås",
+          "cooking_hob_program_dish_fryingsensor_driedreadymeals": "Steksensor: Torkade färdigrätter",
+          "cooking_hob_program_dish_fryingsensor_dumplings": "Steksensor: Dumplings",
+          "cooking_hob_program_dish_fryingsensor_escalope": "Steksensor: Schnitzel",
+          "cooking_hob_program_dish_fryingsensor_escalopebreaded": "Steksensor: Schnitzel, panerad",
+          "cooking_hob_program_dish_fryingsensor_fillet": "Steksensor: Filé",
+          "cooking_hob_program_dish_fryingsensor_fishfilletbreaded": "Steksensor: Fiskfilé, panerad",
+          "cooking_hob_program_dish_fryingsensor_fishfilletplain": "Steksensor: Fiskfilé, natur",
+          "cooking_hob_program_dish_fryingsensor_fishfingersfrozen": "Steksensor: Fiskpinnar (frysta)",
+          "cooking_hob_program_dish_fryingsensor_fondue": "Steksensor: Fondue",
+          "cooking_hob_program_dish_fryingsensor_frenchfriesmadefromrawpotatoes": "Steksensor: Pommes frites av rå potatis",
+          "cooking_hob_program_dish_fryingsensor_frenchtoast": "Steksensor: Fattiga riddare",
+          "cooking_hob_program_dish_fryingsensor_friedeggsinbutter": "Steksensor: Stekt ägg i smör",
+          "cooking_hob_program_dish_fryingsensor_friedeggsinoil": "Steksensor: Stekt ägg i olja",
+          "cooking_hob_program_dish_fryingsensor_fryingcamembert": "Steksensor: Camembert",
+          "cooking_hob_program_dish_fryingsensor_fryingcroutons": "Steksensor: Krutonger",
+          "cooking_hob_program_dish_fryingsensor_fryingfishwhole": "Steksensor: Fisk (hel)",
+          "cooking_hob_program_dish_fryingsensor_fryingfrenchfriesfrozen": "Steksensor: Pommes frites (frysta)",
+          "cooking_hob_program_dish_fryingsensor_fryinggreenasparagus": "Steksensor: Grön sparris",
+          "cooking_hob_program_dish_fryingsensor_fryingmeatballs": "Steksensor: Köttbullar",
+          "cooking_hob_program_dish_fryingsensor_fryingpotatoesboiledintheirskin": "Steksensor: Skalkokt potatis",
+          "cooking_hob_program_dish_fryingsensor_fryingpreboiledsausages": "Steksensor: Förkokta korvar",
+          "cooking_hob_program_dish_fryingsensor_fryingrawsausages": "Steksensor: Råa korvar",
+          "cooking_hob_program_dish_fryingsensor_garlic": "Steksensor: Vitlök",
+          "cooking_hob_program_dish_fryingsensor_hamburgers": "Steksensor: Hamburgare",
+          "cooking_hob_program_dish_fryingsensor_meltingbutter": "Steksensor: Smälta smör",
+          "cooking_hob_program_dish_fryingsensor_meltingcheese": "Steksensor: Smälta ost",
+          "cooking_hob_program_dish_fryingsensor_meltingchocolate": "Steksensor: Smälta choklad",
+          "cooking_hob_program_dish_fryingsensor_mincedmeat": "Steksensor: Köttfärs",
+          "cooking_hob_program_dish_fryingsensor_mushrooms": "Steksensor: Svamp",
+          "cooking_hob_program_dish_fryingsensor_mussels": "Steksensor: Musslor",
+          "cooking_hob_program_dish_fryingsensor_omelettes": "Steksensor: Omeletter",
+          "cooking_hob_program_dish_fryingsensor_onionrings": "Steksensor: Lökringar",
+          "cooking_hob_program_dish_fryingsensor_pancakes": "Steksensor: Pannkakor",
+          "cooking_hob_program_dish_fryingsensor_peppers": "Steksensor: Paprika",
+          "cooking_hob_program_dish_fryingsensor_potatopancakes": "Steksensor: Rårakor",
+          "cooking_hob_program_dish_fryingsensor_poultrybreast": "Steksensor: Fågelbröst",
+          "cooking_hob_program_dish_fryingsensor_prawns": "Steksensor: Räkor",
+          "cooking_hob_program_dish_fryingsensor_reducingsauces": "Steksensor: Reducera såser",
+          "cooking_hob_program_dish_fryingsensor_ribeyemedium": "Steksensor: Ribeye (medium)",
+          "cooking_hob_program_dish_fryingsensor_ribeyerare": "Steksensor: Ribeye (blodig)",
+          "cooking_hob_program_dish_fryingsensor_sardines": "Steksensor: Sardiner",
+          "cooking_hob_program_dish_fryingsensor_sauteingvegetablesinoil": "Steksensor: Fräsa grönsaker i olja",
+          "cooking_hob_program_dish_fryingsensor_scrambledeggs": "Steksensor: Äggröra",
+          "cooking_hob_program_dish_fryingsensor_skewers": "Steksensor: Spett",
+          "cooking_hob_program_dish_fryingsensor_springrollsfrozen": "Steksensor: Vårrullar (frysta)",
+          "cooking_hob_program_dish_fryingsensor_squid": "Steksensor: Bläckfisk",
+          "cooking_hob_program_dish_fryingsensor_steaksmedium": "Steksensor: Biff (medium)",
+          "cooking_hob_program_dish_fryingsensor_steaksrare": "Steksensor: Biff (blodig)",
+          "cooking_hob_program_dish_fryingsensor_steakswelldone": "Steksensor: Biff (genomstekt)",
+          "cooking_hob_program_dish_fryingsensor_stirfriesfrozen": "Steksensor: Wok (fryst)",
+          "cooking_hob_program_dish_fryingsensor_stripsofmeat": "Steksensor: Köttstrimlor",
+          "cooking_hob_program_dish_fryingsensor_sweetsauces": "Steksensor: Söta såser",
+          "cooking_hob_program_dish_fryingsensor_tempuravegetables": "Steksensor: Tempuragrönsaker",
+          "cooking_hob_program_dish_fryingsensor_toastingbread": "Steksensor: Rosta bröd",
+          "cooking_hob_program_dish_fryingsensor_toastingnuts": "Steksensor: Rosta nötter",
+          "cooking_hob_program_dish_fryingsensor_tomatosaucewithvegetables": "Steksensor: Tomatsås med grönsaker",
+          "cooking_hob_program_dish_fryingsensor_vienneseschnitzel": "Steksensor: Wienerschnitzel",
+          "cooking_hob_program_fryingsensormode": "Steksensorläge",
+          "cooking_hob_program_powerlevelmode": "Effektnivåläge",
+          "dishcare_dishwasher_program_glassshine": "Brilliant Shine",
+          "dishcare_dishwasher_program_quickd": "QuickD"
         }
       },
       "sensor_rinse_aid": {
@@ -1034,6 +1224,26 @@
           "roundrobinflush": "Spolar system",
           "initializenewcartridge": "Initierar filterpatron"
         }
+      },
+      "sensor_water_filter_saturation": {
+        "name": "Mättnadsgrad – vattenfilter"
+      },
+      "sensor_laundry_status_idos1_fill_level": {
+        "name": "i-DOS 1 – fyllnadsnivå",
+        "state": {
+          "poor": "Låg",
+          "filled": "Fylld"
+        }
+      },
+      "sensor_laundry_status_idos2_fill_level": {
+        "name": "i-DOS 2 – fyllnadsnivå",
+        "state": {
+          "poor": "Låg",
+          "filled": "Fylld"
+        }
+      },
+      "sensor_machinecare_remaining_runs": {
+        "name": "MachineCare – återstående körningar"
       }
     },
     "select": {
@@ -1341,7 +1551,146 @@
           "consumerproducts_coffeemaker_program_cleaningmodes_replacewaterfilter": "Byt vattenfilter",
           "consumerproducts_coffeemaker_program_cleaningmodes_rinsemilksystem": "Skölj mjölksystem",
           "consumerproducts_coffeemaker_program_cleaningmodes_rinsewaterfilter": "Skölj vattenfilter",
-          "consumerproducts_coffeemaker_program_cleaningmodes_specialrinsing": "Specialsköljning"
+          "consumerproducts_coffeemaker_program_cleaningmodes_specialrinsing": "Specialsköljning",
+          "laundrycare_washerdryer_program_labeleu19_labeleu19_eco4060": "Eco 40–60",
+          "laundrycare_washerdryer_program_cotton_cotton_cotton": "Bomull",
+          "laundrycare_washerdryer_program_mix_hhmix_hhmix": "Mix",
+          "laundrycare_washerdryer_program_easycare_hhsynthetics_hhsynthetics": "Strykfritt",
+          "laundrycare_washerdryer_program_delicatessilk_delicatessilk_delicatessilk": "Fintvätt/siden",
+          "laundrycare_washerdryer_program_wool_wool_wool": "Ylle",
+          "laundrycare_washerdryer_program_spin_spin_spindrain": "Snurra och pumpa ner",
+          "laundrycare_washerdryer_program_rinse_rinse_rinse": "Sköljning",
+          "laundrycare_washerdryer_program_sportfitness_sportfitness_sportfitness": "Sportkläder",
+          "laundrycare_washerdryer_program_fastwashdry_wd45_wd45": "Wash&Dry 45",
+          "laundrycare_washerdryer_program_refreshwd_refresh_refresh": "Fräscha upp",
+          "laundrycare_washerdryer_program_automatic30_auto30_auto30": "Automatisk skontvätt",
+          "laundrycare_washerdryer_program_automatic4060_auto40_auto40": "Auto 40°",
+          "laundrycare_washerdryer_program_laundrywarming_laundrywarming_laundrywarming": "Uppvärmning av tvätt",
+          "laundrycare_washerdryer_program_hygienedrylaundry_fasthygiene_fasthygiene": "Snabb hygien",
+          "laundrycare_washerdryer_program_drumcleandry_drumcare_drumcare": "Trumskötsel och torkning",
+          "laundrycare_washerdryer_program_moistremove_drumdry_drumdry": "Fuktborttagning",
+          "laundrycare_washerdryer_program_shirtsblouses_shirtsblouses_shirtsblouses": "Skjortor",
+          "laundrycare_washerdryer_program_cotton_cottonkidswear_cottonkidswear": "Barnkläder",
+          "laundrycare_washerdryer_program_plushtoy_plushtoy_plushtoy": "Mjukisdjur",
+          "cooking_oven_program_cleaning_easyclean": "Rengöring: EasyClean",
+          "cooking_oven_program_cleaning_pyrolysis": "Rengöring: Pyrolys",
+          "cooking_oven_program_dish_automatic_conv_belly": "Auto: Sidfläsk",
+          "cooking_oven_program_dish_automatic_conv_bonelesslegoflambmedium": "Auto: Benfri lammstek (medium)",
+          "cooking_oven_program_dish_automatic_conv_bonelessporkneckjoint": "Auto: Benfri fläskkarré",
+          "cooking_oven_program_dish_automatic_conv_gooselegs": "Auto: Gåsben",
+          "cooking_oven_program_dish_automatic_conv_jointofporkwithcracklingegshoulder": "Auto: Fläskstek med svål (bog)",
+          "cooking_oven_program_dish_automatic_conv_jointofveallean": "Auto: Kalvstek (mager)",
+          "cooking_oven_program_dish_automatic_conv_legoflambonthebonewelldone": "Auto: Lammstek med ben (genomstekt)",
+          "cooking_oven_program_dish_automatic_conv_meatloafmadefromfreshmincedmeat": "Auto: Köttfärslimpa av färsk köttfärs",
+          "cooking_oven_program_dish_automatic_conv_roastporkloin": "Auto: Stekt fläskkarré",
+          "cooking_oven_program_dish_automatic_conv_sirloinmedium": "Auto: Ytterfilé (medium)",
+          "cooking_oven_program_dish_automatic_conv_slowroastjoint": "Auto: Långsamstekt stek",
+          "cooking_oven_program_dish_automatic_conv_stewwithmeat": "Auto: Köttgryta",
+          "cooking_oven_program_dish_automatic_conv_turkeybreast": "Auto: Kalkonbröst",
+          "cooking_oven_program_dish_automatic_conv_unstuffedduck": "Auto: Ofylld anka",
+          "cooking_oven_program_dish_automatic_conv_unstuffedsmallturkey": "Auto: Ofylld liten kalkon",
+          "cooking_oven_program_dish_recommendation_conv_bakesavouryfreshcookedingredients": "Rekommendation: Baka salta färska ingredienser",
+          "cooking_oven_program_dish_recommendation_conv_bonlessrolledshoulder": "Rekommendation: Benfri rullad bog",
+          "cooking_oven_program_dish_recommendation_conv_chickenparts": "Rekommendation: Kycklingdelar",
+          "cooking_oven_program_dish_recommendation_conv_chips": "Rekommendation: Pommes frites",
+          "cooking_oven_program_dish_recommendation_conv_freshlasagne": "Rekommendation: Färsk lasagne",
+          "cooking_oven_program_dish_recommendation_conv_fruitcrumble": "Rekommendation: Fruktcrumble",
+          "cooking_oven_program_dish_recommendation_conv_halvedchicken": "Rekommendation: Halv kyckling",
+          "cooking_oven_program_dish_recommendation_conv_loinjoint": "Rekommendation: Ländstek",
+          "cooking_oven_program_dish_recommendation_conv_meatprobe_bonelesslegoflambmedium": "Köttprobe: Benfri lammstek (medium)",
+          "cooking_oven_program_dish_recommendation_conv_meatprobe_jointofporkwithcracklingegshoulder": "Köttprobe: Fläskstek med svål (bog)",
+          "cooking_oven_program_dish_recommendation_conv_meatprobe_jointofveallean": "Köttprobe: Kalvstek (mager)",
+          "cooking_oven_program_dish_recommendation_conv_meatprobe_loinjoint": "Köttprobe: Ländstek",
+          "cooking_oven_program_dish_recommendation_conv_meatprobe_roastporkloin": "Köttprobe: Stekt fläskkarré",
+          "cooking_oven_program_dish_recommendation_conv_meatprobe_sirloinmedium": "Köttprobe: Ytterfilé (medium)",
+          "cooking_oven_program_dish_recommendation_conv_muffins": "Rekommendation: Muffins",
+          "cooking_oven_program_dish_recommendation_conv_partcookedbreadrollsorbaguette": "Rekommendation: Halvbakade frallor eller baguette",
+          "cooking_oven_program_dish_recommendation_conv_pizzathickcrust1slicefrozen": "Rekommendation: Pizza tjock botten, 1 bit (fryst)",
+          "cooking_oven_program_dish_recommendation_conv_pizzathincrust1slice": "Rekommendation: Pizza tunn botten, 1 bit",
+          "cooking_oven_program_dish_recommendation_conv_porkroast": "Rekommendation: Fläskstek",
+          "cooking_oven_program_dish_recommendation_conv_potatogratinrawingredients4cmdeep": "Rekommendation: Potatisgratäng, råa ingredienser, 4 cm djup",
+          "cooking_oven_program_dish_recommendation_conv_roastwholefish": "Rekommendation: Ugnsstekt hel fisk",
+          "cooking_oven_program_dish_recommendation_conv_scones": "Rekommendation: Scones",
+          "cooking_oven_program_dish_recommendation_conv_topsideandtoprump": "Rekommendation: Innanlår och rumpstek",
+          "cooking_oven_program_dish_recommendation_conv_turkeycrownbritishstyle": "Rekommendation: Kalkonkrona, brittisk stil",
+          "cooking_oven_program_dish_recommendation_conv_wholebakedpotatoes": "Rekommendation: Hela ugnsbakade potatisar",
+          "cooking_oven_program_heatingmode_3dhotair": "3D-varmluft",
+          "cooking_oven_program_heatingmode_airfry": "Air Fry",
+          "cooking_oven_program_heatingmode_grilllargearea": "Grill – stor yta",
+          "cooking_oven_program_heatingmode_hotairgentle": "Skonsam varmluft",
+          "cooking_oven_program_heatingmode_letrest": "Vila",
+          "cooking_oven_program_heatingmode_preheating": "Förvärmning",
+          "cooking_oven_program_subsequentmode_continuecooking": "Efterföljande läge: Fortsätt tillagning",
+          "cooking_oven_program_subsequentmode_keepwarm": "Efterföljande läge: Varmhållning",
+          "cooking_oven_program_subsequentmode_leavetorest": "Efterföljande läge: Låt vila",
+          "cooking_oven_program_subsequentmode_startbaking": "Efterföljande läge: Starta bakning",
+          "cooking_hob_program_dish_fryingsensor_bacon": "Steksensor: Bacon",
+          "cooking_hob_program_dish_fryingsensor_bechamelsauce": "Steksensor: Béchamelsås",
+          "cooking_hob_program_dish_fryingsensor_cheesesauce": "Steksensor: Ostsås",
+          "cooking_hob_program_dish_fryingsensor_chickennuggetsfrozen": "Steksensor: Kycklingnuggets (frysta)",
+          "cooking_hob_program_dish_fryingsensor_chop": "Steksensor: Kotlett",
+          "cooking_hob_program_dish_fryingsensor_creamsauce": "Steksensor: Gräddsås",
+          "cooking_hob_program_dish_fryingsensor_driedreadymeals": "Steksensor: Torkade färdigrätter",
+          "cooking_hob_program_dish_fryingsensor_dumplings": "Steksensor: Dumplings",
+          "cooking_hob_program_dish_fryingsensor_escalope": "Steksensor: Schnitzel",
+          "cooking_hob_program_dish_fryingsensor_escalopebreaded": "Steksensor: Schnitzel, panerad",
+          "cooking_hob_program_dish_fryingsensor_fillet": "Steksensor: Filé",
+          "cooking_hob_program_dish_fryingsensor_fishfilletbreaded": "Steksensor: Fiskfilé, panerad",
+          "cooking_hob_program_dish_fryingsensor_fishfilletplain": "Steksensor: Fiskfilé, natur",
+          "cooking_hob_program_dish_fryingsensor_fishfingersfrozen": "Steksensor: Fiskpinnar (frysta)",
+          "cooking_hob_program_dish_fryingsensor_fondue": "Steksensor: Fondue",
+          "cooking_hob_program_dish_fryingsensor_frenchfriesmadefromrawpotatoes": "Steksensor: Pommes frites av rå potatis",
+          "cooking_hob_program_dish_fryingsensor_frenchtoast": "Steksensor: Fattiga riddare",
+          "cooking_hob_program_dish_fryingsensor_friedeggsinbutter": "Steksensor: Stekt ägg i smör",
+          "cooking_hob_program_dish_fryingsensor_friedeggsinoil": "Steksensor: Stekt ägg i olja",
+          "cooking_hob_program_dish_fryingsensor_fryingcamembert": "Steksensor: Camembert",
+          "cooking_hob_program_dish_fryingsensor_fryingcroutons": "Steksensor: Krutonger",
+          "cooking_hob_program_dish_fryingsensor_fryingfishwhole": "Steksensor: Fisk (hel)",
+          "cooking_hob_program_dish_fryingsensor_fryingfrenchfriesfrozen": "Steksensor: Pommes frites (frysta)",
+          "cooking_hob_program_dish_fryingsensor_fryinggreenasparagus": "Steksensor: Grön sparris",
+          "cooking_hob_program_dish_fryingsensor_fryingmeatballs": "Steksensor: Köttbullar",
+          "cooking_hob_program_dish_fryingsensor_fryingpotatoesboiledintheirskin": "Steksensor: Skalkokt potatis",
+          "cooking_hob_program_dish_fryingsensor_fryingpreboiledsausages": "Steksensor: Förkokta korvar",
+          "cooking_hob_program_dish_fryingsensor_fryingrawsausages": "Steksensor: Råa korvar",
+          "cooking_hob_program_dish_fryingsensor_garlic": "Steksensor: Vitlök",
+          "cooking_hob_program_dish_fryingsensor_hamburgers": "Steksensor: Hamburgare",
+          "cooking_hob_program_dish_fryingsensor_meltingbutter": "Steksensor: Smälta smör",
+          "cooking_hob_program_dish_fryingsensor_meltingcheese": "Steksensor: Smälta ost",
+          "cooking_hob_program_dish_fryingsensor_meltingchocolate": "Steksensor: Smälta choklad",
+          "cooking_hob_program_dish_fryingsensor_mincedmeat": "Steksensor: Köttfärs",
+          "cooking_hob_program_dish_fryingsensor_mushrooms": "Steksensor: Svamp",
+          "cooking_hob_program_dish_fryingsensor_mussels": "Steksensor: Musslor",
+          "cooking_hob_program_dish_fryingsensor_omelettes": "Steksensor: Omeletter",
+          "cooking_hob_program_dish_fryingsensor_onionrings": "Steksensor: Lökringar",
+          "cooking_hob_program_dish_fryingsensor_pancakes": "Steksensor: Pannkakor",
+          "cooking_hob_program_dish_fryingsensor_peppers": "Steksensor: Paprika",
+          "cooking_hob_program_dish_fryingsensor_potatopancakes": "Steksensor: Rårakor",
+          "cooking_hob_program_dish_fryingsensor_poultrybreast": "Steksensor: Fågelbröst",
+          "cooking_hob_program_dish_fryingsensor_prawns": "Steksensor: Räkor",
+          "cooking_hob_program_dish_fryingsensor_reducingsauces": "Steksensor: Reducera såser",
+          "cooking_hob_program_dish_fryingsensor_ribeyemedium": "Steksensor: Ribeye (medium)",
+          "cooking_hob_program_dish_fryingsensor_ribeyerare": "Steksensor: Ribeye (blodig)",
+          "cooking_hob_program_dish_fryingsensor_sardines": "Steksensor: Sardiner",
+          "cooking_hob_program_dish_fryingsensor_sauteingvegetablesinoil": "Steksensor: Fräsa grönsaker i olja",
+          "cooking_hob_program_dish_fryingsensor_scrambledeggs": "Steksensor: Äggröra",
+          "cooking_hob_program_dish_fryingsensor_skewers": "Steksensor: Spett",
+          "cooking_hob_program_dish_fryingsensor_springrollsfrozen": "Steksensor: Vårrullar (frysta)",
+          "cooking_hob_program_dish_fryingsensor_squid": "Steksensor: Bläckfisk",
+          "cooking_hob_program_dish_fryingsensor_steaksmedium": "Steksensor: Biff (medium)",
+          "cooking_hob_program_dish_fryingsensor_steaksrare": "Steksensor: Biff (blodig)",
+          "cooking_hob_program_dish_fryingsensor_steakswelldone": "Steksensor: Biff (genomstekt)",
+          "cooking_hob_program_dish_fryingsensor_stirfriesfrozen": "Steksensor: Wok (fryst)",
+          "cooking_hob_program_dish_fryingsensor_stripsofmeat": "Steksensor: Köttstrimlor",
+          "cooking_hob_program_dish_fryingsensor_sweetsauces": "Steksensor: Söta såser",
+          "cooking_hob_program_dish_fryingsensor_tempuravegetables": "Steksensor: Tempuragrönsaker",
+          "cooking_hob_program_dish_fryingsensor_toastingbread": "Steksensor: Rosta bröd",
+          "cooking_hob_program_dish_fryingsensor_toastingnuts": "Steksensor: Rosta nötter",
+          "cooking_hob_program_dish_fryingsensor_tomatosaucewithvegetables": "Steksensor: Tomatsås med grönsaker",
+          "cooking_hob_program_dish_fryingsensor_vienneseschnitzel": "Steksensor: Wienerschnitzel",
+          "cooking_hob_program_fryingsensormode": "Steksensorläge",
+          "cooking_hob_program_powerlevelmode": "Effektnivåläge",
+          "dishcare_dishwasher_program_glassshine": "Brilliant Shine",
+          "dishcare_dishwasher_program_quickd": "QuickD"
         }
       },
       "select_sensitivity_turbidity": {
@@ -1716,7 +2065,8 @@
           "short": "Kort",
           "medium": "Medel",
           "long": "Lång",
-          "verylong": "Mycket lång"
+          "verylong": "Mycket lång",
+          "recommended": "Rekommenderad"
         }
       },
       "select_oven_signal_duration": {
@@ -1724,7 +2074,8 @@
         "state": {
           "short": "Kort",
           "medium": "Medel",
-          "long": "Lång"
+          "long": "Lång",
+          "onlyonetime": "Bara en gång"
         }
       },
       "select_refrigerator_door_assistant_freezer_trigger": {
@@ -1760,6 +2111,194 @@
           "fanstage02": "2",
           "fanstage03": "3"
         }
+      },
+      "select_laundry_idos2_content": {
+        "name": "i-DOS 2 – innehåll",
+        "state": {
+          "softener": "Sköljmedel",
+          "detergent": "Tvättmedel"
+        }
+      },
+      "select_laundry_idos2_level": {
+        "name": "i-DOS 2 – nivå",
+        "state": {
+          "off": "Av",
+          "light": "Lätt",
+          "normal": "Normal",
+          "strong": "Stark"
+        }
+      },
+      "select_laundry_idos1_level": {
+        "name": "i-DOS 1 – nivå",
+        "state": {
+          "off": "Av",
+          "light": "Lätt",
+          "normal": "Normal",
+          "strong": "Stark"
+        }
+      },
+      "select_laundry_vario_perfect": {
+        "name": "VarioPerfect",
+        "state": {
+          "off": "Av",
+          "ecoperfect": "EcoPerfect",
+          "speedperfect": "SpeedPerfect"
+        }
+      },
+      "select_laundry_hygienic_steam_intensity": {
+        "name": "Hygienisk ånga – intensitet",
+        "state": {
+          "middle": "Medel",
+          "high": "Hög"
+        }
+      },
+      "select_laundry_multiple_soak": {
+        "name": "Flera blötläggningar",
+        "state": {
+          "off": "Av",
+          "plus1": "Plus 1",
+          "plus2": "Plus 2",
+          "plus3": "Plus 3"
+        }
+      },
+      "select_laundry_rinseplus": {
+        "name": "Extra sköljning",
+        "state": {
+          "off": "Av",
+          "plus1": "Plus 1",
+          "plus2": "Plus 2",
+          "plus3": "Plus 3"
+        }
+      },
+      "select_laundry_spin_speed": {
+        "name": "Centrifugeringshastighet",
+        "state": {
+          "off": "Av",
+          "uloff": "Ingen centrifugering",
+          "ullow": "Låg",
+          "ulmedium": "Medel",
+          "ulhigh": "Hög",
+          "auto": "Auto",
+          "max": "Max",
+          "rpm400": "400 varv/min",
+          "rpm600": "600 varv/min",
+          "rpm700": "700 varv/min",
+          "rpm800": "800 varv/min",
+          "rpm900": "900 varv/min",
+          "rpm1000": "1000 varv/min",
+          "rpm1200": "1200 varv/min",
+          "rpm1400": "1400 varv/min",
+          "rpm1500": "1500 varv/min",
+          "rpm1600": "1600 varv/min"
+        }
+      },
+      "select_laundry_option_stains": {
+        "name": "Fläckar",
+        "state": {
+          "off": "Av",
+          "babyfood": "Barnmat",
+          "perspiration": "Svett",
+          "socks": "Strumpor",
+          "butteroil": "Smör/olja",
+          "tea": "Te",
+          "tomatosauce": "Tomatsås",
+          "strawberry": "Jordgubbe",
+          "orange": "Apelsin",
+          "blood": "Blod",
+          "egg": "Ägg",
+          "mud": "Lera",
+          "grass": "Gräs",
+          "coffee": "Kaffe",
+          "cosmetics": "Kosmetika",
+          "redwine": "Rödvin",
+          "chocolate": "Choklad"
+        }
+      },
+      "select_laundry_option_temperature": {
+        "name": "Tvättemperatur",
+        "state": {
+          "cold": "Kallt",
+          "ulcold": "Kall",
+          "ulwarm": "Varm",
+          "ulhot": "Het",
+          "ulextrahot": "Extra het",
+          "auto": "Auto",
+          "max": "Max",
+          "gc20": "20 °C",
+          "gc30": "30 °C",
+          "gc40": "40 °C",
+          "gc50": "50 °C",
+          "gc60": "60 °C",
+          "gc70": "70 °C",
+          "gc80": "80 °C",
+          "gc90": "90 °C"
+        }
+      },
+      "select_laundry_option_water_and_rinse_plus": {
+        "name": "Vatten + sköljning",
+        "state": {
+          "off": "Av",
+          "plus1": "Plus 1",
+          "plus2": "Plus 2",
+          "plus3": "Plus 3"
+        }
+      },
+      "select_chiller_common_preset": {
+        "name": "Kylzon – förinställning",
+        "state": {
+          "meatfish": "29°F 💧 (Kött/fisk)",
+          "fruit": "32°F 💧 (Frukt)",
+          "vegetables": "32°F 💧💧 (Grönsaker)",
+          "beverages": "34°F 💧 (Drycker)",
+          "snacks": "40°F 💧 (Snacks/övrigt)",
+          "custom": "Anpassad"
+        }
+      },
+      "select_chiller_left_humidity": {
+        "name": "Kylzon vänster – luftfuktighet",
+        "state": {
+          "low": "Låg",
+          "high": "Hög"
+        }
+      },
+      "select_chiller_right_humidity": {
+        "name": "Kylzon höger – luftfuktighet",
+        "state": {
+          "low": "Låg",
+          "high": "Hög"
+        }
+      },
+      "select_hob_ventilation": {
+        "name": "Ventilation"
+      },
+      "select_temperature_unit": {
+        "name": "Temperaturenhet",
+        "state": {
+          "celsius": "Celsius",
+          "fahrenheit": "Fahrenheit"
+        }
+      },
+      "select_hood_carbon_filter_type": {
+        "name": "Kolfiltertyp",
+        "state": {
+          "none": "Inget",
+          "basiccarbonfilter": "Standardkolfilter",
+          "regenerativecarbonfilter": "Regenererbart kolfilter"
+        }
+      },
+      "select_hood_light_startup": {
+        "name": "Belysning – vid start",
+        "state": {
+          "turnonlight": "Tänd",
+          "keeplightoff": "Håll släckt"
+        }
+      },
+      "select_hood_light_shutdown": {
+        "name": "Belysning – vid avstängning",
+        "state": {
+          "turnofflight": "Släck",
+          "keeplighton": "Håll tänd"
+        }
       }
     },
     "button": {
@@ -1777,6 +2316,24 @@
       },
       "button_resume": {
         "name": "Fortsätt"
+      },
+      "button_mains_power_off": {
+        "name": "Stäng av strömmen"
+      },
+      "button_hood_carbon_filter_reset": {
+        "name": "Återställ kolfilter"
+      },
+      "button_hood_grease_filter_reset": {
+        "name": "Återställ fettfilter"
+      },
+      "button_hood_regenerative_carbon_filter_reset": {
+        "name": "Återställ regenererbart kolfilter"
+      },
+      "button_hood_regenerative_carbon_filter_lifetime_reset": {
+        "name": "Återställ livslängd – regenererbart kolfilter"
+      },
+      "button_water_filter_reset": {
+        "name": "Återställ vattenfilter"
       }
     },
     "number": {
@@ -1830,6 +2387,21 @@
       },
       "number_start_in": {
         "name": "Startar om"
+      },
+      "number_setpoint_chiller_common": {
+        "name": "Temperatur – kylzon"
+      },
+      "number_light_internal_brightness": {
+        "name": "Invändigt ljus – ljusstyrka"
+      },
+      "number_finish_in": {
+        "name": "Klar om"
+      },
+      "number_setting_alarm_clock": {
+        "name": "Alarm"
+      },
+      "number_setting_alarm_clock_groupe": {
+        "name": "Alarm{group_name}"
       }
     },
     "light": {
@@ -1847,6 +2419,9 @@
       },
       "light_cooking_ambient_lighting": {
         "name": "Stämningsljus"
+      },
+      "light_logo": {
+        "name": "Logotypljus"
       }
     },
     "fan": {
