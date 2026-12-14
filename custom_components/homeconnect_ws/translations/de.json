@@ -2641,7 +2641,7 @@
   "services": {
     "start_program": {
       "name": "Programm starten",
-      "description": "Startet das ausgewählte Programm",
+      "description": "Startet das ausgewählte Programm oder das unter 'Programm' angegebene Programm",
       "fields": {
         "device_id": {
           "name": "Gerät",
@@ -2654,6 +2654,14 @@
         "finish_in": {
           "name": "Fertig in",
           "description": "Zeit, in der das Programm fertig sein soll"
+        },
+        "program": {
+          "name": "Programm",
+          "description": "Programm, das direkt gestartet werden soll, ohne es vorher auszuwählen. Programmschlüssel (z. B. Cooking.Oven.Program.HeatingMode.3DHotAir) oder sein Name in der Programmauswahl"
+        },
+        "options": {
+          "name": "Optionen",
+          "description": "Programmoptionen für den Start, als Optionsschlüssel und Wert (z. B. Cooking.Oven.Option.SetpointTemperature: 180)"
         }
       }
     },

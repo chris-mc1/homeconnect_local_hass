@@ -13,6 +13,16 @@ start_program:
       required: false
       selector:
         duration:
+    program:
+      required: false
+      example: "cooking_oven_program_heatingmode_3dhotair"
+      selector:
+        text:
+    options:
+      required: false
+      example: '{"Cooking.Oven.Option.SetpointTemperature": 180}'
+      selector:
+        object:
 
 set_start_in:
   fields:

@@ -7,7 +7,7 @@ import logging
 from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING, Never
+from typing import TYPE_CHECKING, Any, Never
 
 import voluptuous as vol
 from homeassistant.config_entries import ConfigEntry
@@ -44,6 +44,7 @@ if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant, ServiceCall, ServiceResponse
     from homeassistant.helpers.typing import ConfigType
     from homeconnect_websocket import HomeAppliance
+    from homeconnect_websocket.entities import Program
 
     from .entity_descriptions import _EntityDescriptionsType
 
@@ -81,6 +82,39 @@ class HCConfig:
 type HCConfigEntry = ConfigEntry[HCData]
 
 HC_KEY: HassKey[HCConfig] = HassKey(DOMAIN)
+
+
+def _get_program_or_raise(config_entry: HCConfigEntry, name: str) -> Program:
+    """Get a Program by its key or by its name in the Program select."""
+    programs = config_entry.runtime_data.appliance.programs
+    if name in programs:
+        return programs[name]
+    mapping = {}
+    for description in config_entry.runtime_data.available_entity_descriptions.get("program", []):
+        mapping.update(description.mapping or {})
+    for key, option in mapping.items():
+        if option == name and key in programs:
+            return programs[key]
+    raise ServiceValidationError(
+        translation_domain=DOMAIN,
+        translation_key="program_not_available",
+        translation_placeholders={"program": name},
+    )
+
+
+def _get_options_or_raise(appliance: HomeAppliance, options: dict) -> dict[int, Any]:
+    """Map option keys to their uid."""
+    option_values = {}
+    for key, value in options.items():
+        entity = appliance.entities.get(key)
+        if entity is None:
+            raise ServiceValidationError(
+                translation_domain=DOMAIN,
+                translation_key="option_not_available",
+                translation_placeholders={"option": key},
+            )
+        option_values[entity.uid] = value
+    return option_values
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
@@ -137,16 +171,24 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             )
             options[entity.uid] = _duration_to_seconds(call.data["finish_in"])
 
-        if appliance.selected_program:
-            try:
-                await appliance.selected_program.start(options)
-            except CodeResponsError as exc:
-                _raise_start_error(exc)
+        options.update(_get_options_or_raise(appliance, call.data.get("options", {})))
+
+        if "program" in call.data:
+            # Start the given Program directly, without selecting it first.
+            # Some appliances (e.g. ovens in standby) don't accept a selection,
+            # but do accept starting a Program.
+            program = _get_program_or_raise(config_entry, call.data["program"])
+        elif appliance.selected_program:
+            program = appliance.selected_program
         else:
             raise ServiceValidationError(
                 translation_domain=DOMAIN,
                 translation_key="no_program_selected",
             )
+        try:
+            await program.start(options)
+        except CodeResponsError as exc:
+            _raise_start_error(exc)
 
     @error_decorator
     async def handle_set_start_in(call: ServiceCall) -> ServiceResponse:
