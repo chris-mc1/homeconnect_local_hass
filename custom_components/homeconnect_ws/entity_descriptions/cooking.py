@@ -99,6 +99,16 @@ def generate_oven_event(appliance: HomeAppliance) -> EntityDescriptions:
                     value_off={"Off"},
                 )
             )
+            descriptions["acknowledge_button"].append(
+                [
+                    HCButtonEntityDescription(
+                        key=f"button_acknowledge_alarm_{group[0]}",
+                        translation_key="button_oven_acknowledge_alarm",
+                        translation_placeholders={"group_name": group_name},
+                        entity=entity,
+                    )
+                ]
+            )
         descriptions["event"].append(
             HCEventEntityDescription(
                 key=f"event_oven_cavity_{group[0]}",

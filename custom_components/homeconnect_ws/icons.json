@@ -158,6 +158,12 @@
                 "state": {
                     "on": "mdi:water-alert"
                 }
+            },
+            "binary_sensor_alarm_clock_elapsed": {
+                "default": "mdi:alarm"
+            },
+            "binary_sensor_oven_alarm_clock_elapsed": {
+                "default": "mdi:alarm"
             }
         },
         "sensor": {
@@ -378,6 +384,12 @@
             },
             "button_refrigerator_open_door": {
                 "default": "mdi:door"
+            },
+            "button_acknowledge_alarm": {
+                "default": "mdi:alarm-check"
+            },
+            "button_oven_acknowledge_alarm": {
+                "default": "mdi:alarm-check"
             }
         },
         "number": {
@@ -389,6 +401,12 @@
             },
             "number_light_internal_brightness": {
                 "default": "mdi:lightbulb"
+            },
+            "number_setting_alarm_clock": {
+                "default": "mdi:alarm"
+            },
+            "number_setting_alarm_clock_groupe": {
+                "default": "mdi:alarm"
             }
         },
         "event": {

@@ -513,6 +513,11 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             },
         ),
     ],
+    "acknowledge_button": [
+        HCButtonEntityDescription(
+            key="button_acknowledge_alarm", entity="BSH.Common.Event.AlarmClockElapsed"
+        )
+    ],
     "wifi": [generate_wifi],
     "dynamic": [generate_power_switch, generate_program, generate_door_state],
 }

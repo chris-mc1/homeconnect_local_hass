@@ -3581,6 +3581,12 @@
       },
       "button_refrigerator_open_door": {
         "name": "Open door"
+      },
+      "button_acknowledge_alarm": {
+        "name": "Acknowledge Alarm Clock"
+      },
+      "button_oven_acknowledge_alarm": {
+        "name": "Acknowledge Alarm Clock{group_name}"
       }
     },
     "number": {
