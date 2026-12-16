@@ -15,8 +15,10 @@ from custom_components.homeconnect_ws.helpers import get_groups_from_regex
 
 from .descriptions_definitions import (
     EntityDescriptions,
+    EventTypeMapping,
     HCBinarySensorEntityDescription,
     HCButtonEntityDescription,
+    HCEventEntityDescription,
     HCFanEntityDescription,
     HCLightEntityDescription,
     HCNumberEntityDescription,
@@ -78,7 +80,7 @@ def generate_oven_event(appliance: HomeAppliance) -> EntityDescriptions:
     """Get Oven event descriptions."""
     pattern = re.compile(r"^Cooking\.Oven\.Event\.Cavity\.([0-9]*)\..*$")
     groups = get_groups_from_regex(appliance, pattern)
-    descriptions = EntityDescriptions(binary_sensor=[])
+    descriptions = EntityDescriptions(binary_sensor=[], event=[])
     for group in groups:
         group_name = f" {int(group[0])}"
         if len(groups) == 1:
@@ -97,6 +99,30 @@ def generate_oven_event(appliance: HomeAppliance) -> EntityDescriptions:
                     value_off={"Off"},
                 )
             )
+        descriptions["event"].append(
+            HCEventEntityDescription(
+                key=f"event_oven_cavity_{group[0]}",
+                translation_key="event_oven_cavity",
+                translation_placeholders={"group_name": group_name},
+                events={
+                    f"Cooking.Oven.Event.Cavity.{group[0]}.ProgramAborted": EventTypeMapping(
+                        on="program_aborted"
+                    ),
+                    f"Cooking.Oven.Event.Cavity.{group[0]}.ProgramFinished": EventTypeMapping(
+                        on="program_finished"
+                    ),
+                    f"Cooking.Oven.Event.Cavity.{group[0]}.RegularPreheatFinished": EventTypeMapping(  # noqa: E501
+                        on="preheat_finished"
+                    ),
+                    f"Cooking.Oven.Event.Cavity.{group[0]}.FastPreheatFinished": EventTypeMapping(
+                        on="fast_preheat_finished"
+                    ),
+                    f"Cooking.Oven.Event.Cavity.{group[0]}.AlarmClockElapsed": EventTypeMapping(
+                        on="alarm_clock_elapsed"
+                    ),
+                },
+            )
+        )
 
     return descriptions
 

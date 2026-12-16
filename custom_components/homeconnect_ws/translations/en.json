@@ -3678,6 +3678,48 @@
       "fan_hood": {
         "name": "Fan"
       }
+    },
+    "event": {
+      "event_program": {
+        "name": "Program Event",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "program_finished": "Finished",
+              "program_aborted": "Aborted",
+              "preheat_finished": "Preheat finished",
+              "drying_finished": "Drying finished"
+            }
+          }
+        }
+      },
+      "event_favourite_button": {
+        "name": "Favourite Button",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "long_press_end": "Long press end",
+              "long_press_start": "Long press start",
+              "press_end": "Press end",
+              "press_start": "Press start"
+            }
+          }
+        }
+      },
+      "event_oven_cavity": {
+        "name": "Cavity{group_name} event",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "program_finished": "Program finished",
+              "program_aborted": "Program aborted",
+              "preheat_finished": "Regular preheat finished",
+              "fast_preheat_finished": "Fast preheat finished",
+              "alarm_clock_elapsed": "Alarm Clock Elapsed"
+            }
+          }
+        }
+      }
     }
   },
   "services": {

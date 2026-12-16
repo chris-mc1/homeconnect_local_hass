@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 from homeassistant.components.binary_sensor import (
     BinarySensorDeviceClass,
 )
+from homeassistant.components.event import ButtonEventType, EventDeviceClass
 from homeassistant.components.number import NumberDeviceClass, NumberMode
 from homeassistant.components.sensor import (
     SensorDeviceClass,
@@ -27,8 +28,10 @@ from homeconnect_websocket.entities import Execution
 
 from .descriptions_definitions import (
     EntityDescriptions,
+    EventTypeMapping,
     HCBinarySensorEntityDescription,
     HCButtonEntityDescription,
+    HCEventEntityDescription,
     HCNumberEntityDescription,
     HCSelectEntityDescription,
     HCSensorEntityDescription,
@@ -483,6 +486,31 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             native_unit_of_measurement=UnitOfTime.SECONDS,
             native_max_value=sys.float_info.max,
             mode=NumberMode.BOX,
+        ),
+    ],
+    "event": [
+        HCEventEntityDescription(
+            key="event_program",
+            events={
+                "BSH.Common.Event.ProgramFinished": EventTypeMapping(on="program_finished"),
+                "BSH.Common.Event.ProgramAborted": EventTypeMapping(on="program_aborted"),
+                "Cooking.Common.Event.PreheatFinished": EventTypeMapping(on="preheat_finished"),
+                "LaundryCare.Dryer.Event.DryingProcessFinished": EventTypeMapping(
+                    on="drying_finished"
+                ),
+            },
+        ),
+        HCEventEntityDescription(
+            key="event_favourite_button",
+            device_class=EventDeviceClass.BUTTON,
+            events={
+                "BSH.Common.Event.Favorite.001.ExternalTrigger": EventTypeMapping(
+                    on=ButtonEventType.PRESS_START, off=ButtonEventType.PRESS_END
+                ),
+                "BSH.Common.Event.Favorite.002.ExternalTrigger": EventTypeMapping(
+                    on=ButtonEventType.LONG_PRESS_START, off=ButtonEventType.LONG_PRESS_END
+                ),
+            },
         ),
     ],
     "wifi": [generate_wifi],

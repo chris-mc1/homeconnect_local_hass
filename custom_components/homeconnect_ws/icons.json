@@ -390,6 +390,11 @@
             "number_light_internal_brightness": {
                 "default": "mdi:lightbulb"
             }
+        },
+        "event": {
+            "event_favourite_button": {
+                "default": "mdi:gesture-tap-button"
+            }
         }
     },
     "services": {
