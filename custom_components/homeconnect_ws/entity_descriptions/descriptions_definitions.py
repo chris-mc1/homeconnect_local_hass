@@ -143,6 +143,7 @@ class EntityDescriptions(TypedDict):
     light: list[HCLightEntityDescription]
     fan: list[HCFanEntityDescription]
     event: list[HCEventEntityDescription]
+    acknowledge_button: list[HCButtonEntityDescription]
 
 
 _EntityDescriptionsDefinitionsType = dict[
@@ -161,6 +162,7 @@ _EntityDescriptionsDefinitionsType = dict[
         "light",
         "fan",
         "event",
+        "acknowledge_button",
         "dynamic",
     ],
     list[
@@ -185,6 +187,7 @@ _EntityDescriptionsType = dict[
         "light",
         "fan",
         "event",
+        "acknowledge_button",
     ],
     list[HCEntityDescription],
 ]

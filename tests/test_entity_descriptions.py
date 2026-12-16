@@ -344,6 +344,7 @@ TRANSLATION_DOMAINS = {
     "switch": "switch",
     "wifi": "sensor",
     "event": "event",
+    "acknowledge_button": "button",
 }
 
 

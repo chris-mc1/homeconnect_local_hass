@@ -247,6 +247,9 @@ ENTITY_DESCRIPTIONS: _EntityDescriptionsType = {
             },
         ),
     ],
+    "acknowledge_button": [
+        HCButtonEntityDescription(key="Test.Acknowledge", name="Acknowledge", entity="Test.Event1")
+    ],
 }
 DEVICE_DESCRIPTION = DeviceDescription(
     status=[

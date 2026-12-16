@@ -13,7 +13,7 @@ from .helpers import create_entities, error_decorator
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
     from homeassistant.helpers.entity_platform import AddEntitiesCallback
-    from homeconnect_websocket.entities import ActiveProgram, Command
+    from homeconnect_websocket.entities import ActiveProgram, Command, Event
 
     from . import HCConfigEntry
     from .entity_descriptions.descriptions_definitions import HCButtonEntityDescription
@@ -28,7 +28,12 @@ async def async_setup_entry(
 ) -> None:
     """Set up button platform."""
     entities = create_entities(
-        {"button": HCButton, "start_button": HCStartButton}, config_entry.runtime_data
+        {
+            "button": HCButton,
+            "start_button": HCStartButton,
+            "acknowledge_button": HCAcknowledgeButton,
+        },
+        config_entry.runtime_data,
     )
     async_add_entites(entities)
 
@@ -39,6 +44,7 @@ class HCButton(HCEntity, ButtonEntity):
     _entity: Command
     entity_description: HCButtonEntityDescription
 
+    @error_decorator
     async def async_press(self) -> None:
         await self._entity.set_value(True)
 
@@ -60,3 +66,18 @@ class HCStartButton(HCEntity, ButtonEntity):
     @error_decorator
     async def async_press(self) -> None:
         await self._runtime_data.appliance.selected_program.start()
+
+
+class HCAcknowledgeButton(HCEntity, ButtonEntity):
+    """Acknowledge Event Button Entity."""
+
+    _entity: Event
+    entity_description: HCButtonEntityDescription
+
+    @property
+    def available(self) -> bool:
+        return super().available and self._entity.value == "Present"
+
+    @error_decorator
+    async def async_press(self) -> None:
+        await self._entity.acknowledge()

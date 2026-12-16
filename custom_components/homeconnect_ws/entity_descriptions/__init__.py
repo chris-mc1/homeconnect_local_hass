@@ -67,6 +67,7 @@ def get_available_entities(appliance: HomeAppliance) -> EntityDescriptions:  # n
         "light": [],
         "fan": [],
         "event": [],
+        "acknowledge_button": [],
     }
     appliance_entities = set(appliance.entities)
     for description_type, descriptions in get_all_entity_description().items():
