@@ -60,6 +60,7 @@ def get_available_entities(appliance: HomeAppliance) -> EntityDescriptions:
         "select": [],
         "sensor": [],
         "start_button": [],
+        "start_pause_button": [],
         "switch": [],
         "mains_power_switch": [],
         "wifi": [],
@@ -93,6 +94,19 @@ def get_available_entities(appliance: HomeAppliance) -> EntityDescriptions:
             description
             for description in available_entities["button"]
             if description.key != "button_mains_power_off"
+        ]
+    button_keys = {description.key for description in available_entities["button"]}
+    if available_entities["start_button"] and {
+        "button_pause_program",
+        "button_resume_program",
+    }.issubset(button_keys):
+        # one button that starts, pauses or resumes depending on the operation state
+        available_entities["start_pause_button"] = available_entities["start_button"]
+        available_entities["start_button"] = []
+        available_entities["button"] = [
+            description
+            for description in available_entities["button"]
+            if description.key not in ("button_pause_program", "button_resume_program")
         ]
     return available_entities
 
