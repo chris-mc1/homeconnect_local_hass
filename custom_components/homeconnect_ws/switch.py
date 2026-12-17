@@ -99,10 +99,14 @@ class HCMainsPowerSwitch(HCSwitch):
     async def async_turn_on(self, **kwargs: Any) -> None:
         if self.is_on:
             return
-        raise HomeAssistantError(translation_domain=DOMAIN, translation_key="power_on_not_supported")
+        raise HomeAssistantError(
+            translation_domain=DOMAIN, translation_key="power_on_not_supported"
+        )
 
     @error_decorator
     async def async_turn_off(self, **kwargs: Any) -> None:
         if not self._connected:
             return
-        await self._runtime_data.appliance.entities["BSH.Common.Command.MainsPowerOff"].set_value(True)
+        await self._runtime_data.appliance.entities["BSH.Common.Command.MainsPowerOff"].set_value(
+            True
+        )
