@@ -495,6 +495,12 @@ COOKING_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity="Cooking.Hood.Setting.SensorSensitivity",
             mode=NumberMode.AUTO,
         ),
+        HCNumberEntityDescription(
+            key="number_oven_meatprobe_temperature",
+            entity="Cooking.Oven.Option.MeatProbeTemperature",
+            native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+            mode=NumberMode.AUTO,
+        ),
     ],
     "select": [
         HCSelectEntityDescription(
@@ -569,6 +575,11 @@ COOKING_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity="Cooking.Hood.Setting.WorkingLightShutdownSetting",
             has_state_translation=True,
             entity_category=EntityCategory.CONFIG,
+        ),
+        HCSelectEntityDescription(
+            key="select_oven_meatprobe_temperature",
+            entity="Cooking.Oven.Option.MeatProbeTemperatureV2",
+            has_state_translation=True,
         ),
     ],
     "switch": [
