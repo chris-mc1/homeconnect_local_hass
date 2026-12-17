@@ -24,7 +24,7 @@ from homeassistant.const import (
     UnitOfTime,
     UnitOfVolume,
 )
-from homeconnect_websocket.entities import Execution
+from homeconnect_websocket.entities import Access, Execution
 
 from .descriptions_definitions import (
     EntityDescriptions,
@@ -94,16 +94,29 @@ def generate_power_switch(appliance: HomeAppliance) -> EntityDescriptions:
                         )
                     ]
 
-        entity_descriptions["select"] = [
-            HCSelectEntityDescription(
-                key="select_power_state",
-                entity="BSH.Common.Setting.PowerState",
-                options=[value.lower() for value in settable_states],
-                has_state_translation=True,
-                # more then two power states
-                entity_registry_enabled_default=len(settable_states) > 2,
-            )
-        ]
+        if len(settable_states) > 1:
+            entity_descriptions["select"] = [
+                HCSelectEntityDescription(
+                    key="select_power_state",
+                    entity="BSH.Common.Setting.PowerState",
+                    options=[value.lower() for value in settable_states],
+                    has_state_translation=True,
+                    # more then two power states
+                    entity_registry_enabled_default=len(settable_states) > 2,
+                )
+            ]
+
+        if len(settable_states) <= 1 and "BSH.Common.Command.MainsPowerOff" in appliance.entities:
+            # PowerState can't be switched (e.g. dryers only report "On"):
+            # switch off with the MainsPowerOff command instead
+            entity_descriptions["mains_power_switch"] = [
+                HCSwitchEntityDescription(
+                    key="switch_power_state",
+                    entity="BSH.Common.Setting.PowerState",
+                    device_class=SwitchDeviceClass.SWITCH,
+                    available_access=(Access.READ, Access.READ_WRITE),
+                )
+            ]
     return entity_descriptions
 
 

@@ -1445,5 +1445,10 @@
         "name": "Avvio tra"
       }
     }
+  },
+  "exceptions": {
+    "power_on_not_supported": {
+      "message": "L'elettrodomestico si accende solo dalla macchina"
+    }
   }
 }
