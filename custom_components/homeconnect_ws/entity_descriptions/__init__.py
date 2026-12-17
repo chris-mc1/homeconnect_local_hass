@@ -87,6 +87,13 @@ def get_available_entities(appliance: HomeAppliance) -> EntityDescriptions:
                     all_subscribed_entities.update(description.entities)
                 if appliance_entities.issuperset(all_subscribed_entities):
                     available_entities[description_type].append(description)
+    if available_entities["mains_power_switch"]:
+        # the power switch already turns the appliance off with MainsPowerOff
+        available_entities["button"] = [
+            description
+            for description in available_entities["button"]
+            if description.key != "button_mains_power_off"
+        ]
     return available_entities
 
 
