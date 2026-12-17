@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from copy import copy
 from ipaddress import ip_address
 from typing import TYPE_CHECKING
 from unittest.mock import ANY, Mock
@@ -18,7 +19,7 @@ from custom_components.homeconnect_ws.const import (
     CONF_PSK,
     DOMAIN,
 )
-from homeassistant.config_entries import SOURCE_ZEROCONF
+from homeassistant.config_entries import SOURCE_IGNORE, SOURCE_ZEROCONF
 from homeassistant.const import CONF_DESCRIPTION, CONF_DEVICE_ID, CONF_HOST, CONF_NAME
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
@@ -221,4 +222,50 @@ async def test_zeroconf_invalid_discovery_info(
 
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "invalid_discovery_info"
+    mock_setup_entry.assert_not_awaited()
+
+
+async def test_zeroconf_update_multiple_addresses(
+    hass: HomeAssistant,
+    mock_setup_entry: AsyncMock,
+) -> None:
+    """Test updating host from zeroconf discovery."""
+    mock_config = MockConfigEntry(
+        domain=DOMAIN,
+        data=MOCK_CONFIG_DATA,
+        unique_id=MOCK_TLS_DEVICE_ID,
+    )
+    mock_config.add_to_hass(hass)
+    zeroconf_data = copy(MOCK_ZEROCONF_DATA)
+    zeroconf_data.ip_address = ip_address("fe80::1")
+    zeroconf_data.ip_addresses = [ip_address("1.2.3.4"), ip_address("fe80::1")]
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_ZEROCONF}, data=zeroconf_data
+    )
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+    assert mock_config.data[CONF_HOST] == "1.2.3.4"
+    mock_setup_entry.assert_not_awaited()
+
+
+async def test_zeroconf_update_ignored(
+    hass: HomeAssistant,
+    mock_setup_entry: AsyncMock,
+) -> None:
+    """Test updating host on ignored entry."""
+    mock_config = MockConfigEntry(
+        domain=DOMAIN,
+        unique_id=MOCK_TLS_DEVICE_ID,
+        source=SOURCE_IGNORE,
+    )
+    mock_config.add_to_hass(hass)
+
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_ZEROCONF}, data=MOCK_ZEROCONF_DATA
+    )
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+    assert mock_config.data == {}
     mock_setup_entry.assert_not_awaited()
