@@ -170,6 +170,11 @@ ENTITY_DESCRIPTIONS: _EntityDescriptionsType = {
             key="Test.ActiveProgram", name="ActiveProgram", entity="Test.ActiveProgram"
         )
     ],
+    "start_pause_button": [
+        HCButtonEntityDescription(
+            key="Test.StartPause", name="StartPause", entity="Test.ActiveProgram"
+        )
+    ],
     "switch": [
         HCSwitchEntityDescription(key="Test.Switch", name="Switch", entity="Test.Switch"),
         HCSwitchEntityDescription(
@@ -216,6 +221,13 @@ ENTITY_DESCRIPTIONS: _EntityDescriptionsType = {
 }
 DEVICE_DESCRIPTION = DeviceDescription(
     status=[
+        EntityDescription(
+            uid=120,
+            name="BSH.Common.Status.OperationState",
+            enumeration={"1": "Ready", "3": "Run", "4": "Pause"},
+            available=True,
+            access=Access.READ,
+        ),
         EntityDescription(
             uid=100,
             name="Test.BinarySensor",
@@ -404,7 +416,19 @@ DEVICE_DESCRIPTION = DeviceDescription(
             name="Test.AbortProgram",
             available=True,
             access=Access.READ_WRITE,
-        )
+        ),
+        EntityDescription(
+            uid=301,
+            name="BSH.Common.Command.PauseProgram",
+            available=True,
+            access=Access.READ_WRITE,
+        ),
+        EntityDescription(
+            uid=302,
+            name="BSH.Common.Command.ResumeProgram",
+            available=True,
+            access=Access.READ_WRITE,
+        ),
     ],
     option=[
         EntityDescription(

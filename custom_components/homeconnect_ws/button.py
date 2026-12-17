@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from homeconnect_websocket.entities import ActiveProgram, Command
     from homeconnect_websocket.entities import Entity as HcEntity
 
-    from . import HCConfigEntry
+    from . import HCConfigEntry, HCData
     from .entity_descriptions.descriptions_definitions import HCButtonEntityDescription
 
 PARALLEL_UPDATES = 0
@@ -81,8 +81,12 @@ class HCStartPauseButton(HCStartButton):
     paused; name and icon follow the action.
     """
 
-    def __init__(self, *args, **kwargs) -> None:
-        super().__init__(*args, **kwargs)
+    def __init__(
+        self,
+        entity_description: HCButtonEntityDescription,
+        runtime_data: HCData,
+    ) -> None:
+        super().__init__(entity_description, runtime_data)
         entities = self._runtime_data.appliance.entities
         self._operation_state: HcEntity | None = entities.get("BSH.Common.Status.OperationState")
         self._pause: Command = entities["BSH.Common.Command.PauseProgram"]
