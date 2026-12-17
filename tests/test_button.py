@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 
 from homeassistant.components.button import DOMAIN as BUTTON_DOMAIN
 from homeassistant.components.button import SERVICE_PRESS
-from homeassistant.const import ATTR_ENTITY_ID, ATTR_FRIENDLY_NAME
+from homeassistant.const import ATTR_ENTITY_ID, ATTR_FRIENDLY_NAME, ATTR_ICON
 from homeconnect_websocket.message import Action, Message
 
 from . import setup_config_entry
@@ -88,4 +88,66 @@ async def test_abort(
             action=Action.POST,
             data={"uid": 300, "value": True},
         )
+    )
+
+
+async def test_start_pause_resume(
+    hass: HomeAssistant,
+    mock_appliance: MockAppliance,
+    patch_entity_description: None,
+) -> None:
+    """Test the combined start/pause/resume button."""
+    entity_id = "button.fake_brand_homeappliance_start"
+    assert await setup_config_entry(hass, CONFIG_ENTRIES[0])
+    await mock_appliance.entities["Test.SelectedProgram"].update({"value": 500})
+    operation_state = mock_appliance.entities["BSH.Common.Status.OperationState"]
+
+    async def press() -> None:
+        await hass.services.async_call(
+            domain=BUTTON_DOMAIN,
+            service=SERVICE_PRESS,
+            service_data={ATTR_ENTITY_ID: entity_id},
+            blocking=True,
+        )
+
+    # ready, the button starts the selected program
+    await operation_state.update({"value": 1})
+    await hass.async_block_till_done()
+    state = hass.states.get(entity_id)
+    assert state.attributes[ATTR_ICON] == "mdi:play"
+    assert state.name == "Fake_brand HomeAppliance Start"
+    await press()
+    mock_appliance.session.send_sync.assert_awaited_once_with(
+        Message(
+            resource="/ro/activeProgram",
+            action=Action.POST,
+            data={
+                "program": 500,
+                "options": [{"uid": 401, "value": None}, {"uid": 402, "value": None}],
+            },
+        )
+    )
+    mock_appliance.session.send_sync.reset_mock()
+
+    # running, the button pauses
+    await operation_state.update({"value": 3})
+    await hass.async_block_till_done()
+    state = hass.states.get(entity_id)
+    assert state.attributes[ATTR_ICON] == "mdi:pause"
+    assert state.name == "Fake_brand HomeAppliance Pause"
+    await press()
+    mock_appliance.session.send_sync.assert_awaited_once_with(
+        Message(resource="/ro/values", action=Action.POST, data={"uid": 301, "value": True})
+    )
+    mock_appliance.session.send_sync.reset_mock()
+
+    # paused, the button resumes
+    await operation_state.update({"value": 4})
+    await hass.async_block_till_done()
+    state = hass.states.get(entity_id)
+    assert state.attributes[ATTR_ICON] == "mdi:play-pause"
+    assert state.name == "Fake_brand HomeAppliance Resume"
+    await press()
+    mock_appliance.session.send_sync.assert_awaited_once_with(
+        Message(resource="/ro/values", action=Action.POST, data={"uid": 302, "value": True})
     )

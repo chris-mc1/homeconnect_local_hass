@@ -3647,6 +3647,9 @@
     }
   },
   "exceptions": {
+    "power_on_not_supported": {
+      "message": "The appliance can only be switched on at the appliance itself"
+    },
     "start_in_not_available": {
       "message": "'Start in' is not available on this Appliance"
     },

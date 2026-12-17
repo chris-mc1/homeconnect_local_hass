@@ -60,7 +60,9 @@ def get_available_entities(appliance: HomeAppliance) -> EntityDescriptions:
         "select": [],
         "sensor": [],
         "start_button": [],
+        "start_pause_button": [],
         "switch": [],
+        "mains_power_switch": [],
         "wifi": [],
         "light": [],
         "fan": [],
@@ -86,7 +88,32 @@ def get_available_entities(appliance: HomeAppliance) -> EntityDescriptions:
                     all_subscribed_entities.update(description.entities)
                 if appliance_entities.issuperset(all_subscribed_entities):
                     available_entities[description_type].append(description)
+    _combine_entities(available_entities)
     return available_entities
+
+
+def _combine_entities(available_entities: _EntityDescriptionsType) -> None:
+    """Drop entities whose function is covered by a combined entity."""
+    if available_entities["mains_power_switch"]:
+        # the power switch already turns the appliance off with MainsPowerOff
+        available_entities["button"] = [
+            description
+            for description in available_entities["button"]
+            if description.key != "button_mains_power_off"
+        ]
+    button_keys = {description.key for description in available_entities["button"]}
+    if available_entities["start_button"] and {
+        "button_pause_program",
+        "button_resume_program",
+    }.issubset(button_keys):
+        # one button that starts, pauses or resumes depending on the operation state
+        available_entities["start_pause_button"] = available_entities["start_button"]
+        available_entities["start_button"] = []
+        available_entities["button"] = [
+            description
+            for description in available_entities["button"]
+            if description.key not in ("button_pause_program", "button_resume_program")
+        ]
 
 
 __all__ = [

@@ -1402,6 +1402,12 @@
       },
       "button_start_program": {
         "name": "Avviare"
+      },
+      "button_pause_program": {
+        "name": "Pausa"
+      },
+      "button_resume_program": {
+        "name": "Riprendi"
       }
     },
     "number": {
@@ -1444,6 +1450,11 @@
       "number_start_in": {
         "name": "Avvio tra"
       }
+    }
+  },
+  "exceptions": {
+    "power_on_not_supported": {
+      "message": "L'elettrodomestico si accende solo dalla macchina"
     }
   }
 }
