@@ -110,6 +110,11 @@ class HCProgram(HCSelect):
     async def async_select_option(self, option: str) -> None:
         selected_program = self._runtime_data.appliance.programs[self._rev_programs[option]]
         if selected_program.execution in (Execution.SELECT_ONLY, Execution.SELECT_AND_START):
-            await selected_program.select()
+            # Select the program without carrying over the option values of the
+            # previous program: the appliance applies the new program's defaults.
+            # Some appliances (e.g. Bosch WTY877H8IT dryer) do not report
+            # fullOptionSet for activeProgram, so the library defaults to sending
+            # every option and the appliance answers ProcessStateNotCompliant.
+            await selected_program.select(override_options=True)
         elif selected_program.execution == Execution.START_ONLY:
             await selected_program.start()
