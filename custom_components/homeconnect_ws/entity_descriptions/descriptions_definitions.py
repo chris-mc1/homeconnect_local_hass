@@ -125,6 +125,7 @@ class EntityDescriptions(TypedDict):
     sensor: list[HCSensorEntityDescription]
     start_button: list[HCButtonEntityDescription]
     switch: list[HCSwitchEntityDescription]
+    mains_power_switch: list[HCSwitchEntityDescription]
     wifi: list[HCSensorEntityDescription]
     light: list[HCLightEntityDescription]
     fan: list[HCFanEntityDescription]

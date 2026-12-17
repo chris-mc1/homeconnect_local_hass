@@ -61,6 +61,7 @@ def get_available_entities(appliance: HomeAppliance) -> EntityDescriptions:
         "sensor": [],
         "start_button": [],
         "switch": [],
+        "mains_power_switch": [],
         "wifi": [],
         "light": [],
         "fan": [],
