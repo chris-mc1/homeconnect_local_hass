@@ -349,6 +349,9 @@
                     "celsius": "mdi:temperature-celsius",
                     "fahrenheit": "mdi:temperature-fahrenheit"
                 }
+            },
+            "select_interior_light_mode": {
+                "default": "mdi:lightbulb-auto"
             }
         },
         "button": {

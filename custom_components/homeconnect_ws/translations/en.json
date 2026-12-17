@@ -3546,6 +3546,13 @@
           "gc80": "80°C",
           "gc90": "90°C"
         }
+      },
+      "select_interior_light_mode": {
+        "name": "Internal Light Mode",
+        "state": {
+          "applianceondooropen": "Appliance on Door open",
+          "alwaysondooropen": "Always on Door open"
+        }
       }
     },
     "button": {
