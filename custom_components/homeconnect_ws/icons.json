@@ -410,6 +410,12 @@
             },
             "number_setting_alarm_clock_groupe": {
                 "default": "mdi:alarm"
+            },
+            "number_cooking_button_tone_volume": {
+                "default": "mdi:volume-high"
+            },
+            "number_cooking_signal_volume": {
+                "default": "mdi:volume-high"
             }
         },
         "event": {

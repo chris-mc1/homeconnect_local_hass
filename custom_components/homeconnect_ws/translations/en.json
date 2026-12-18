@@ -224,6 +224,18 @@
       },
       "switch_eco_dry": {
         "name": "EcoDry"
+      },
+      "switch_oven_heating_signal": {
+        "name": "Heating signal"
+      },
+      "switch_oven_door_opener_delay": {
+        "name": "Door opener delay"
+      },
+      "switch_oven_rotary_spit": {
+        "name": "Rotary spit"
+      },
+      "switch_oven_quick_roast": {
+        "name": "Quick roast"
       }
     },
     "binary_sensor": {
@@ -470,6 +482,9 @@
       },
       "binary_sensor_coffeemaker_door": {
         "name": "Door"
+      },
+      "binary_sensor_meatprobe_plugged": {
+        "name": "Meat probe plugged in"
       }
     },
     "sensor": {
@@ -3629,6 +3644,40 @@
           "98dc": "98 °C",
           "99dc": "99 °C"
         }
+      },
+      "select_cooking_button_tone_type": {
+        "name": "Button tone",
+        "state": {
+          "off": "Off",
+          "tone01": "Tone 1",
+          "tone02": "Tone 2"
+        }
+      },
+      "select_oven_idle_screen": {
+        "name": "Idle Screen",
+        "state": {
+          "standard": "Standard",
+          "reduced": "Reduced"
+        }
+      },
+      "select_oven_touchkey_color": {
+        "name": "Touch key color",
+        "state": {
+          "grey": "Grey",
+          "white": "White"
+        }
+      },
+      "select_oven_standby_display": {
+        "name": "Standby display",
+        "state": {
+          "off": "Off",
+          "clock": "Clock",
+          "clockandlogo": "Clock and logo",
+          "date": "Date",
+          "dateandlogo": "Date and logo",
+          "clockanddate": "Clock and date",
+          "clockanddateandlogo": "Clock, date and logo"
+        }
       }
     },
     "button": {
@@ -3744,6 +3793,12 @@
       },
       "number_oven_meatprobe_temperature": {
         "name": "Meatprobe Temperature"
+      },
+      "number_cooking_button_tone_volume": {
+        "name": "Button tone volume"
+      },
+      "number_cooking_signal_volume": {
+        "name": "Signal volume"
       }
     },
     "light": {

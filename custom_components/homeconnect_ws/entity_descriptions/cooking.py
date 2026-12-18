@@ -6,6 +6,7 @@ import re
 import sys
 from typing import TYPE_CHECKING
 
+from homeassistant.components.binary_sensor import BinarySensorDeviceClass
 from homeassistant.components.number import NumberDeviceClass, NumberMode
 from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.components.switch import SwitchDeviceClass
@@ -501,6 +502,24 @@ COOKING_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             native_unit_of_measurement=UnitOfTemperature.CELSIUS,
             mode=NumberMode.AUTO,
         ),
+        HCNumberEntityDescription(
+            key="number_oven_display_brightness",
+            entity="Cooking.Common.Setting.DisplayBrightness",
+            entity_category=EntityCategory.CONFIG,
+            mode=NumberMode.AUTO,
+        ),
+        HCNumberEntityDescription(
+            key="number_cooking_button_tone_volume",
+            entity="Cooking.Common.Setting.ButtonToneVolume",
+            entity_category=EntityCategory.CONFIG,
+            mode=NumberMode.AUTO,
+        ),
+        HCNumberEntityDescription(
+            key="number_cooking_signal_volume",
+            entity="Cooking.Common.Setting.SignalVolume",
+            entity_category=EntityCategory.CONFIG,
+            mode=NumberMode.AUTO,
+        ),
     ],
     "select": [
         HCSelectEntityDescription(
@@ -581,6 +600,30 @@ COOKING_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity="Cooking.Oven.Option.MeatProbeTemperatureV2",
             has_state_translation=True,
         ),
+        HCSelectEntityDescription(
+            key="select_cooking_button_tone_type",
+            entity="Cooking.Common.Setting.ButtonToneType",
+            entity_category=EntityCategory.CONFIG,
+            has_state_translation=True,
+        ),
+        HCSelectEntityDescription(
+            key="select_oven_idle_screen",
+            entity="Cooking.Oven.Setting.IdleScreen",
+            entity_category=EntityCategory.CONFIG,
+            has_state_translation=True,
+        ),
+        HCSelectEntityDescription(
+            key="select_oven_touchkey_color",
+            entity="Cooking.Oven.Setting.TouchkeyColor",
+            entity_category=EntityCategory.CONFIG,
+            has_state_translation=True,
+        ),
+        HCSelectEntityDescription(
+            key="select_oven_standby_display",
+            entity="Cooking.Oven.Setting.StandbyDisplay",
+            entity_category=EntityCategory.CONFIG,
+            has_state_translation=True,
+        ),
     ],
     "switch": [
         HCSwitchEntityDescription(
@@ -623,6 +666,28 @@ COOKING_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity_category=EntityCategory.CONFIG,
             value_mapping=("IndicationOn", "IndicationOff"),
         ),
+        HCSwitchEntityDescription(
+            key="switch_oven_heating_signal",
+            entity="Cooking.Oven.Setting.HeatingSignal",
+            device_class=SwitchDeviceClass.SWITCH,
+            entity_category=EntityCategory.CONFIG,
+        ),
+        HCSwitchEntityDescription(
+            key="switch_oven_door_opener_delay",
+            entity="Cooking.Oven.Setting.DoorOpenerDelay",
+            device_class=SwitchDeviceClass.SWITCH,
+            entity_category=EntityCategory.CONFIG,
+        ),
+        HCSwitchEntityDescription(
+            key="switch_oven_rotary_spit",
+            entity="Cooking.Oven.Option.RotarySpit",
+            device_class=SwitchDeviceClass.SWITCH,
+        ),
+        HCSwitchEntityDescription(
+            key="switch_oven_quick_roast",
+            entity="Cooking.Oven.Option.QuickRoast",
+            device_class=SwitchDeviceClass.SWITCH,
+        ),
     ],
     "light": [generate_hood_light, generate_hood_ambient_light],
     "fan": [generate_hood_fan],
@@ -648,7 +713,13 @@ COOKING_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity_category=EntityCategory.CONFIG,
         ),
     ],
-    "binary_sensor": [],
+    "binary_sensor": [
+        HCBinarySensorEntityDescription(
+            key="binary_sensor_meatprobe_plugged",
+            entity="Cooking.Oven.Status.MeatprobePlugged",
+            device_class=BinarySensorDeviceClass.PLUG,
+        ),
+    ],
     "event_sensor": [
         HCSensorEntityDescription(
             key="sensor_oven_water_tank",
