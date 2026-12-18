@@ -1878,6 +1878,17 @@
       },
       "sensor_laundry_peak_spin_speed": {
         "name": "Peak Spin Speed"
+      },
+      "sensor_stopwatch_state": {
+        "name": "Stopwatch state",
+        "state": {
+          "off": "Off",
+          "running": "Running",
+          "paused": "Paused"
+        }
+      },
+      "sensor_stopwatch_time": {
+        "name": "Stopwatch time"
       }
     },
     "select": {
@@ -3719,6 +3730,12 @@
       },
       "button_oven_acknowledge_alarm": {
         "name": "Acknowledge Alarm Clock{group_name}"
+      },
+      "button_stopwatch_start_pause_resume": {
+        "name": "Stopwatch"
+      },
+      "button_stopwatch_reset": {
+        "name": "Stopwatch reset"
       }
     },
     "number": {

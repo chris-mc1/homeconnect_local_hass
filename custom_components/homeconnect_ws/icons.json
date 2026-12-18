@@ -296,6 +296,17 @@
             },
             "sensor_laundry_peak_spin_speed": {
                 "default": "mdi:lightning-bolt"
+            },
+            "sensor_stopwatch_time": {
+                "default": "mdi:timer-outline"
+            },
+            "sensor_stopwatch_state": {
+                "default": "mdi:timer-outline",
+                "state": {
+                    "off": "mdi:timer-off-outline",
+                    "running": "mdi:timer-play-outline",
+                    "paused": "mdi:timer-pause-outline"
+                }
             }
         },
         "select": {
@@ -393,6 +404,12 @@
             },
             "button_oven_acknowledge_alarm": {
                 "default": "mdi:alarm-check"
+            },
+            "button_stopwatch_start_pause_resume": {
+                "default": "mdi:timer-outline"
+            },
+            "button_stopwatch_reset": {
+                "default": "mdi:timer-refresh-outline"
             }
         },
         "number": {

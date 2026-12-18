@@ -243,6 +243,14 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             key="button_mains_power_off",
             entity="BSH.Common.Command.MainsPowerOff",
         ),
+        HCButtonEntityDescription(
+            key="button_stopwatch_start_pause_resume",
+            entity="BSH.Common.Command.StopWatchStartPauseResume",
+        ),
+        HCButtonEntityDescription(
+            key="button_stopwatch_reset",
+            entity="BSH.Common.Command.StopWatchReset",
+        ),
     ],
     "binary_sensor": [
         HCBinarySensorEntityDescription(
@@ -444,6 +452,18 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             device_class=SensorDeviceClass.WATER,
             native_unit_of_measurement=UnitOfVolume.MILLILITERS,
             state_class=SensorStateClass.TOTAL_INCREASING,
+        ),
+        HCSensorEntityDescription(
+            key="sensor_stopwatch_time",
+            entity="BSH.Common.Status.StopWatchTime",
+            device_class=SensorDeviceClass.DURATION,
+            native_unit_of_measurement=UnitOfTime.SECONDS,
+        ),
+        HCSensorEntityDescription(
+            key="sensor_stopwatch_state",
+            entity="BSH.Common.Status.StopWatchState",
+            device_class=SensorDeviceClass.ENUM,
+            has_state_translation=True,
         ),
     ],
     "start_button": [generate_start_button],
