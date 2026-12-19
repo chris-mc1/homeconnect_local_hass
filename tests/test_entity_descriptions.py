@@ -27,6 +27,7 @@ from custom_components.homeconnect_ws.entity_descriptions.refrigeration import (
 from custom_components.homeconnect_ws.helpers import merge_dicts
 from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.components.switch import SwitchDeviceClass
+from homeassistant.const import UnitOfTemperature
 from homeconnect_websocket.entities import Access, DeviceDescription, EntityDescription
 
 if TYPE_CHECKING:
@@ -285,6 +286,48 @@ async def test_internal_light_brightness(mock_homeconnect_appliance: MockApplian
     # No brightness at all
     appliance = await mock_homeconnect_appliance(description={})
     assert generate_internal_light_brightness(appliance) is None
+
+
+OVEN_FAHRENHEIT = DeviceDescription(
+    status=[
+        EntityDescription(
+            uid=0x6001,
+            name="Cooking.Oven.Status.Cavity.001.CurrentTemperatureFahrenheit",
+            access=Access.READ,
+            available=True,
+        ),
+    ],
+    option=[
+        EntityDescription(
+            uid=0x6002,
+            name="Cooking.Oven.Option.SetpointTemperatureFahrenheit",
+            access=Access.READ_WRITE,
+            available=True,
+            max=575,
+            min=85,
+        ),
+    ],
+)
+
+
+async def test_oven_fahrenheit(mock_homeconnect_appliance: MockApplianceType) -> None:
+    """Test ovens that report temperatures in Fahrenheit (e.g. Gaggenau, US)."""
+    appliance = await mock_homeconnect_appliance(description=OVEN_FAHRENHEIT)
+    available = entity_descriptions.get_available_entities(appliance)
+
+    sensors = {d.key: d for d in available["sensor"]}
+    sensor = sensors["sensor_oven_current_temperature_fahrenheit_001"]
+    assert sensor.entity == "Cooking.Oven.Status.Cavity.001.CurrentTemperatureFahrenheit"
+    assert sensor.native_unit_of_measurement == UnitOfTemperature.FAHRENHEIT
+    assert sensor.translation_key == "sensor_oven_current_temperature_group"
+
+    numbers = {d.key: d for d in available["number"]}
+    number = numbers["number_oven_setpoint_temperature_fahrenheit"]
+    assert number.entity == "Cooking.Oven.Option.SetpointTemperatureFahrenheit"
+    assert number.native_unit_of_measurement == UnitOfTemperature.FAHRENHEIT
+    assert number.translation_key == "number_oven_setpoint_temperature"
+    # The Celsius setpoint isn't offered when the appliance doesn't have it
+    assert "number_oven_setpoint_temperature" not in numbers
 
 
 EVENT = {
