@@ -74,6 +74,20 @@ def generate_oven_status(appliance: HomeAppliance) -> EntityDescriptions:
                 )
             )
 
+        # Temperature (appliances set to Fahrenheit, e.g. Gaggenau in the US)
+        entity = f"Cooking.Oven.Status.Cavity.{group[0]}.CurrentTemperatureFahrenheit"
+        if entity in appliance.entities:
+            descriptions["sensor"].append(
+                HCSensorEntityDescription(
+                    key=f"sensor_oven_current_temperature_fahrenheit_{group[0]}",
+                    translation_key="sensor_oven_current_temperature_group",
+                    translation_placeholders={"group_name": group_name},
+                    entity=entity,
+                    device_class=SensorDeviceClass.TEMPERATURE,
+                    native_unit_of_measurement=UnitOfTemperature.FAHRENHEIT,
+                )
+            )
+
     return descriptions
 
 
@@ -465,6 +479,14 @@ COOKING_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity="Cooking.Oven.Option.SetpointTemperature",
             device_class=NumberDeviceClass.TEMPERATURE,
             native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+            mode=NumberMode.AUTO,
+        ),
+        HCNumberEntityDescription(
+            key="number_oven_setpoint_temperature_fahrenheit",
+            translation_key="number_oven_setpoint_temperature",
+            entity="Cooking.Oven.Option.SetpointTemperatureFahrenheit",
+            device_class=NumberDeviceClass.TEMPERATURE,
+            native_unit_of_measurement=UnitOfTemperature.FAHRENHEIT,
             mode=NumberMode.AUTO,
         ),
         HCNumberEntityDescription(
