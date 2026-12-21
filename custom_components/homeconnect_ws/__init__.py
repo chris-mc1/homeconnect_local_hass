@@ -7,7 +7,7 @@ import logging
 from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING, Never
+from typing import TYPE_CHECKING, Any, Never
 
 import voluptuous as vol
 from homeassistant.config_entries import ConfigEntry
@@ -44,6 +44,7 @@ if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant, ServiceCall, ServiceResponse
     from homeassistant.helpers.typing import ConfigType
     from homeconnect_websocket import HomeAppliance
+    from homeconnect_websocket.entities import Program
 
     from .entity_descriptions import _EntityDescriptionsType
 
@@ -83,6 +84,70 @@ type HCConfigEntry = ConfigEntry[HCData]
 HC_KEY: HassKey[HCConfig] = HassKey(DOMAIN)
 
 
+def _program_to_start(
+    appliance: HomeAppliance,
+    name: str | None,
+    *,
+    select_only: bool,
+) -> tuple[Program | None, bool]:
+    """
+    Get the Program for start_program and whether to send only the given options.
+
+    A named Program is started directly with only the given options. This is needed for
+    start-only Programs (no selectable Program) and for options like a hood's VentingLevel,
+    which are ignored when written to a running Program.
+
+    ``select_only`` means the Program is only selected, not started. That needs a named
+    Program, selecting the already selected Program would do nothing.
+    """
+    if select_only and name is None:
+        raise ServiceValidationError(
+            translation_domain=DOMAIN,
+            translation_key="select_only_without_program",
+        )
+    if name is None:
+        return appliance.selected_program, False
+    program = appliance.programs.get(name)
+    if program is None:
+        raise ServiceValidationError(
+            translation_domain=DOMAIN,
+            translation_key="program_not_available",
+        )
+    return program, True
+
+
+def _raise_start_error(err: CodeResponsError) -> Never:
+    """Raise a ServiceValidationError for a failed Program write."""
+    raise ServiceValidationError(
+        translation_domain=DOMAIN,
+        translation_key="start_program_error",
+        translation_placeholders={"code": err.code, "resource": err.resource},
+    ) from None
+
+
+async def _write_program(
+    program: Program,
+    options: dict[int, Any],
+    *,
+    select_only: bool,
+    override_options: bool,
+) -> None:
+    """
+    Write the Program to the Appliance, either as start or as select.
+
+    The SelectedProgram root declares its own ``fullOptionSet``, which can differ from
+    the one of the ActiveProgram root, so the options that have to travel along a select
+    are left to the Appliance.
+    """
+    try:
+        if select_only:
+            await program.select(options)
+        else:
+            await program.start(options, override_options=override_options)
+    except CodeResponsError as exc:
+        _raise_start_error(exc)
+
+
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Set up integration global config."""
     hass.data.setdefault(DOMAIN, HCConfig())
@@ -105,13 +170,6 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             + int(data.get("minutes", 0)) * 60
             + int(data.get("seconds", 0))
         )
-
-    def _raise_start_error(err: CodeResponsError) -> Never:
-        raise ServiceValidationError(
-            translation_domain=DOMAIN,
-            translation_key="start_program_error",
-            translation_placeholders={"code": err.code, "resource": err.resource},
-        ) from None
 
     async def _set_value_or_raise(entity: Entity, relative_time_in_seconds: int) -> None:
         try:
@@ -137,11 +195,20 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
             )
             options[entity.uid] = _duration_to_seconds(call.data["finish_in"])
 
-        if appliance.selected_program:
-            try:
-                await appliance.selected_program.start(options)
-            except CodeResponsError as exc:
-                _raise_start_error(exc)
+        for key, value in call.data.get("options", {}).items():
+            options[_get_entity_or_raise(appliance, key, "option_not_available").uid] = value
+
+        select_only = call.data.get("select_only", False)
+        program, override_options = _program_to_start(
+            appliance, call.data.get("program"), select_only=select_only
+        )
+        if program:
+            await _write_program(
+                program,
+                options,
+                select_only=select_only,
+                override_options=override_options,
+            )
         else:
             raise ServiceValidationError(
                 translation_domain=DOMAIN,
