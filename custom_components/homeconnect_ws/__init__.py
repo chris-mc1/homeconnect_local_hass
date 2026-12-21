@@ -212,13 +212,13 @@ async def async_setup_entry(
     )
 
     if mac := appliance.info.get("mac"):
-        device_info["connections"] = {(CONNECTION_NETWORK_MAC, format_mac(mac))}
+        device_info.connections = {(CONNECTION_NETWORK_MAC, format_mac(mac))}
 
     if brand := appliance.info.get("brand"):
-        device_info["manufacturer"] = brand.capitalize()
+        device_info.manufacturer = brand.capitalize()
 
     if (type_ := appliance.info.get("type")) and brand:
-        device_info["name"] = f"{brand.capitalize()} {type_}"
+        device_info.name = f"{brand.capitalize()} {type_}"
 
     available_entities = get_available_entities(appliance)
 

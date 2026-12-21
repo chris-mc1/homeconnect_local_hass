@@ -773,14 +773,25 @@
         "name": "预计剩余程序时间"
       },
       "sensor_oven_water_tank": {
+        "name": "水箱",
+        "state": {
+          "ok": "正常",
+          "empty": "空",
+          "unplugged": "未连接"
+        }
+      },
+      "sensor_oven_water_tank_group": {
         "name": "水箱{group_name}",
         "state": {
-          "unplugged": "未连接",
+          "ok": "正常",
           "empty": "空",
-          "ok": "正常"
+          "unplugged": "未连接"
         }
       },
       "sensor_oven_current_temperature": {
+        "name": "当前温度"
+      },
+      "sensor_oven_current_temperature_group": {
         "name": "当前温度{group_name}"
       },
       "sensor_heatup_progress": {
