@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 from homeassistant.components.binary_sensor import (
     BinarySensorDeviceClass,
 )
+from homeassistant.components.event import ButtonEventType, EventDeviceClass
 from homeassistant.components.number import NumberDeviceClass, NumberMode
 from homeassistant.components.sensor import (
     SensorDeviceClass,
@@ -19,14 +20,18 @@ from homeassistant.const import (
     PERCENTAGE,
     SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
     EntityCategory,
+    UnitOfEnergy,
     UnitOfTime,
+    UnitOfVolume,
 )
 from homeconnect_websocket.entities import Execution
 
 from .descriptions_definitions import (
     EntityDescriptions,
+    EventTypeMapping,
     HCBinarySensorEntityDescription,
     HCButtonEntityDescription,
+    HCEventEntityDescription,
     HCNumberEntityDescription,
     HCSelectEntityDescription,
     HCSensorEntityDescription,
@@ -51,7 +56,7 @@ def generate_start_button(appliance: HomeAppliance) -> EntityDescriptions:
     """Get Start Button description."""
     programs = list(
         filter(
-            lambda program: program.execution == Execution.SELECT_AND_START,
+            lambda program: program.execution in (Execution.SELECT_AND_START, Execution.NONE),
             appliance.programs.values(),
         )
     )
@@ -102,17 +107,45 @@ def generate_power_switch(appliance: HomeAppliance) -> EntityDescriptions:
     return entity_descriptions
 
 
-def generate_door_state(appliance: HomeAppliance) -> HCSensorEntityDescription | None:
+APPLIANCE_SPECIFIC_DOORS = frozenset(
+    {
+        "Refrigeration.Common.Status.Door.ChillerCommon",
+        "Refrigeration.Common.Status.Door.Freezer",
+        "Refrigeration.Common.Status.Door.Refrigerator",
+        "Refrigeration.FridgeFreezer.Status.ChillerCommon",
+        "Refrigeration.FridgeFreezer.Status.DoorFreezer",
+        "Refrigeration.FridgeFreezer.Status.DoorRefrigerator",
+    }
+)
+
+
+def generate_door_state(appliance: HomeAppliance) -> EntityDescriptions:
     """Get Door sensor description."""
-    entity = appliance.entities.get("BSH.Common.Status.DoorState")
-    if entity and len(entity.enum) > 2:
-        return HCSensorEntityDescription(
-            key="sensor_door_state",
-            entity="BSH.Common.Status.DoorState",
-            device_class=SensorDeviceClass.ENUM,
-            has_state_translation=True,
-        )
-    return None
+    descriptions = EntityDescriptions()
+
+    ## Appliance does not have specific door sensors
+    if APPLIANCE_SPECIFIC_DOORS.isdisjoint(appliance.entities):
+        descriptions["binary_sensor"] = [
+            HCBinarySensorEntityDescription(
+                key="binary_sensor_door_state",
+                entity="BSH.Common.Status.DoorState",
+                device_class=BinarySensorDeviceClass.DOOR,
+                value_on={"Open", "Ajar"},
+                value_off={"Closed", "Locked"},
+            )
+        ]
+
+        entity = appliance.entities.get("BSH.Common.Status.DoorState")
+        if entity and len(entity.enum) > 2:
+            descriptions["sensor"] = [
+                HCSensorEntityDescription(
+                    key="sensor_door_state",
+                    entity="BSH.Common.Status.DoorState",
+                    device_class=SensorDeviceClass.ENUM,
+                    has_state_translation=True,
+                )
+            ]
+    return descriptions
 
 
 def generate_program(appliance: HomeAppliance) -> EntityDescriptions:
@@ -210,15 +243,16 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             key="button_mains_power_off",
             entity="BSH.Common.Command.MainsPowerOff",
         ),
+        HCButtonEntityDescription(
+            key="button_stopwatch_start_pause_resume",
+            entity="BSH.Common.Command.StopWatchStartPauseResume",
+        ),
+        HCButtonEntityDescription(
+            key="button_stopwatch_reset",
+            entity="BSH.Common.Command.StopWatchReset",
+        ),
     ],
     "binary_sensor": [
-        HCBinarySensorEntityDescription(
-            key="binary_sensor_door_state",
-            entity="BSH.Common.Status.DoorState",
-            device_class=BinarySensorDeviceClass.DOOR,
-            value_on={"Open", "Ajar"},
-            value_off={"Closed", "Locked"},
-        ),
         HCBinarySensorEntityDescription(
             key="binary_sensor_aqua_stop",
             device_class=BinarySensorDeviceClass.PROBLEM,
@@ -404,7 +438,33 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity_category=EntityCategory.DIAGNOSTIC,
             entity_registry_enabled_default=False,
         ),
-        generate_door_state,
+        HCSensorEntityDescription(
+            key="sensor_energy_consumed",
+            entity="BSH.Common.Status.Program.All.Energy.Consumed",
+            device_class=SensorDeviceClass.ENERGY,
+            native_unit_of_measurement=UnitOfEnergy.WATT_HOUR,
+            suggested_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
+            state_class=SensorStateClass.TOTAL_INCREASING,
+        ),
+        HCSensorEntityDescription(
+            key="sensor_water_consumed",
+            entity="BSH.Common.Status.Program.All.Water.Consumed",
+            device_class=SensorDeviceClass.WATER,
+            native_unit_of_measurement=UnitOfVolume.MILLILITERS,
+            state_class=SensorStateClass.TOTAL_INCREASING,
+        ),
+        HCSensorEntityDescription(
+            key="sensor_stopwatch_time",
+            entity="BSH.Common.Status.StopWatchTime",
+            device_class=SensorDeviceClass.DURATION,
+            native_unit_of_measurement=UnitOfTime.SECONDS,
+        ),
+        HCSensorEntityDescription(
+            key="sensor_stopwatch_state",
+            entity="BSH.Common.Status.StopWatchState",
+            device_class=SensorDeviceClass.ENUM,
+            has_state_translation=True,
+        ),
     ],
     "start_button": [generate_start_button],
     "switch": [
@@ -448,6 +508,36 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             mode=NumberMode.BOX,
         ),
     ],
+    "event": [
+        HCEventEntityDescription(
+            key="event_program",
+            events={
+                "BSH.Common.Event.ProgramFinished": EventTypeMapping(on="program_finished"),
+                "BSH.Common.Event.ProgramAborted": EventTypeMapping(on="program_aborted"),
+                "Cooking.Common.Event.PreheatFinished": EventTypeMapping(on="preheat_finished"),
+                "LaundryCare.Dryer.Event.DryingProcessFinished": EventTypeMapping(
+                    on="drying_finished"
+                ),
+            },
+        ),
+        HCEventEntityDescription(
+            key="event_favourite_button",
+            device_class=EventDeviceClass.BUTTON,
+            events={
+                "BSH.Common.Event.Favorite.001.ExternalTrigger": EventTypeMapping(
+                    on=ButtonEventType.PRESS_START, off=ButtonEventType.PRESS_END
+                ),
+                "BSH.Common.Event.Favorite.002.ExternalTrigger": EventTypeMapping(
+                    on=ButtonEventType.LONG_PRESS_START, off=ButtonEventType.LONG_PRESS_END
+                ),
+            },
+        ),
+    ],
+    "acknowledge_button": [
+        HCButtonEntityDescription(
+            key="button_acknowledge_alarm", entity="BSH.Common.Event.AlarmClockElapsed"
+        )
+    ],
     "wifi": [generate_wifi],
-    "dynamic": [generate_power_switch, generate_program],
+    "dynamic": [generate_power_switch, generate_program, generate_door_state],
 }

@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING, Any, TypedDict
 from zipfile import ZipFile
 
 import homeassistant.helpers.config_validation as cv
-import voluptuous as vol
+import probatio
 from homeassistant.components.file_upload import process_uploaded_file
 from homeassistant.config_entries import SOURCE_IGNORE, ConfigFlow
 from homeassistant.const import (
@@ -34,7 +34,6 @@ from homeconnect_websocket import (
     AuthenticationError,
     ConnectionFailedError,
     ConnectionState,
-    HomeAppliance,
     ParserError,
     parse_device_description,
 )
@@ -50,6 +49,7 @@ from .const import (
     CONF_PSK,
     DOMAIN,
 )
+from .helpers import create_appliance
 
 if TYPE_CHECKING:
     from homeassistant.config_entries import ConfigFlowResult
@@ -61,14 +61,14 @@ if TYPE_CHECKING:
 
 _LOGGER = logging.getLogger(__name__)
 
-CONFIG_FILE_SCHEMA = vol.Schema(
+CONFIG_FILE_SCHEMA = probatio.Schema(
     {
-        vol.Required(CONF_FILE): FileSelector(config=FileSelectorConfig(accept=".zip")),
+        probatio.Required(CONF_FILE): FileSelector(config=FileSelectorConfig(accept=".zip")),
     }
 )
-CONFIG_HOST_SCHEMA = vol.Schema(
+CONFIG_HOST_SCHEMA = probatio.Schema(
     {
-        vol.Required(CONF_HOST): cv.string,
+        probatio.Required(CONF_HOST): cv.string,
     }
 )
 
@@ -235,9 +235,9 @@ class HomeConnectConfigFlow(ConfigFlow, domain=DOMAIN):
             await self.async_set_unique_id(appliance_options[0]["value"])
             return await self.async_step_set_data()
         _LOGGER.debug("Found %s Appliances not setup", len(appliance_options))
-        schema = vol.Schema(
+        schema = probatio.Schema(
             {
-                vol.Required(CONF_DEVICE): SelectSelector(
+                probatio.Required(CONF_DEVICE): SelectSelector(
                     SelectSelectorConfig(options=appliance_options, sort=True)
                 )
             }
@@ -262,10 +262,9 @@ class HomeConnectConfigFlow(ConfigFlow, domain=DOMAIN):
             if state == ConnectionState.CONNECTED:
                 event.set()
 
-        appliance = HomeAppliance(
+        appliance = create_appliance(
             description=device_description,
             host=self.data[CONF_HOST],
-            app_name="Homeassistant",
             app_id=self.data[CONF_DEVICE_ID],
             psk64=self.data[CONF_PSK],
             iv64=self.data.get(CONF_AES_IV, None),
@@ -343,6 +342,7 @@ class HomeConnectConfigFlow(ConfigFlow, domain=DOMAIN):
         _LOGGER.debug("Reauth flow initialized")
         self.reauth_entry = self.hass.config_entries.async_get_entry(self.context["entry_id"])
         self.data[CONF_HOST] = self.reauth_entry.data[CONF_HOST]
+        self.data[CONF_DEVICE_ID] = self.reauth_entry.data[CONF_DEVICE_ID]
         return await self.async_step_upload()
 
     async def async_step_set_data(
@@ -356,12 +356,14 @@ class HomeConnectConfigFlow(ConfigFlow, domain=DOMAIN):
         try:
             appliance_info = appliance["info"]
 
-            self.data[CONF_DEVICE_ID] = random.randbytes(4).hex()  # noqa: S311
-            self.data[CONF_NAME] = f"{appliance_info['brand']} {appliance_info['type']}"
-            self.data[CONF_DESCRIPTION_FILENAME] = (
-                self.data[CONF_DEVICE_ID] + "/DeviceDescription.xml"
-            )
-            self.data[CONF_FEATURE_FILENAME] = self.data[CONF_DEVICE_ID] + "/FeatureMapping.xml"
+            if not self.reauth_entry:
+                self.data[CONF_DEVICE_ID] = random.randbytes(4).hex()  # noqa: S311
+                self.data[CONF_NAME] = f"{appliance_info['brand']} {appliance_info['type']}"
+                self.data[CONF_DESCRIPTION_FILENAME] = (
+                    self.data[CONF_DEVICE_ID] + "/DeviceDescription.xml"
+                )
+                self.data[CONF_FEATURE_FILENAME] = self.data[CONF_DEVICE_ID] + "/FeatureMapping.xml"
+
             self._set_encryption_keys(appliance_info)
         except (KeyError, ValueError):
             return self.async_abort(reason="invalid_profile_file")
@@ -375,12 +377,15 @@ class HomeConnectConfigFlow(ConfigFlow, domain=DOMAIN):
                 discovery_info.properties["vib"],
                 discovery_info.host,
             )
-            await self.async_set_unique_id(discovery_info.properties["id"])
+            config_entry = await self.async_set_unique_id(discovery_info.properties["id"])
             updates = None
-            config_entry = self.hass.config_entries.async_entry_for_domain_unique_id(
-                self.handler, self.unique_id
-            )
-            if config_entry and not config_entry.data.get(CONF_MANUAL_HOST, False):
+            if (
+                config_entry
+                and not config_entry.data.get(CONF_MANUAL_HOST, False)
+                and config_entry.source != SOURCE_IGNORE
+                and config_entry.data.get(CONF_HOST, "")
+                not in [str(address) for address in discovery_info.ip_addresses]
+            ):
                 updates = {CONF_HOST: str(discovery_info.ip_address)}
             self._abort_if_unique_id_configured(updates=updates)
             self.data[CONF_HOST] = str(discovery_info.ip_address)
