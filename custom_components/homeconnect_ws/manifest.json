@@ -20,7 +20,7 @@
     "homeconnect_websocket"
   ],
   "requirements": [
-    "homeconnect-websocket==1.5.6"
+    "homeconnect-websocket==1.5.8"
   ],
   "version": "0.0.0",
   "zeroconf": [
