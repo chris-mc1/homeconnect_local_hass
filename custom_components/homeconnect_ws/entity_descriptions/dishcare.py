@@ -11,6 +11,7 @@ from homeassistant.const import EntityCategory
 
 from .descriptions_definitions import (
     HCBinarySensorEntityDescription,
+    HCLightEntityDescription,
     HCSelectEntityDescription,
     HCSensorEntityDescription,
     HCSwitchEntityDescription,
@@ -283,6 +284,12 @@ DISHCARE_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity_registry_enabled_default=False,
             has_state_translation=True,
         ),
+        HCSelectEntityDescription(
+            key="select_interior_light_mode",
+            entity="Dishcare.Dishwasher.Setting.InteriorLightMode",
+            entity_category=EntityCategory.CONFIG,
+            has_state_translation=True,
+        ),
     ],
     "sensor": [
         HCSensorEntityDescription(
@@ -371,5 +378,15 @@ DISHCARE_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity="Dishcare.Dishwasher.Option.Pretreatment",
             device_class=SwitchDeviceClass.SWITCH,
         ),
+        HCSwitchEntityDescription(
+            key="switch_eco_dry",
+            entity="Dishcare.Dishwasher.Option.EcoDry",
+            device_class=SwitchDeviceClass.SWITCH,
+        ),
+    ],
+    "light": [
+        HCLightEntityDescription(
+            key="light_internal", entity="Dishcare.Dishwasher.Setting.InteriorLight"
+        )
     ],
 }

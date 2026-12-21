@@ -195,6 +195,9 @@
       "switch_refrigerator_door_assistant_freezer": {
         "name": "Freezer Door Assistant"
       },
+      "switch_refrigerator_door_assistant_fridge": {
+        "name": "Fridge Door Assistant"
+      },
       "switch_refrigeration_light_internal": {
         "name": "Internal Light"
       },
@@ -218,6 +221,21 @@
       },
       "switch_hob_energy_consumption_indication": {
         "name": "Energy Consumption indication"
+      },
+      "switch_eco_dry": {
+        "name": "EcoDry"
+      },
+      "switch_oven_heating_signal": {
+        "name": "Heating signal"
+      },
+      "switch_oven_door_opener_delay": {
+        "name": "Door opener delay"
+      },
+      "switch_oven_rotary_spit": {
+        "name": "Rotary spit"
+      },
+      "switch_oven_quick_roast": {
+        "name": "Quick roast"
       }
     },
     "binary_sensor": {
@@ -461,6 +479,12 @@
       },
       "binary_sensor_alarm_clock_elapsed": {
         "name": "Alarm Clock Elapsed"
+      },
+      "binary_sensor_coffeemaker_door": {
+        "name": "Door"
+      },
+      "binary_sensor_meatprobe_plugged": {
+        "name": "Meat probe plugged in"
       }
     },
     "sensor": {
@@ -1836,6 +1860,35 @@
       },
       "sensor_machinecare_remaining_runs": {
         "name": "MachineCare remaining runs"
+      },
+      "sensor_energy_consumed": {
+        "name": "Energy consumed"
+      },
+      "sensor_water_consumed": {
+        "name": "Water consumed"
+      },
+      "sensor_laundry_load": {
+        "name": "Laundry load"
+      },
+      "sensor_laundry_detergent_consumed": {
+        "name": "Detergent consumed"
+      },
+      "sensor_laundry_softener_consumed": {
+        "name": "Softener consumed"
+      },
+      "sensor_laundry_peak_spin_speed": {
+        "name": "Peak Spin Speed"
+      },
+      "sensor_stopwatch_state": {
+        "name": "Stopwatch state",
+        "state": {
+          "off": "Off",
+          "running": "Running",
+          "paused": "Paused"
+        }
+      },
+      "sensor_stopwatch_time": {
+        "name": "Stopwatch time"
       }
     },
     "select": {
@@ -3409,6 +3462,22 @@
           "highforce": "High"
         }
       },
+      "select_refrigerator_door_assistant_fridge_trigger": {
+        "name": "Fridge Door Assistant trigger",
+        "state": {
+          "push": "Push",
+          "pull": "Pull",
+          "pushpull": "PushPull"
+        }
+      },
+      "select_refrigerator_door_assistant_fridge_force": {
+        "name": "Fridge Door Assistant force",
+        "state": {
+          "lowforce": "Low",
+          "middleforce": "Middle",
+          "highforce": "High"
+        }
+      },
       "select_chiller_common_preset": {
         "name": "Chiller preset",
         "state": {
@@ -3483,6 +3552,143 @@
           "turnofflight": "Turn off",
           "keeplighton": "Keep on"
         }
+      },
+      "select_laundry_soak_temperature": {
+        "name": "Soak temperature",
+        "state": {
+          "cold": "Cold",
+          "gc20": "20°C",
+          "ulcold": "Ultra Cold",
+          "ulwarm": "Ultra Warm",
+          "ulhot": "Ultra Hot",
+          "ulextrahot": "Ultra Extra Hot",
+          "gc30": "30°C",
+          "auto": "Auto",
+          "max": "Max",
+          "gc40": "40°C",
+          "gc50": "50°C",
+          "gc60": "60°C",
+          "gc70": "70°C",
+          "gc80": "80°C",
+          "gc90": "90°C"
+        }
+      },
+      "select_interior_light_mode": {
+        "name": "Internal Light Mode",
+        "state": {
+          "applianceondooropen": "Appliance on Door open",
+          "alwaysondooropen": "Always on Door open"
+        }
+      },
+      "select_oven_meatprobe_temperature": {
+        "name": "Meatprobe Temperature",
+        "state": {
+          "off": "Off",
+          "30dc": "30 °C",
+          "31dc": "31 °C",
+          "32dc": "32 °C",
+          "33dc": "33 °C",
+          "34dc": "34 °C",
+          "35dc": "35 °C",
+          "36dc": "36 °C",
+          "37dc": "37 °C",
+          "38dc": "38 °C",
+          "39dc": "39 °C",
+          "40dc": "40 °C",
+          "41dc": "41 °C",
+          "42dc": "42 °C",
+          "43dc": "43 °C",
+          "44dc": "44 °C",
+          "45dc": "45 °C",
+          "46dc": "46 °C",
+          "47dc": "47 °C",
+          "48dc": "48 °C",
+          "49dc": "49 °C",
+          "50dc": "50 °C",
+          "51dc": "51 °C",
+          "52dc": "52 °C",
+          "53dc": "53 °C",
+          "54dc": "54 °C",
+          "55dc": "55 °C",
+          "56dc": "56 °C",
+          "57dc": "57 °C",
+          "58dc": "58 °C",
+          "59dc": "59 °C",
+          "60dc": "60 °C",
+          "61dc": "61 °C",
+          "62dc": "62 °C",
+          "63dc": "63 °C",
+          "64dc": "64 °C",
+          "65dc": "65 °C",
+          "66dc": "66 °C",
+          "67dc": "67 °C",
+          "68dc": "68 °C",
+          "69dc": "69 °C",
+          "70dc": "70 °C",
+          "71dc": "71 °C",
+          "72dc": "72 °C",
+          "73dc": "73 °C",
+          "74dc": "74 °C",
+          "75dc": "75 °C",
+          "76dc": "76 °C",
+          "77dc": "77 °C",
+          "78dc": "78 °C",
+          "79dc": "79 °C",
+          "80dc": "80 °C",
+          "81dc": "81 °C",
+          "82dc": "82 °C",
+          "83dc": "83 °C",
+          "84dc": "84 °C",
+          "85dc": "85 °C",
+          "86dc": "86 °C",
+          "87dc": "87 °C",
+          "88dc": "88 °C",
+          "89dc": "89 °C",
+          "90dc": "90 °C",
+          "91dc": "91 °C",
+          "92dc": "92 °C",
+          "93dc": "93 °C",
+          "94dc": "94 °C",
+          "95dc": "95 °C",
+          "96dc": "96 °C",
+          "97dc": "97 °C",
+          "98dc": "98 °C",
+          "99dc": "99 °C"
+        }
+      },
+      "select_cooking_button_tone_type": {
+        "name": "Button tone",
+        "state": {
+          "off": "Off",
+          "tone01": "Tone 1",
+          "tone02": "Tone 2"
+        }
+      },
+      "select_oven_idle_screen": {
+        "name": "Idle Screen",
+        "state": {
+          "standard": "Standard",
+          "reduced": "Reduced"
+        }
+      },
+      "select_oven_touchkey_color": {
+        "name": "Touch key color",
+        "state": {
+          "grey": "Grey",
+          "white": "White"
+        }
+      },
+      "select_oven_standby_display": {
+        "name": "Standby display",
+        "state": {
+          "off": "Off",
+          "clock": "Clock",
+          "clockandlogo": "Clock and logo",
+          "date": "Date",
+          "dateandlogo": "Date and logo",
+          "clockanddate": "Clock and date",
+          "clockanddateandlogo": "Clock, date and logo"
+        }
       }
     },
     "button": {
@@ -3515,6 +3721,21 @@
       },
       "button_water_filter_reset": {
         "name": "Water filter reset"
+      },
+      "button_refrigerator_open_door": {
+        "name": "Open door"
+      },
+      "button_acknowledge_alarm": {
+        "name": "Acknowledge Alarm Clock"
+      },
+      "button_oven_acknowledge_alarm": {
+        "name": "Acknowledge Alarm Clock{group_name}"
+      },
+      "button_stopwatch_start_pause_resume": {
+        "name": "Stopwatch"
+      },
+      "button_stopwatch_reset": {
+        "name": "Stopwatch reset"
       }
     },
     "number": {
@@ -3580,6 +3801,21 @@
       },
       "number_setting_alarm_clock_groupe": {
         "name": "Alarm Clock{group_name}"
+      },
+      "number_door_assistant_timeout_freezer": {
+        "name": "Freezer Door Assistant timeout"
+      },
+      "number_door_assistant_timeout_fridge": {
+        "name": "Fridge Door Assistant timeout"
+      },
+      "number_oven_meatprobe_temperature": {
+        "name": "Meatprobe Temperature"
+      },
+      "number_cooking_button_tone_volume": {
+        "name": "Button tone volume"
+      },
+      "number_cooking_signal_volume": {
+        "name": "Signal volume"
       }
     },
     "light": {
@@ -3605,6 +3841,48 @@
     "fan": {
       "fan_hood": {
         "name": "Fan"
+      }
+    },
+    "event": {
+      "event_program": {
+        "name": "Program Event",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "program_finished": "Finished",
+              "program_aborted": "Aborted",
+              "preheat_finished": "Preheat finished",
+              "drying_finished": "Drying finished"
+            }
+          }
+        }
+      },
+      "event_favourite_button": {
+        "name": "Favourite Button",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "long_press_end": "Long press end",
+              "long_press_start": "Long press start",
+              "press_end": "Press end",
+              "press_start": "Press start"
+            }
+          }
+        }
+      },
+      "event_oven_cavity": {
+        "name": "Cavity{group_name} event",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "program_finished": "Program finished",
+              "program_aborted": "Program aborted",
+              "preheat_finished": "Regular preheat finished",
+              "fast_preheat_finished": "Fast preheat finished",
+              "alarm_clock_elapsed": "Alarm Clock Elapsed"
+            }
+          }
+        }
       }
     }
   },
@@ -3638,10 +3916,46 @@
         "start_in": {
           "name": "Delay",
           "description": "Set the start delay"
+        }
+      }
+    },
+    "set_finish_in": {
+      "name": "Set finish delay",
+      "description": "Set the finish delay",
+      "fields": {
+        "device_id": {
+          "name": "Appliance",
+          "description": "The Appliance to set the finish delay on"
         },
         "finish_in": {
           "name": "Finish in",
           "description": "Set the time the Program should be finished in"
+        }
+      }
+    },
+    "acknowledge_event": {
+      "name": "Acknowledge event",
+      "description": "Acknowledge an Event on the Appliance",
+      "fields": {
+        "device_id": {
+          "name": "Appliance"
+        },
+        "event": {
+          "name": "Event",
+          "description": "The name of the Event to acknowledge"
+        }
+      }
+    },
+    "reject_event": {
+      "name": "Reject event",
+      "description": "Reject an Event on the Appliance",
+      "fields": {
+        "device_id": {
+          "name": "Appliance"
+        },
+        "event": {
+          "name": "Event",
+          "description": "The name of the Event to reject"
         }
       }
     }
@@ -3653,26 +3967,17 @@
     "finish_in_not_available": {
       "message": "'Finish in' is not available on this Appliance"
     },
-    "start_program_error": {
-      "message": "Error {code} starting program, resource {resource}"
-    },
     "no_program_selected": {
       "message": "No Program selected"
     },
     "auth_failed": {
-      "message": "Authentication failed {host}"
-    },
-    "cannot_connect": {
-      "message": "Can't connect to {host}"
+      "message": "Authentication failed"
     },
     "no_device_info": {
       "message": "Appliance has no device info"
     },
     "speed_invalid": {
       "message": "Speed {percentage} is invalid"
-    },
-    "not_appliance": {
-      "message": "Not a Homeconnect Appliance"
     },
     "access_error": {
       "message": "Entity is not Accessible"
@@ -3682,6 +3987,15 @@
     },
     "not_connected": {
       "message": "Client is not Connected"
+    },
+    "connection_error": {
+      "message": "Connection Error"
+    },
+    "event_unknown": {
+      "message": "Event unknown"
+    },
+    "timeout_error": {
+      "message": "Appliance did not respond"
     }
   }
 }

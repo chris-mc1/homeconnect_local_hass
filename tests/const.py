@@ -11,8 +11,10 @@ from custom_components.homeconnect_ws.const import (
     DOMAIN,
 )
 from custom_components.homeconnect_ws.entity_descriptions import (
+    EventTypeMapping,
     HCBinarySensorEntityDescription,
     HCButtonEntityDescription,
+    HCEventEntityDescription,
     HCFanEntityDescription,
     HCLightEntityDescription,
     HCNumberEntityDescription,
@@ -21,6 +23,7 @@ from custom_components.homeconnect_ws.entity_descriptions import (
     HCSwitchEntityDescription,
     _EntityDescriptionsType,
 )
+from homeassistant.components.diagnostics import REDACTED
 from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.const import CONF_DESCRIPTION, CONF_DEVICE_ID, CONF_HOST, CONF_NAME
 from homeconnect_websocket.entities import (
@@ -30,7 +33,7 @@ from homeconnect_websocket.entities import (
     Execution,
     OptionDescription,
 )
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 MOCK_APPLIANCE_INFO = {
     "brand": "Fake_Brand",
@@ -42,6 +45,19 @@ MOCK_APPLIANCE_INFO = {
     "swVersion": "3.3",
     "mac": "78-43-F2-23-C8-D7",
     "serialNumber": "Fake_serialNumber",
+    "model": "Fake_vib",
+}
+
+REDACTED_APPLIANCE_INFO = {
+    "brand": "Fake_Brand",
+    "type": "HomeAppliance",
+    "deviceID": REDACTED,
+    "vib": "Fake_vib",
+    "haVersion": "1.1",
+    "hwVersion": "2.2",
+    "swVersion": "3.3",
+    "mac": REDACTED,
+    "serialNumber": REDACTED,
     "model": "Fake_vib",
 }
 
@@ -115,7 +131,7 @@ ENTITY_DESCRIPTIONS: _EntityDescriptionsType = {
     ],
     "event_sensor": [
         HCSensorEntityDescription(
-            key="Test.Event",
+            key="Test.Event_Sensor",
             name="Sensor.Event",
             entities=[
                 "Test.Event2",
@@ -212,6 +228,27 @@ ENTITY_DESCRIPTIONS: _EntityDescriptionsType = {
             color_entity="Test.LightingCustomColor",
             color_mode_entity="Test.LightingColor",
         ),
+    ],
+    "event": [
+        HCEventEntityDescription(
+            key="Test.Event.1",
+            name="Event.1",
+            events={
+                "Test.Event1": EventTypeMapping(on="test_event_1"),
+                "Test.Event2": EventTypeMapping(on="test_event_2"),
+                "Test.Event3_None": EventTypeMapping(on="test_event_none"),  # non-existent
+            },
+        ),
+        HCEventEntityDescription(
+            key="Test.Event.2",
+            name="Event.2",
+            events={
+                "Test.Event1": EventTypeMapping(on="test_event_1_on", off="test_event_1_off"),
+            },
+        ),
+    ],
+    "acknowledge_button": [
+        HCButtonEntityDescription(key="Test.Acknowledge", name="Acknowledge", entity="Test.Event1")
     ],
 }
 DEVICE_DESCRIPTION = DeviceDescription(
@@ -404,7 +441,19 @@ DEVICE_DESCRIPTION = DeviceDescription(
             name="Test.AbortProgram",
             available=True,
             access=Access.READ_WRITE,
-        )
+        ),
+        EntityDescription(
+            uid=301,
+            name="BSH.Common.Command.AcknowledgeEvent",
+            available=True,
+            access=Access.WRITE_ONLY,
+        ),
+        EntityDescription(
+            uid=302,
+            name="BSH.Common.Command.RejectEvent",
+            available=True,
+            access=Access.WRITE_ONLY,
+        ),
     ],
     option=[
         EntityDescription(
@@ -434,6 +483,24 @@ DEVICE_DESCRIPTION = DeviceDescription(
             access=Access.READ_WRITE,
             enumeration={"0": "Off", "1": "Speed1", "2": "Speed1"},
             default=0,
+        ),
+        EntityDescription(
+            uid=405,
+            name="BSH.Common.Option.StartInRelative",
+            available=True,
+            access=Access.READ_WRITE,
+            default=0,
+            min=0,
+            max=86340,
+        ),
+        EntityDescription(
+            uid=406,
+            name="BSH.Common.Option.FinishInRelative",
+            available=True,
+            access=Access.READ_WRITE,
+            default=0,
+            min=0,
+            max=86340,
         ),
     ],
     program=[
@@ -501,8 +568,8 @@ MOCK_CONFIG_DATA_2 = {
     CONF_AES_IV: "AES_IV",
     CONF_DEVICE_ID: "Test_Device_ID",
     CONF_NAME: "Fake_Brand HomeAppliance",
-    CONF_DESCRIPTION_FILENAME: "Test_Device_ID/FeatureMapping.xml",
-    CONF_FEATURE_FILENAME: "Test_Device_ID/DeviceDescription.xml",
+    CONF_DESCRIPTION_FILENAME: "Test_Device_ID/DeviceDescription.xml",
+    CONF_FEATURE_FILENAME: "Test_Device_ID/FeatureMapping.xml",
     CONF_APPLIANCE_INFO: DEVICE_DESCRIPTION["info"],
 }
 
