@@ -79,6 +79,7 @@ async def test_reauth(
             CONF_FILE: UPLOADED_FILE,
         },
     )
+    await hass.async_block_till_done()
 
     patch_create_appliance.assert_called_once_with(
         description=DEVICE_DESCRIPTION,
