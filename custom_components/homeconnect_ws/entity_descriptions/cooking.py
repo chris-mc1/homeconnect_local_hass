@@ -81,7 +81,7 @@ def generate_oven_event(appliance: HomeAppliance) -> EntityDescriptions:
     """Get Oven event descriptions."""
     pattern = re.compile(r"^Cooking\.Oven\.Event\.Cavity\.([0-9]*)\..*$")
     groups = get_groups_from_regex(appliance, pattern)
-    descriptions = EntityDescriptions(binary_sensor=[], event=[])
+    descriptions = EntityDescriptions(binary_sensor=[], event=[], acknowledge_button=[])
     for group in groups:
         group_name = f" {int(group[0])}"
         if len(groups) == 1:
@@ -101,14 +101,12 @@ def generate_oven_event(appliance: HomeAppliance) -> EntityDescriptions:
                 )
             )
             descriptions["acknowledge_button"].append(
-                [
-                    HCButtonEntityDescription(
-                        key=f"button_acknowledge_alarm_{group[0]}",
-                        translation_key="button_oven_acknowledge_alarm",
-                        translation_placeholders={"group_name": group_name},
-                        entity=entity,
-                    )
-                ]
+                HCButtonEntityDescription(
+                    key=f"button_acknowledge_alarm_{group[0]}",
+                    translation_key="button_oven_acknowledge_alarm",
+                    translation_placeholders={"group_name": group_name},
+                    entity=entity,
+                )
             )
         descriptions["event"].append(
             HCEventEntityDescription(

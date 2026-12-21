@@ -10,6 +10,7 @@ from unittest.mock import Mock
 from custom_components.homeconnect_ws import entity_descriptions
 from custom_components.homeconnect_ws.entity_descriptions import (
     HCBinarySensorEntityDescription,
+    HCButtonEntityDescription,
     HCEventEntityDescription,
     HCLightEntityDescription,
     HCSelectEntityDescription,
@@ -20,6 +21,7 @@ from custom_components.homeconnect_ws.entity_descriptions.common import (
     generate_power_switch,
     generate_program,
 )
+from custom_components.homeconnect_ws.entity_descriptions.cooking import generate_oven_event
 from custom_components.homeconnect_ws.entity_descriptions.refrigeration import (
     generate_internal_light,
     generate_internal_light_brightness,
@@ -285,6 +287,47 @@ async def test_internal_light_brightness(mock_homeconnect_appliance: MockApplian
     # No brightness at all
     appliance = await mock_homeconnect_appliance(description={})
     assert generate_internal_light_brightness(appliance) is None
+
+
+OVEN_EVENT = DeviceDescription(
+    event=[
+        EntityDescription(
+            uid=0x6001,
+            name="Cooking.Oven.Event.Cavity.001.AlarmClockElapsed",
+            enumeration={"0": "Off", "1": "Present", "2": "Confirmed"},
+        ),
+        EntityDescription(
+            uid=0x6002,
+            name="Cooking.Oven.Event.Cavity.001.ProgramFinished",
+            enumeration={"0": "Off", "1": "Present", "2": "Confirmed"},
+        ),
+    ]
+)
+
+
+async def test_oven_event(mock_homeconnect_appliance: MockApplianceType) -> None:
+    """Test dynamic oven event descriptions include the alarm acknowledge button."""
+    appliance = await mock_homeconnect_appliance(description=OVEN_EVENT)
+    descriptions = generate_oven_event(appliance)
+    assert descriptions["acknowledge_button"] == [
+        HCButtonEntityDescription(
+            key="button_acknowledge_alarm_001",
+            translation_key="button_oven_acknowledge_alarm",
+            translation_placeholders={"group_name": ""},
+            entity="Cooking.Oven.Event.Cavity.001.AlarmClockElapsed",
+        )
+    ]
+    assert [d.key for d in descriptions["binary_sensor"]] == [
+        "binary_sensor_oven_alarm_clock_elapsed_001"
+    ]
+    assert [d.key for d in descriptions["event"]] == ["event_oven_cavity_001"]
+
+    available = entity_descriptions.get_available_entities(appliance)
+    assert descriptions["acknowledge_button"][0] in available["acknowledge_button"]
+
+    # No oven cavity events
+    appliance = await mock_homeconnect_appliance(description={})
+    assert generate_oven_event(appliance)["acknowledge_button"] == []
 
 
 EVENT = {
