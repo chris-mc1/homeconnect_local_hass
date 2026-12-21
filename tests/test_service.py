@@ -22,12 +22,17 @@ from . import setup_config_entry
 from .const import CONFIG_ENTRIES
 
 if TYPE_CHECKING:
+    from unittest.mock import Mock
+
     from homeassistant.core import HomeAssistant
     from homeassistant.helpers.device_registry import DeviceRegistry
     from homeconnect_websocket.testutils import MockAppliance
 
 
-async def test_service_registration(hass: HomeAssistant) -> None:
+async def test_service_registration(
+    hass: HomeAssistant,
+    patch_create_appliance: Mock,
+) -> None:
     """Test servicess registration."""
     assert await setup_config_entry(hass, CONFIG_ENTRIES[0])
 
