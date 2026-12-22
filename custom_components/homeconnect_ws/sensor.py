@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from aiohttp.client_exceptions import ClientConnectionResetError
 from homeassistant.components.sensor import SensorEntity
 from homeconnect_websocket import NotConnectedError
+from propcache.api import cached_property
 
 from .entity import HCEntity
 from .helpers import create_entities
@@ -96,7 +97,10 @@ class HCEventSensor(HCEntity, SensorEntity):
 
     @property
     def available(self) -> bool:
-        return self._runtime_data.appliance.session.connected
+        return (
+            self._runtime_data.coordinator.connected
+            or self._runtime_data.appliance.session.connected
+        )
 
 
 class HCActiveProgram(HCSensor):
@@ -134,6 +138,10 @@ class HCWiFI(HCEntity, SensorEntity):
         runtime_data: HCData,
     ) -> None:
         super().__init__(entity_description, runtime_data)
+
+    @cached_property
+    def should_poll(self) -> bool:
+        return True
 
     async def async_update(self) -> None:
         try:

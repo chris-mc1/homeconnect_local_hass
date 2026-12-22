@@ -5,7 +5,7 @@ authors = [{ name = "chris-mc1" }]
 description = "Home Connect Local for Homeassistant"
 readme = "README.md"
 requires-python = ">=3.14.2"
-dependencies = ["homeconnect-websocket==1.5.4"]
+dependencies = ["homeconnect-websocket==1.5.8"]
 
 [project.urls]
 Homepage = "https://github.com/chris-mc1/homeconnect_local_hass"
@@ -16,14 +16,14 @@ dev = [
     { include-group = "lint" },
     { include-group = "test" },
     "colorlog==6.12.0",
-    "homeassistant==2026.8.1",
-    "prek==0.5.3",
+    "homeassistant==2026.12.3",
+    "prek==0.6.1",
 ]
-lint = ["ruff==0.16.9"]
-test = ["pytest-homeassistant-custom-component"]
+lint = ["ruff==0.17.8"]
+test = ["pytest-homeassistant==2026.12.3"]
 
 [tool.uv]
-constraint-dependencies = ["cffi==2.0.0"]
+constraint-dependencies = ["cffi==2.0.0", "habluetooth==7.2.1"]
 
 [tool.coverage.run]
 branch = true
@@ -35,3 +35,6 @@ exclude_lines = ["if TYPE_CHECKING:"]
 pythonpath = ["."]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
+# Let Home Assistant install its httpx alias before respx is imported.
+addopts = "-p no:respx"
+testpaths = ["tests"]

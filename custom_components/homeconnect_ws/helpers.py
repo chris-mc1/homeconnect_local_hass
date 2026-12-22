@@ -6,22 +6,26 @@ import logging
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
-from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
-from homeassistant.helpers.service import async_extract_config_entry_ids
-from homeconnect_websocket.errors import AccessError, CodeResponsError, NotConnectedError
+from homeassistant.exceptions import HomeAssistantError
+from homeconnect_websocket import HomeAppliance
+from homeconnect_websocket.errors import (
+    AccessError,
+    CodeResponsError,
+    HCConnectionError,
+    NotConnectedError,
+)
 
 from .const import DOMAIN
 
 if TYPE_CHECKING:
     import re
-    from collections.abc import Callable, Coroutine
+    from collections.abc import Awaitable, Callable, Coroutine
 
-    from homeassistant.core import HomeAssistant, ServiceCall
-    from homeconnect_websocket import HomeAppliance
-    from homeconnect_websocket.entities import Access
+    from homeconnect_websocket.entities import Access, DeviceDescription
     from homeconnect_websocket.entities import Entity as HcEntity
+    from homeconnect_websocket.session import ConnectionState
 
-    from . import HCConfigEntry, HCData
+    from . import HCData
     from .entity import HCEntity
 
 _LOGGER = logging.getLogger(__name__)
@@ -85,16 +89,13 @@ def get_groups_from_regex(appliance: HomeAppliance, pattern: re.Pattern) -> set[
     return groups
 
 
-async def get_config_entry_from_call(
-    hass: HomeAssistant, service_call: ServiceCall
-) -> HCConfigEntry | None:
-    """Get the config entry from a service call."""
-    config_entry_ids = await async_extract_config_entry_ids(service_call)
-    for config_entry_id in config_entry_ids:
-        config_entry = hass.config_entries.async_get_entry(config_entry_id)
-        if config_entry.domain == DOMAIN:
-            return config_entry
-    raise ServiceValidationError(translation_domain=DOMAIN, translation_key="not_appliance")
+def duration_to_seconds(data: dict) -> int:
+    """Turn hours/minutes/seconds duration into seconds."""
+    return (
+        int(data.get("hours", 0)) * 3600
+        + int(data.get("minutes", 0)) * 60
+        + int(data.get("seconds", 0))
+    )
 
 
 def entity_is_available(entity: HcEntity, available_access: tuple[Access]) -> bool:
@@ -130,5 +131,35 @@ def error_decorator[T](func: Callable[..., Coroutine[T]]) -> Callable[..., Corou
                 translation_domain=DOMAIN,
                 translation_key="not_connected",
             ) from None
+        except HCConnectionError as exc:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN,
+                translation_key="connection_error",
+            ) from exc
+        except TimeoutError as exc:
+            raise HomeAssistantError(
+                translation_domain=DOMAIN,
+                translation_key="timeout_error",
+            ) from exc
 
     return wrap
+
+
+def create_appliance(  # noqa: PLR0913, PLR0917
+    description: DeviceDescription,
+    host: str,
+    app_id: str,
+    psk64: str,
+    iv64: str | None = None,
+    connection_callback: Callable[[ConnectionState], Awaitable[None]] | None = None,
+) -> HomeAppliance:
+    """Create a new HomeAppliance."""
+    return HomeAppliance(
+        description=description,
+        host=host,
+        app_name="Homeassistant",
+        app_id=app_id,
+        psk64=psk64,
+        iv64=iv64,
+        connection_callback=connection_callback,
+    )

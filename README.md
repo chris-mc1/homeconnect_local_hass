@@ -2,6 +2,7 @@
 
 The **Home Connect Local** allows users to integrate their home appliances supporting the  [Home Connect](https://www.home-connect.com/global) standard for Bosch and Siemens using direct communication over the local network.
 
+<!-- ha-marketplace:exclude-start -->
 ## Install the Integration
 
 1. Go to the HACS -> Custom Repositories and add this repository as a Custom Repository [See HACS Documentation for help](https://hacs.xyz/docs/faq/custom_repositories/)
@@ -11,7 +12,7 @@ The **Home Connect Local** allows users to integrate their home appliances suppo
     [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?repository=homeconnect_local_hass&owner=chris-mc1)
 
 3. Restart Home Assistant.
-
+<!-- ha-marketplace:exclude-end -->
 ## Prerequisites
 
 To use this integration, you must first create a Home Connect account and connect your appliances.

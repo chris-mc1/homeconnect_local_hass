@@ -11,9 +11,11 @@ from .consumer_products import CONSUMER_PRODUCTS_ENTITY_DESCRIPTIONS
 from .cooking import COOKING_ENTITY_DESCRIPTIONS
 from .descriptions_definitions import (
     EntityDescriptions,
+    EventTypeMapping,
     HCBinarySensorEntityDescription,
     HCButtonEntityDescription,
     HCEntityDescription,
+    HCEventEntityDescription,
     HCFanEntityDescription,
     HCLightEntityDescription,
     HCNumberEntityDescription,
@@ -48,7 +50,7 @@ def get_all_entity_description() -> _EntityDescriptionsDefinitionsType:
     return ALL_ENTITY_DESCRIPTIONS
 
 
-def get_available_entities(appliance: HomeAppliance) -> EntityDescriptions:
+def get_available_entities(appliance: HomeAppliance) -> EntityDescriptions:  # noqa: PLR0912
     """Get all available Entity descriptions."""
     available_entities: _EntityDescriptionsType = {
         "button": [],
@@ -64,6 +66,8 @@ def get_available_entities(appliance: HomeAppliance) -> EntityDescriptions:
         "wifi": [],
         "light": [],
         "fan": [],
+        "event": [],
+        "acknowledge_button": [],
     }
     appliance_entities = set(appliance.entities)
     for description_type, descriptions in get_all_entity_description().items():
@@ -78,12 +82,17 @@ def get_available_entities(appliance: HomeAppliance) -> EntityDescriptions:
             if callable(description):
                 if dynamic_description := description(appliance):
                     available_entities[description_type].append(dynamic_description)
+            elif description_type == "event":
+                all_subscribed_entities = set(description.events.keys())
+                if appliance_entities.intersection(all_subscribed_entities):
+                    available_entities[description_type].append(description)
             else:
                 all_subscribed_entities = set()
                 if description.entity:
                     all_subscribed_entities.add(description.entity)
                 if description.entities:
                     all_subscribed_entities.update(description.entities)
+
                 if appliance_entities.issuperset(all_subscribed_entities):
                     available_entities[description_type].append(description)
     return available_entities
@@ -91,9 +100,11 @@ def get_available_entities(appliance: HomeAppliance) -> EntityDescriptions:
 
 __all__ = [
     "EntityDescriptions",
+    "EventTypeMapping",
     "HCBinarySensorEntityDescription",
     "HCButtonEntityDescription",
     "HCEntityDescription",
+    "HCEventEntityDescription",
     "HCFanEntityDescription",
     "HCLightEntityDescription",
     "HCNumberEntityDescription",
