@@ -11,14 +11,14 @@ from typing import TYPE_CHECKING
 
 import probatio
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import CONF_DESCRIPTION
+from homeassistant.const import ATTR_DEVICE_ID, CONF_DESCRIPTION
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.device_registry import (
     CONNECTION_NETWORK_MAC,
     DeviceInfo,
     format_mac,
 )
-from homeassistant.helpers.service import async_get_config_entry
+from homeassistant.helpers.service import async_get_device_and_config_entry
 from homeassistant.helpers.storage import STORAGE_DIR
 from homeassistant.util.hass_dict import HassKey
 from homeconnect_websocket import (
@@ -95,6 +95,10 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:  # noqa:
         hass.data[HC_KEY].override_host = config[DOMAIN].get(CONF_DEV_OVERRIDE_HOST)
         hass.data[HC_KEY].override_psk = config[DOMAIN].get(CONF_DEV_OVERRIDE_PSK)
 
+    def _get_config_entry(call: ServiceCall) -> HCConfigEntry:
+        _, config_entry = async_get_device_and_config_entry(hass, DOMAIN, call.data[ATTR_DEVICE_ID])
+        return config_entry
+
     def _get_entity_or_raise(appliance: HomeAppliance, key: str, error_key: str) -> Entity:
         entity = appliance.entities.get(key)
         if not entity:
@@ -106,7 +110,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:  # noqa:
 
     @error_decorator
     async def handle_start_program(call: ServiceCall) -> ServiceResponse:
-        config_entry: HCConfigEntry = async_get_config_entry(hass, DOMAIN, call.data["device_id"])
+        config_entry = _get_config_entry(call)
 
         options = {}
         appliance = config_entry.runtime_data.appliance
@@ -132,7 +136,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:  # noqa:
 
     @error_decorator
     async def handle_set_start_in(call: ServiceCall) -> ServiceResponse:
-        config_entry: HCConfigEntry = async_get_config_entry(hass, DOMAIN, call.data["device_id"])
+        config_entry = _get_config_entry(call)
         appliance = config_entry.runtime_data.appliance
         entity = _get_entity_or_raise(
             appliance, "BSH.Common.Option.StartInRelative", "start_in_not_available"
@@ -141,7 +145,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:  # noqa:
 
     @error_decorator
     async def handle_set_finish_in(call: ServiceCall) -> ServiceResponse:
-        config_entry: HCConfigEntry = async_get_config_entry(hass, DOMAIN, call.data["device_id"])
+        config_entry = _get_config_entry(call)
         appliance = config_entry.runtime_data.appliance
         entity = _get_entity_or_raise(
             appliance, "BSH.Common.Option.FinishInRelative", "finish_in_not_available"
@@ -150,7 +154,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:  # noqa:
 
     @error_decorator
     async def handle_acknowledge_event(call: ServiceCall) -> ServiceResponse:
-        config_entry: HCConfigEntry = async_get_config_entry(hass, DOMAIN, call.data["device_id"])
+        config_entry = _get_config_entry(call)
         appliance = config_entry.runtime_data.appliance
         event = appliance.events.get(call.data["event"])
         if event is None:
@@ -162,7 +166,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:  # noqa:
 
     @error_decorator
     async def handle_reject_event(call: ServiceCall) -> ServiceResponse:
-        config_entry: HCConfigEntry = async_get_config_entry(hass, DOMAIN, call.data["device_id"])
+        config_entry = _get_config_entry(call)
         appliance = config_entry.runtime_data.appliance
         event = appliance.events.get(call.data["event"])
         if event is None:

@@ -15,6 +15,7 @@ from custom_components.homeconnect_ws.const import (
 )
 from homeassistant.const import ATTR_DEVICE_ID
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
+from homeassistant.helpers.device_registry import async_entries_for_config_entry
 from homeconnect_websocket import CodeResponsError
 from homeconnect_websocket.message import Action, Message
 
@@ -27,6 +28,13 @@ if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
     from homeassistant.helpers.device_registry import DeviceRegistry
     from homeconnect_websocket.testutils import MockAppliance
+    from pytest_homeassistant.common import MockConfigEntry
+
+
+def get_device_id(device_registry: DeviceRegistry, config_entry: MockConfigEntry) -> str:
+    """Get the ID of the device created by the config entry."""
+    [device] = async_entries_for_config_entry(device_registry, config_entry.entry_id)
+    return device.id
 
 
 async def test_service_registration(
@@ -54,11 +62,12 @@ async def test_start_program(
     """Test start_program service."""
     await mock_appliance.entities["Test.SelectedProgram"].update({"value": 500})
     config_entry = await setup_config_entry(hass, CONFIG_ENTRIES[0])
+    device_id = get_device_id(device_registry, config_entry)
     await hass.services.async_call(
         DOMAIN,
         SERVICE_START_PROGRAM,
         {
-            ATTR_DEVICE_ID: config_entry.entry_id,
+            ATTR_DEVICE_ID: device_id,
             "start_in": {"hours": 1, "minutes": 10, "seconds": 15},
             "finish_in": {"hours": 1, "minutes": 10, "seconds": 15},
         },
@@ -88,11 +97,12 @@ async def test_set_start_in(
 ) -> None:
     """Test set_start_in service."""
     config_entry = await setup_config_entry(hass, CONFIG_ENTRIES[0])
+    device_id = get_device_id(device_registry, config_entry)
     await hass.services.async_call(
         DOMAIN,
         SERVICE_SET_START_IN,
         {
-            ATTR_DEVICE_ID: config_entry.entry_id,
+            ATTR_DEVICE_ID: device_id,
             "start_in": {"hours": 1, "minutes": 10, "seconds": 15},
         },
         blocking=True,
@@ -114,11 +124,12 @@ async def test_set_finish_in(
 ) -> None:
     """Test set_finish_in service."""
     config_entry = await setup_config_entry(hass, CONFIG_ENTRIES[0])
+    device_id = get_device_id(device_registry, config_entry)
     await hass.services.async_call(
         DOMAIN,
         SERVICE_SET_FINISH_IN,
         {
-            ATTR_DEVICE_ID: config_entry.entry_id,
+            ATTR_DEVICE_ID: device_id,
             "finish_in": {"hours": 1, "minutes": 10, "seconds": 15},
         },
         blocking=True,
@@ -139,11 +150,12 @@ async def test_acknowledge_event(
 ) -> None:
     """Test set_finish_in service."""
     config_entry = await setup_config_entry(hass, CONFIG_ENTRIES[0])
+    device_id = get_device_id(device_registry, config_entry)
     await hass.services.async_call(
         DOMAIN,
         SERVICE_ACKNOWLEDGE_EVENT,
         {
-            ATTR_DEVICE_ID: config_entry.entry_id,
+            ATTR_DEVICE_ID: device_id,
             "event": "Test.Event1",
         },
         blocking=True,
@@ -168,7 +180,7 @@ async def test_acknowledge_event(
             DOMAIN,
             SERVICE_ACKNOWLEDGE_EVENT,
             {
-                ATTR_DEVICE_ID: config_entry.entry_id,
+                ATTR_DEVICE_ID: device_id,
                 "event": "Test.Event1",
             },
             blocking=True,
@@ -181,7 +193,7 @@ async def test_acknowledge_event(
             DOMAIN,
             SERVICE_ACKNOWLEDGE_EVENT,
             {
-                ATTR_DEVICE_ID: config_entry.entry_id,
+                ATTR_DEVICE_ID: device_id,
                 "event": "Test.Not_existing_Event",
             },
             blocking=True,
@@ -195,11 +207,12 @@ async def test_reject_event(
 ) -> None:
     """Test set_finish_in service."""
     config_entry = await setup_config_entry(hass, CONFIG_ENTRIES[0])
+    device_id = get_device_id(device_registry, config_entry)
     await hass.services.async_call(
         DOMAIN,
         SERVICE_REJECT_EVENT,
         {
-            ATTR_DEVICE_ID: config_entry.entry_id,
+            ATTR_DEVICE_ID: device_id,
             "event": "Test.Event1",
         },
         blocking=True,
@@ -224,7 +237,7 @@ async def test_reject_event(
             DOMAIN,
             SERVICE_REJECT_EVENT,
             {
-                ATTR_DEVICE_ID: config_entry.entry_id,
+                ATTR_DEVICE_ID: device_id,
                 "event": "Test.Event1",
             },
             blocking=True,
@@ -237,8 +250,26 @@ async def test_reject_event(
             DOMAIN,
             SERVICE_REJECT_EVENT,
             {
-                ATTR_DEVICE_ID: config_entry.entry_id,
+                ATTR_DEVICE_ID: device_id,
                 "event": "Test.Not_existing_Event",
             },
             blocking=True,
         )
+
+
+async def test_unknown_device(
+    hass: HomeAssistant,
+    mock_appliance: MockAppliance,
+) -> None:
+    """Test service call with an unknown device."""
+    await setup_config_entry(hass, CONFIG_ENTRIES[0])
+    with pytest.raises(
+        ServiceValidationError, check=lambda e: e.translation_key == "service_device_not_found"
+    ):
+        await hass.services.async_call(
+            DOMAIN,
+            SERVICE_START_PROGRAM,
+            {ATTR_DEVICE_ID: "unknown"},
+            blocking=True,
+        )
+    mock_appliance.session.send_sync.assert_not_awaited()
