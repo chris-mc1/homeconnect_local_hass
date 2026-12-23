@@ -1824,6 +1824,14 @@
           "extradry": "Extra droog"
         }
       },
+      "select_laundry_washerdryer_program_mode": {
+        "name": "Programmamodus",
+        "state": {
+          "washing": "Alleen wassen",
+          "washinganddrying": "Wassen & drogen",
+          "drying": "Alleen drogen"
+        }
+      },
       "select_laundry_refresher": {
         "name": "Opfrissen",
         "state": {

@@ -3229,6 +3229,14 @@
           "extradry": "Extra dry"
         }
       },
+      "select_laundry_washerdryer_program_mode": {
+        "name": "Program mode",
+        "state": {
+          "washing": "Wash only",
+          "washinganddrying": "Wash & dry",
+          "drying": "Dry only"
+        }
+      },
       "select_laundry_refresher": {
         "name": "Drying target",
         "state": {
