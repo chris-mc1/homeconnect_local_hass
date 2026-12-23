@@ -3889,7 +3889,7 @@
   "services": {
     "start_program": {
       "name": "Start Program",
-      "description": "Start the selected Program",
+      "description": "Start the selected Program, or the Program given in 'Program'",
       "fields": {
         "device_id": {
           "name": "Appliance",
@@ -3902,6 +3902,14 @@
         "finish_in": {
           "name": "Finish in",
           "description": "Time the Program should be finished in"
+        },
+        "program": {
+          "name": "Program",
+          "description": "Program to start directly, without selecting it first. Program key (e.g. Cooking.Oven.Program.HeatingMode.3DHotAir) or its name in the Program select"
+        },
+        "options": {
+          "name": "Options",
+          "description": "Program options to start with, as option key and value (e.g. Cooking.Oven.Option.SetpointTemperature: 180)"
         }
       }
     },
@@ -3996,6 +4004,12 @@
     },
     "timeout_error": {
       "message": "Appliance did not respond"
+    },
+    "program_not_available": {
+      "message": "Program '{program}' is not available on this Appliance"
+    },
+    "option_not_available": {
+      "message": "Option '{option}' is not available on this Appliance"
     }
   }
 }
