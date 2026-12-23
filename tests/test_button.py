@@ -50,6 +50,8 @@ async def test_start(
     entity_id = "button.fake_brand_homeappliance_activeprogram"
     await setup_config_entry(hass, CONFIG_ENTRIES[0])
     await mock_appliance.entities["Test.SelectedProgram"].update({"value": 500})
+    # Test.Option2 has no value and must not be sent
+    await mock_appliance.entities["Test.Option1"].update({"value": 160})
     await hass.async_block_till_done()
 
     await hass.services.async_call(
@@ -65,7 +67,7 @@ async def test_start(
             action=Action.POST,
             data={
                 "program": 500,
-                "options": [{"uid": 401, "value": None}, {"uid": 402, "value": None}],
+                "options": [{"uid": 401, "value": 160}],
             },
         )
     )

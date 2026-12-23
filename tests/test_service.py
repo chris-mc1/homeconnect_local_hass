@@ -77,8 +77,6 @@ async def test_start_program(
                 "options": [
                     {"uid": 405, "value": 4215},
                     {"uid": 406, "value": 4215},
-                    {"uid": 401, "value": None},
-                    {"uid": 402, "value": None},
                 ],
             },
         )

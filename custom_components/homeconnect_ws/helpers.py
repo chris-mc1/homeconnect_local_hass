@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Any
 
 from homeassistant.exceptions import HomeAssistantError
 from homeconnect_websocket import HomeAppliance
+from homeconnect_websocket.entities import Access
 from homeconnect_websocket.errors import (
     AccessError,
     CodeResponsError,
@@ -21,7 +22,7 @@ if TYPE_CHECKING:
     import re
     from collections.abc import Awaitable, Callable, Coroutine
 
-    from homeconnect_websocket.entities import Access, DeviceDescription
+    from homeconnect_websocket.entities import DeviceDescription, Option, Program
     from homeconnect_websocket.entities import Entity as HcEntity
     from homeconnect_websocket.session import ConnectionState
 
@@ -107,6 +108,47 @@ def entity_is_available(entity: HcEntity, available_access: tuple[Access]) -> bo
     if hasattr(entity, "access"):
         available &= entity.access in available_access
     return available
+
+
+def _is_sendable(option: Option) -> bool:
+    """Check if the Appliance can accept the current value of a program option."""
+    value = option.value_shadow
+    if option.access != Access.READ_WRITE or option.available is False or value is None:
+        return False
+    if isinstance(value, int | float) and not isinstance(value, bool) and not option.enum:
+        if option.min is not None and value < option.min:
+            return False
+        if option.max is not None and value > option.max:
+            return False
+    return True
+
+
+async def select_program(program: Program) -> None:
+    """
+    Select a program.
+
+    The current option values belong to the previously selected program, so none of them
+    are sent. The Appliance applies the defaults of the new program itself.
+    """
+    await program.select(override_options=True)
+
+
+async def start_program(
+    appliance: HomeAppliance, program: Program, options: dict[int, Any] | None = None
+) -> None:
+    """
+    Start a program with the current options.
+
+    Appliances reject the whole request if it contains a single option which has no value,
+    is not available or is out of range, so these are left out.
+    """
+    start_options = dict(options or {})
+    roots = (appliance.selected_program_entity, appliance.active_program_entity)
+    if any(root is not None and root.full_option_set for root in roots):
+        for option in program._options:  # noqa: SLF001
+            if option.uid not in start_options and _is_sendable(option):
+                start_options[option.uid] = option.value_shadow
+    await program.start(start_options, override_options=True)
 
 
 def error_decorator[T](func: Callable[..., Coroutine[T]]) -> Callable[..., Coroutine[T]]:

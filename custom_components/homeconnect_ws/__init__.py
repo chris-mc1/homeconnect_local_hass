@@ -43,7 +43,7 @@ from .const import (
 )
 from .coordinator import HomeConnectCoordinator
 from .entity_descriptions import get_available_entities
-from .helpers import duration_to_seconds, error_decorator
+from .helpers import duration_to_seconds, error_decorator, start_program
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant, ServiceCall, ServiceResponse
@@ -123,7 +123,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:  # noqa:
             options[entity.uid] = duration_to_seconds(call.data["finish_in"])
 
         if appliance.selected_program:
-            await appliance.selected_program.start(options)
+            await start_program(appliance, appliance.selected_program, options)
         else:
             raise ServiceValidationError(
                 translation_domain=DOMAIN,

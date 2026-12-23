@@ -193,6 +193,8 @@ async def test_select_program(
     """Test selecting an program."""
     entity_id = "select.fake_brand_homeappliance_selectedprogram"
     await setup_config_entry(hass, CONFIG_ENTRIES[0])
+    # Value of the previously selected program, must not be sent with the new one
+    await mock_appliance.entities["Test.Option1"].update({"value": 60})
 
     await hass.services.async_call(
         SELECT_DOMAIN,
@@ -210,7 +212,7 @@ async def test_select_program(
             action=Action.POST,
             data={
                 "program": 501,
-                "options": [{"uid": 401, "value": None}, {"uid": 402, "value": None}],
+                "options": [],
             },
         )
     )
@@ -233,7 +235,7 @@ async def test_select_program(
             action=Action.POST,
             data={
                 "program": 502,
-                "options": [{"uid": 401, "value": None}, {"uid": 402, "value": None}],
+                "options": [{"uid": 401, "value": 60}],
             },
         )
     )
