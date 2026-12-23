@@ -145,3 +145,30 @@ async def test_update_active_program(
 
     state = hass.states.get(entity_id)
     assert state.state == "Named Favorite"
+
+
+async def test_zero_while_delayed_start(
+    hass: HomeAssistant,
+    mock_appliance: MockAppliance,
+    patch_entity_description: None,
+) -> None:
+    """Test a progress sensor reading 0 while a delayed start waits."""
+    entity_id = "sensor.fake_brand_homeappliance_progress"
+    assert await setup_config_entry(hass, CONFIG_ENTRIES[0])
+
+    # Waiting: the appliance counts the wait in the progress
+    await mock_appliance.entities["BSH.Common.Status.OperationState"].update({"value": 1})
+    await mock_appliance.entities["Test.Sensor"].update({"value": 5})
+    await hass.async_block_till_done()
+    assert hass.states.get(entity_id).state == "0"
+
+    # The program starts: its own progress
+    await mock_appliance.entities["BSH.Common.Status.OperationState"].update({"value": 2})
+    await hass.async_block_till_done()
+    assert hass.states.get(entity_id).state == "5"
+
+    # Not flagged: the sensor on the same value is unchanged while waiting
+    await mock_appliance.entities["BSH.Common.Status.OperationState"].update({"value": 1})
+    await hass.async_block_till_done()
+    assert hass.states.get(entity_id).state == "0"
+    assert hass.states.get("sensor.fake_brand_homeappliance_sensor").state == "5"
