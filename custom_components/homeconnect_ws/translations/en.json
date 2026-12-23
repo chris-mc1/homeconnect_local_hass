@@ -51,6 +51,9 @@
       "switch_vario_speed_plus": {
         "name": "VariospeedPlus"
       },
+      "switch_vario_speed": {
+        "name": "VarioSpeed+"
+      },
       "switch_silence_on_demand": {
         "name": "Silence On Demand"
       },
@@ -493,6 +496,18 @@
       },
       "sensor_elapsed_program_time": {
         "name": "Elapsed Program Time"
+      },
+      "sensor_expected_finish_time": {
+        "name": "Expected Finish Time"
+      },
+      "sensor_last_program_start": {
+        "name": "Last Program Start"
+      },
+      "sensor_last_program_end": {
+        "name": "Last Program End"
+      },
+      "sensor_last_program_duration": {
+        "name": "Last Program Duration"
       },
       "sensor_program_progress": {
         "name": "Program Progress"
@@ -3916,6 +3931,10 @@
         "start_in": {
           "name": "Delay",
           "description": "Set the start delay"
+        },
+        "finish_in": {
+          "name": "Finish in",
+          "description": "Set the time the Program should be finished in"
         }
       }
     },
@@ -3967,17 +3986,26 @@
     "finish_in_not_available": {
       "message": "'Finish in' is not available on this Appliance"
     },
+    "start_program_error": {
+      "message": "Error {code} starting program, resource {resource}"
+    },
     "no_program_selected": {
       "message": "No Program selected"
     },
     "auth_failed": {
       "message": "Authentication failed"
     },
+    "cannot_connect": {
+      "message": "Can't connect to {host}"
+    },
     "no_device_info": {
       "message": "Appliance has no device info"
     },
     "speed_invalid": {
       "message": "Speed {percentage} is invalid"
+    },
+    "not_appliance": {
+      "message": "Not a Homeconnect Appliance"
     },
     "access_error": {
       "message": "Entity is not Accessible"
