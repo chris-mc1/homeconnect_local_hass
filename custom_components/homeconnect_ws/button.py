@@ -8,14 +8,14 @@ from homeassistant.components.button import ButtonEntity
 from homeconnect_websocket.entities import Execution
 
 from .entity import HCEntity
-from .helpers import create_entities, error_decorator
+from .helpers import create_entities, error_decorator, start_program
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
     from homeassistant.helpers.entity_platform import AddEntitiesCallback
     from homeconnect_websocket.entities import ActiveProgram, Command, Event
 
-    from . import HCConfigEntry
+    from . import HCConfigEntry, HCData
     from .entity_descriptions.descriptions_definitions import HCButtonEntityDescription
 
 PARALLEL_UPDATES = 0
@@ -55,6 +55,16 @@ class HCStartButton(HCEntity, ButtonEntity):
     _entity: ActiveProgram
     entity_description: HCButtonEntityDescription
 
+    def __init__(
+        self,
+        entity_description: HCButtonEntityDescription,
+        runtime_data: HCData,
+    ) -> None:
+        super().__init__(entity_description, runtime_data)
+        # The availability also depends on the selected program
+        if selected_program_entity := runtime_data.appliance.selected_program_entity:
+            self._entities.append(selected_program_entity)
+
     @property
     def available(self) -> bool:
         if self._runtime_data.appliance.selected_program is None:
@@ -65,7 +75,8 @@ class HCStartButton(HCEntity, ButtonEntity):
 
     @error_decorator
     async def async_press(self) -> None:
-        await self._runtime_data.appliance.selected_program.start()
+        appliance = self._runtime_data.appliance
+        await start_program(appliance, appliance.selected_program)
 
 
 class HCAcknowledgeButton(HCEntity, ButtonEntity):

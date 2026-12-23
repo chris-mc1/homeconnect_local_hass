@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import pytest
 from custom_components.homeconnect_ws.helpers import (
@@ -11,6 +11,7 @@ from custom_components.homeconnect_ws.helpers import (
     error_decorator,
     get_entities_from_regex,
     get_groups_from_regex,
+    start_program,
 )
 from homeassistant.exceptions import HomeAssistantError
 from homeconnect_websocket.errors import (
@@ -75,3 +76,33 @@ async def test_error_decorator(
 
     assert translation_key == excinfo.value.translation_key
     assert translation_placeholders == excinfo.value.translation_placeholders
+
+
+@pytest.mark.parametrize(
+    ("update", "sent"),
+    [
+        ({"value": 160}, True),
+        ({"value": 0}, False),
+        ({"value": 300}, False),
+        ({"value": 160, "available": False}, False),
+        ({"value": 160, "access": "read"}, False),
+        ({}, False),
+    ],
+)
+async def test_start_program_options(
+    mock_homeconnect_appliance: MockApplianceType,
+    update: dict[str, Any],
+    sent: bool,  # noqa: FBT001
+) -> None:
+    """Test only options the appliance can accept are sent when starting a program."""
+    appliance = await mock_homeconnect_appliance(description=DEVICE_DESCRIPTION)
+    await appliance.entities["Test.Option1"].update({"min": 30, "max": 275, **update})
+
+    await start_program(appliance, appliance.programs["Test.Program.Program1"])
+
+    message = appliance.session.send_sync.await_args.args[0]
+    assert message.resource == "/ro/activeProgram"
+    assert message.data == {
+        "program": 500,
+        "options": [{"uid": 401, "value": 160}] if sent else [],
+    }

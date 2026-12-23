@@ -516,7 +516,9 @@ DEVICE_DESCRIPTION = DeviceDescription(
             uid=501,
             name="Test.Program.Program2",
             options=[
-                OptionDescription(access=Access.READ_WRITE, available=True, refUID=401),
+                OptionDescription(
+                    access=Access.READ_WRITE, available=True, refUID=401, default=160
+                ),
                 OptionDescription(access=Access.READ_WRITE, available=True, refUID=402),
             ],
         ),

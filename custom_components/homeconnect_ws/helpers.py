@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Any
 
 from homeassistant.exceptions import HomeAssistantError
 from homeconnect_websocket import HomeAppliance
+from homeconnect_websocket.entities import Access
 from homeconnect_websocket.errors import (
     AccessError,
     CodeResponsError,
@@ -21,7 +22,7 @@ if TYPE_CHECKING:
     import re
     from collections.abc import Awaitable, Callable, Coroutine
 
-    from homeconnect_websocket.entities import Access, DeviceDescription
+    from homeconnect_websocket.entities import DeviceDescription, Option, Program
     from homeconnect_websocket.entities import Entity as HcEntity
     from homeconnect_websocket.session import ConnectionState
 
@@ -107,6 +108,70 @@ def entity_is_available(entity: HcEntity, available_access: tuple[Access]) -> bo
     if hasattr(entity, "access"):
         available &= entity.access in available_access
     return available
+
+
+def _is_sendable(option: Option, value: Any) -> bool:
+    """Check if the Appliance can accept the value for a program option."""
+    if option.access != Access.READ_WRITE or option.available is False or value is None:
+        return False
+    if isinstance(value, int | float) and not isinstance(value, bool) and not option.enum:
+        if option.min is not None and value < option.min:
+            return False
+        if option.max is not None and value > option.max:
+            return False
+    return True
+
+
+def get_program_defaults(description: DeviceDescription) -> dict[int, dict[int, Any]]:
+    """Get the default option values of every program from the device description."""
+    return {
+        program["uid"]: {
+            option["refUID"]: option["default"]
+            for option in program.get("options", [])
+            if option.get("default") is not None
+        }
+        for program in description.get("program", [])
+    }
+
+
+async def select_program(
+    appliance: HomeAppliance, program: Program, defaults: dict[int, Any]
+) -> None:
+    """
+    Select a program with its default options.
+
+    Appliances with a full option set need a valid value for every option, but the current
+    values belong to the previously selected program. So the defaults of the new program are
+    used and the current value only for options without a default.
+    """
+    options = {}
+    root = appliance.selected_program_entity
+    if root is not None and root.full_option_set:
+        for option in program._options:  # noqa: SLF001
+            value = option.value_shadow
+            if option.uid in defaults:
+                value = option._type(defaults[option.uid])  # noqa: SLF001
+            if _is_sendable(option, value):
+                options[option.uid] = value
+    await program.select(options, override_options=True)
+
+
+async def start_program(
+    appliance: HomeAppliance, program: Program, options: dict[int, Any] | None = None
+) -> None:
+    """
+    Start a program with the current options.
+
+    Appliances reject the whole request if it contains a single option which has no value,
+    is not available or is out of range, so these are left out.
+    """
+    start_options = dict(options or {})
+    roots = (appliance.selected_program_entity, appliance.active_program_entity)
+    if any(root is not None and root.full_option_set for root in roots):
+        for option in program._options:  # noqa: SLF001
+            if option.uid not in start_options and _is_sendable(option, option.value_shadow):
+                start_options[option.uid] = option.value_shadow
+    await program.start(start_options, override_options=True)
 
 
 def error_decorator[T](func: Callable[..., Coroutine[T]]) -> Callable[..., Coroutine[T]]:
