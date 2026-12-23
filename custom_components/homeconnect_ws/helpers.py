@@ -110,9 +110,8 @@ def entity_is_available(entity: HcEntity, available_access: tuple[Access]) -> bo
     return available
 
 
-def _is_sendable(option: Option) -> bool:
-    """Check if the Appliance can accept the current value of a program option."""
-    value = option.value_shadow
+def _is_sendable(option: Option, value: Any) -> bool:
+    """Check if the Appliance can accept the value for a program option."""
     if option.access != Access.READ_WRITE or option.available is False or value is None:
         return False
     if isinstance(value, int | float) and not isinstance(value, bool) and not option.enum:
@@ -123,14 +122,38 @@ def _is_sendable(option: Option) -> bool:
     return True
 
 
-async def select_program(program: Program) -> None:
-    """
-    Select a program.
+def get_program_defaults(description: DeviceDescription) -> dict[int, dict[int, Any]]:
+    """Get the default option values of every program from the device description."""
+    return {
+        program["uid"]: {
+            option["refUID"]: option["default"]
+            for option in program.get("options", [])
+            if option.get("default") is not None
+        }
+        for program in description.get("program", [])
+    }
 
-    The current option values belong to the previously selected program, so none of them
-    are sent. The Appliance applies the defaults of the new program itself.
+
+async def select_program(
+    appliance: HomeAppliance, program: Program, defaults: dict[int, Any]
+) -> None:
     """
-    await program.select(override_options=True)
+    Select a program with its default options.
+
+    Appliances with a full option set need a valid value for every option, but the current
+    values belong to the previously selected program. So the defaults of the new program are
+    used and the current value only for options without a default.
+    """
+    options = {}
+    root = appliance.selected_program_entity
+    if root is not None and root.full_option_set:
+        for option in program._options:  # noqa: SLF001
+            value = option.value_shadow
+            if option.uid in defaults:
+                value = option._type(defaults[option.uid])  # noqa: SLF001
+            if _is_sendable(option, value):
+                options[option.uid] = value
+    await program.select(options, override_options=True)
 
 
 async def start_program(
@@ -146,7 +169,7 @@ async def start_program(
     roots = (appliance.selected_program_entity, appliance.active_program_entity)
     if any(root is not None and root.full_option_set for root in roots):
         for option in program._options:  # noqa: SLF001
-            if option.uid not in start_options and _is_sendable(option):
+            if option.uid not in start_options and _is_sendable(option, option.value_shadow):
                 start_options[option.uid] = option.value_shadow
     await program.start(start_options, override_options=True)
 

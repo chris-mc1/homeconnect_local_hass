@@ -110,6 +110,10 @@ class HCProgram(HCSelect):
     async def async_select_option(self, option: str) -> None:
         selected_program = self._runtime_data.appliance.programs[self._rev_programs[option]]
         if selected_program.execution in (Execution.SELECT_ONLY, Execution.SELECT_AND_START):
-            await select_program(selected_program)
+            await select_program(
+                self._runtime_data.appliance,
+                selected_program,
+                self._runtime_data.program_defaults.get(selected_program.uid, {}),
+            )
         elif selected_program.execution == Execution.START_ONLY:
             await start_program(self._runtime_data.appliance, selected_program)

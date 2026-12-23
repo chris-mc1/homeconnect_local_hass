@@ -5,9 +5,9 @@ from __future__ import annotations
 import contextlib
 import logging
 from copy import deepcopy
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import probatio
 from homeassistant.config_entries import ConfigEntry
@@ -43,7 +43,12 @@ from .const import (
 )
 from .coordinator import HomeConnectCoordinator
 from .entity_descriptions import get_available_entities
-from .helpers import duration_to_seconds, error_decorator, start_program
+from .helpers import (
+    duration_to_seconds,
+    error_decorator,
+    get_program_defaults,
+    start_program,
+)
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant, ServiceCall, ServiceResponse
@@ -73,6 +78,7 @@ class HCData:
     device_info: DeviceInfo
     available_entity_descriptions: _EntityDescriptionsType
     coordinator: HomeConnectCoordinator
+    program_defaults: dict[int, dict[int, Any]] = field(default_factory=dict)
 
 
 @dataclass
@@ -234,6 +240,7 @@ async def async_setup_entry(
         appliance=appliance,
         device_info=device_info,
         available_entity_descriptions=available_entities,
+        program_defaults=get_program_defaults(description),
         coordinator=coordinator,
     )
 
