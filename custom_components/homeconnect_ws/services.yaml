@@ -5,6 +5,14 @@ start_program:
       selector:
         device:
           integration: homeconnect_ws
+    program:
+      required: false
+      selector:
+        text:
+    options:
+      required: false
+      selector:
+        object:
     start_in:
       required: false
       selector:
