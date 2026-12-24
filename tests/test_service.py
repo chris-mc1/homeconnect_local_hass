@@ -85,6 +85,36 @@ async def test_start_program(
     )
 
 
+async def test_start_named_program_with_options(
+    hass: HomeAssistant,
+    mock_appliance: MockAppliance,
+    device_registry: DeviceRegistry,
+) -> None:
+    """Test starting a named program with explicit raw option values."""
+    config_entry = await setup_config_entry(hass, CONFIG_ENTRIES[0])
+    device = device_registry.async_get_device_by_identifier(
+        (DOMAIN, MOCK_AES_DEVICE_ID), config_entry.entry_id
+    )
+
+    await hass.services.async_call(
+        DOMAIN,
+        SERVICE_START_PROGRAM,
+        {
+            ATTR_DEVICE_ID: device.id,
+            "program": "Test.Program.Program1",
+            "options": {"Test.Option1": 3},
+        },
+        blocking=True,
+    )
+    mock_appliance.session.send_sync.assert_awaited_once_with(
+        Message(
+            resource="/ro/activeProgram",
+            action=Action.POST,
+            data={"program": 500, "options": [{"uid": 401, "value": 3}]},
+        )
+    )
+
+
 async def test_set_start_in(
     hass: HomeAssistant,
     mock_appliance: MockAppliance,

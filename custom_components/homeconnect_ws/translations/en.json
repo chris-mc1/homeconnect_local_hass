@@ -3895,6 +3895,14 @@
           "name": "Appliance",
           "description": "The Appliance to start the Program on"
         },
+        "program": {
+          "name": "Program",
+          "description": "Full name of the Program to start. When omitted, the selected Program is started"
+        },
+        "options": {
+          "name": "Program options",
+          "description": "Map of full Option names to raw values. Only these values are sent when this field or Program is provided"
+        },
         "start_in": {
           "name": "Start in",
           "description": "Delay the Program start"
@@ -3969,6 +3977,15 @@
     },
     "no_program_selected": {
       "message": "No Program selected"
+    },
+    "program_unknown": {
+      "message": "Program unknown"
+    },
+    "program_options_invalid": {
+      "message": "Program options must be a mapping of Option names to raw values"
+    },
+    "program_option_unknown": {
+      "message": "Program Option unknown"
     },
     "auth_failed": {
       "message": "Authentication failed"

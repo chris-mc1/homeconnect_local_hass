@@ -110,6 +110,32 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:  # noqa:
         config_entry: HCConfigEntry = async_get_config_entry(hass, DOMAIN, config_entry_id)
         options = {}
         appliance = config_entry.runtime_data.appliance
+        program = appliance.selected_program
+
+        if "program" in call.data:
+            program = appliance.programs.get(call.data["program"])
+            if program is None:
+                raise ServiceValidationError(
+                    translation_domain=DOMAIN,
+                    translation_key="program_unknown",
+                )
+
+        if "options" in call.data:
+            program_options = call.data["options"]
+            if not isinstance(program_options, dict):
+                raise ServiceValidationError(
+                    translation_domain=DOMAIN,
+                    translation_key="program_options_invalid",
+                )
+            for option_name, value in program_options.items():
+                option = appliance.options.get(option_name)
+                if option is None:
+                    raise ServiceValidationError(
+                        translation_domain=DOMAIN,
+                        translation_key="program_option_unknown",
+                    )
+                options[option.uid] = value
+
         if "start_in" in call.data:
             entity = _get_entity_or_raise(
                 appliance, "BSH.Common.Option.StartInRelative", "start_in_not_available"
@@ -122,8 +148,11 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:  # noqa:
             )
             options[entity.uid] = duration_to_seconds(call.data["finish_in"])
 
-        if appliance.selected_program:
-            await appliance.selected_program.start(options)
+        if program:
+            await program.start(
+                options,
+                override_options="program" in call.data or "options" in call.data,
+            )
         else:
             raise ServiceValidationError(
                 translation_domain=DOMAIN,
