@@ -17,7 +17,7 @@ dev = [
     { include-group = "test" },
     "colorlog==6.12.0",
     "homeassistant==2026.12.3",
-    "prek==0.6.1",
+    "prek==0.6.2",
 ]
 lint = ["ruff==0.17.8"]
 test = ["pytest-homeassistant==2026.12.3"]
