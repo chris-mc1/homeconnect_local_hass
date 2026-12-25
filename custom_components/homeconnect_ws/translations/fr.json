@@ -195,6 +195,9 @@
       "switch_refrigerator_door_assistant_freezer": {
         "name": "Assistant de porte du congélateur"
       },
+      "switch_refrigerator_door_assistant_fridge": {
+        "name": "Assistant de porte du réfrigérateur"
+      },
       "switch_refrigeration_light_internal": {
         "name": "Éclairage intérieur"
       },
@@ -218,6 +221,21 @@
       },
       "switch_hob_energy_consumption_indication": {
         "name": "Affichage de la consommation d'énergie"
+      },
+      "switch_eco_dry": {
+        "name": "EcoDry"
+      },
+      "switch_oven_heating_signal": {
+        "name": "Signal de chauffe"
+      },
+      "switch_oven_door_opener_delay": {
+        "name": "Délai d'ouverture de la porte"
+      },
+      "switch_oven_rotary_spit": {
+        "name": "Tournebroche"
+      },
+      "switch_oven_quick_roast": {
+        "name": "Rôtissage rapide"
       }
     },
     "binary_sensor": {
@@ -336,21 +354,21 @@
       "binary_sensor_flexspray_error_blocked": {
         "name": "FlexSpray bloqué",
         "state": {
-          "on": "Inséré",
+          "on": "Problème détecté",
           "off": "OK"
         }
       },
       "binary_sensor_flexspray_error_general": {
         "name": "Erreur FlexSpray",
         "state": {
-          "on": "Inséré",
+          "on": "Problème détecté",
           "off": "OK"
         }
       },
       "binary_sensor_flexspray_error_spray_arm_not_mounted": {
         "name": "Bras d'aspersion non monté",
         "state": {
-          "on": "Inséré",
+          "on": "Problème détecté",
           "off": "OK"
         }
       },
@@ -461,6 +479,12 @@
       },
       "binary_sensor_alarm_clock_elapsed": {
         "name": "Minuterie écoulée"
+      },
+      "binary_sensor_coffeemaker_door": {
+        "name": "Porte"
+      },
+      "binary_sensor_meatprobe_plugged": {
+        "name": "Thermomètre à viande branché"
       }
     },
     "sensor": {
@@ -536,7 +560,7 @@
           "favorite_010": "Favori 10",
           "cooking_common_program_hood_venting": "Ventilation",
           "cooking_common_program_hood_automatic": "Automatique",
-          "cooking_common_program_hood_interval": "Interval",
+          "cooking_common_program_hood_interval": "Ventilation par intervalles",
           "cooking_common_program_hood_delayedshutoff": "Arrêt différé",
           "cooking_hob_program_cookingsensor": "Capteur de cuisson",
           "cooking_hob_program_dish_cookingsensor_beansinpressurecooker": "Capteur de cuisson : haricots en autocuiseur",
@@ -662,9 +686,9 @@
           "cooking_hob_program_dish_fryingsensor_toastingpinenuts": "Capteur de rôtissage : pignons de pin grillés",
           "cooking_hob_program_dish_fryingsensor_tomatosaucewithvegetables": "Capteur de rôtissage : sauce tomate aux légumes",
           "cooking_hob_program_dish_fryingsensor_vienneseschnitzel": "Capteur de rôtissage : escalope viennoise",
-          "cooking_hob_program_fryingsensormode": "Frying sensor mode",
-          "cooking_hob_program_powerlevelmode": "Power level mode",
-          "cooking_hob_program_powermovemode": "Power move mode",
+          "cooking_hob_program_fryingsensormode": "Mode capteur de rôtissage",
+          "cooking_hob_program_powerlevelmode": "Mode niveau de puissance",
+          "cooking_hob_program_powermovemode": "Mode PowerMove",
           "favorite_011": "Favori 11",
           "favorite_012": "Favori 12",
           "favorite_013": "Favori 13",
@@ -685,28 +709,28 @@
           "favorite_028": "Favori 28",
           "favorite_029": "Favori 29",
           "favorite_030": "Favori 30",
-          "cooking_oven_program_heatingmode_bottomheating": "Bottom Heating",
-          "cooking_oven_program_heatingmode_frozenheatupspecial": "CoolStart function",
-          "cooking_oven_program_heatingmode_grillargearea": "Grill, large area",
-          "cooking_oven_program_heatingmode_grillsmallarea": "Grill, small area",
+          "cooking_oven_program_heatingmode_bottomheating": "Chaleur de sole",
+          "cooking_oven_program_heatingmode_frozenheatupspecial": "Fonction CoolStart",
+          "cooking_oven_program_heatingmode_grillargearea": "Gril grande surface",
+          "cooking_oven_program_heatingmode_grillsmallarea": "Gril petite surface",
           "cooking_oven_program_heatingmode_hotair": "Chaleur tournante",
-          "cooking_oven_program_heatingmode_hotaireco": "Hot Air eco",
+          "cooking_oven_program_heatingmode_hotaireco": "Chaleur tournante éco",
           "cooking_oven_program_heatingmode_hotairgrilling": "Gril à chaleur tournante",
           "cooking_oven_program_heatingmode_keepwarm": "Maintien au chaud",
           "cooking_oven_program_heatingmode_pizzasetting": "Fonction pizza",
           "cooking_oven_program_heatingmode_preheatovenware": "Préchauffer le plat",
-          "cooking_oven_program_heatingmode_sabbathprogramme": "Sabbath program",
+          "cooking_oven_program_heatingmode_sabbathprogramme": "Programme Sabbat",
           "cooking_oven_program_heatingmode_slowcook": "Cuisson lente",
           "cooking_oven_program_heatingmode_topbottomheating": "Chaleur voûte et sole",
-          "cooking_oven_program_heatingmode_topbottomheatingeco": "Top/Bottom Heating eco",
+          "cooking_oven_program_heatingmode_topbottomheatingeco": "Chaleur voûte et sole éco",
           "cooking_oven_program_microwave_90watt": "Micro-ondes 90 W",
           "cooking_oven_program_microwave_180watt": "Micro-ondes 180 W",
           "cooking_oven_program_microwave_360watt": "Micro-ondes 360 W",
           "cooking_oven_program_microwave_600watt": "Micro-ondes 600 W",
-          "cooking_oven_program_microwave_max": "Microwave maximaal",
-          "cooking_oven_program_cleaning_drying": "Drying",
+          "cooking_oven_program_microwave_max": "Micro-ondes max",
+          "cooking_oven_program_cleaning_drying": "Nettoyage : séchage",
           "cooking_oven_program_cleaning_easyclean": "Nettoyage : EasyClean",
-          "cooking_oven_program_cleaning_pyrolysis": "Pyrolysis",
+          "cooking_oven_program_cleaning_pyrolysis": "Nettoyage : pyrolyse",
           "cooking_oven_program_dish_automatic_conv_beefroulade": "Auto : paupiettes de bœuf",
           "cooking_oven_program_dish_automatic_conv_belly": "Auto : poitrine",
           "cooking_oven_program_dish_automatic_conv_bonelesslegoflambmedium": "Auto : gigot d'agneau désossé (à point)",
@@ -900,29 +924,29 @@
           "cooking_oven_program_dish_recommendation_swissroll": "Recommandation : gâteau roulé",
           "cooking_oven_program_dish_recommendation_vegetablegratin": "Recommandation : gratin de légumes",
           "cooking_oven_program_dish_recommendation_wholemealbreads": "Recommandation : pains complets",
-          "cooking_oven_program_heatingmode_defrost": "Dégivrage",
+          "cooking_oven_program_heatingmode_defrost": "Décongélation",
           "cooking_oven_program_heatingmode_desiccation": "Dessiccation",
           "cooking_oven_program_heatingmode_proofdough": "Levée de pâte",
           "cooking_oven_program_heatingmode_steamassist": "Assistance vapeur",
           "cooking_oven_program_heatingmode_intensiveheat": "Chaleur intensive",
-          "cooking_oven_program_heatingmode_fullsurfacegrill": "Full surface grill",
+          "cooking_oven_program_heatingmode_fullsurfacegrill": "Gril pleine surface",
           "cooking_oven_program_heatingmode_economygrill": "Gril économique",
           "cooking_oven_program_heatingmode_circuitedgrill": "Gril air pulsé",
           "cooking_oven_program_heatingmode_warmingdrawer": "Tiroir chauffant",
-          "cooking_oven_program_microwave_900watt": "900 watts",
-          "cooking_oven_program_microwave_1000watt": "1000 watts",
+          "cooking_oven_program_microwave_900watt": "Micro-ondes 900 W",
+          "cooking_oven_program_microwave_1000watt": "Micro-ondes 1000 W",
           "cooking_oven_program_subsequentmode_subsequentmicrowavecooking": "Mode suivant : cuisson micro-ondes",
           "cooking_oven_program_subsequentmode_subsequentbrowning": "Mode suivant : dorage",
           "cooking_oven_program_subsequentmode_subsequentkeepwarm": "Mode suivant : maintien au chaud",
           "cooking_oven_program_cleaning_descale": "Nettoyage : détartrage",
-          "cooking_oven_program_cleaning_draining": "Draining",
-          "cooking_oven_program_cleaning_ecolysis": "Ecolysis",
+          "cooking_oven_program_cleaning_draining": "Nettoyage : vidange",
+          "cooking_oven_program_cleaning_ecolysis": "Nettoyage : écolyse",
           "cooking_oven_program_cleaning_flushing": "Nettoyage : rinçage",
-          "cooking_oven_program_cleaningmodes_autosteamcalibration": "Auto steam calibration",
+          "cooking_oven_program_cleaningmodes_autosteamcalibration": "Nettoyage : calibrage automatique de la vapeur",
           "cooking_oven_program_heatingmode_airfry": "Friture à air",
-          "cooking_oven_program_heatingmode_grilllargearea": "Grill, large area",
+          "cooking_oven_program_heatingmode_grilllargearea": "Gril grande surface",
           "cooking_oven_program_heatingmode_hotairgentle": "Air chaud doux",
-          "cooking_oven_program_heatingmode_letrest": "Let rest",
+          "cooking_oven_program_heatingmode_letrest": "Laisser reposer",
           "cooking_oven_program_heatingmode_preheating": "Préchauffage",
           "cooking_oven_program_dish_automatic_conv_bakeditems": "Auto : pâtisseries",
           "cooking_oven_program_dish_automatic_conv_bonedlegoflambmedium": "Auto : gigot d'agneau désossé (à point)",
@@ -936,7 +960,7 @@
           "cooking_oven_program_dish_automatic_conv_steam_bonelesslegoflambwelldone": "Auto vapeur : gigot d'agneau désossé (bien cuit)",
           "cooking_oven_program_dish_automatic_conv_steam_bonelesslegofroevenison": "Auto vapeur : cuissot de chevreuil désossé",
           "cooking_oven_program_dish_automatic_conv_steam_bonelesslegofvenison": "Auto vapeur : cuissot de gibier désossé",
-          "cooking_oven_program_dish_automatic_conv_steam_bonelessporkneckjoint": "Boneless pork neck joint",
+          "cooking_oven_program_dish_automatic_conv_steam_bonelessporkneckjoint": "Auto vapeur : échine de porc désossée",
           "cooking_oven_program_dish_automatic_conv_steam_breastofvealstuffed": "Auto vapeur : poitrine de veau (farcie)",
           "cooking_oven_program_dish_automatic_conv_steam_chickenparts": "Auto vapeur : morceaux de poulet",
           "cooking_oven_program_dish_automatic_conv_steam_fatlessspongecake": "Auto vapeur : génoise sans matière grasse",
@@ -1104,7 +1128,7 @@
           "cooking_oven_program_dish_recommendation_conv_meatprobe_breastofvealstuffed": "Thermomètre à viande : poitrine de veau (farcie)",
           "cooking_oven_program_dish_recommendation_conv_meatprobe_chickenbreastfillet": "Thermomètre à viande : filet de blanc de poulet",
           "cooking_oven_program_dish_recommendation_conv_meatprobe_duckbreast": "Thermomètre à viande : magret de canard",
-          "cooking_oven_program_dish_recommendation_conv_meatprobe_goosebreast": "Goose breast",
+          "cooking_oven_program_dish_recommendation_conv_meatprobe_goosebreast": "Thermomètre à viande : magret d'oie",
           "cooking_oven_program_dish_recommendation_conv_meatprobe_gooselegs": "Thermomètre à viande : cuisses d'oie",
           "cooking_oven_program_dish_recommendation_conv_meatprobe_jointofporkwithcracklingegshoulder": "Thermomètre à viande : rôti de porc avec couenne (épaule)",
           "cooking_oven_program_dish_recommendation_conv_meatprobe_jointofveallean": "Thermomètre à viande : rôti de veau (maigre)",
@@ -1147,7 +1171,7 @@
           "cooking_oven_program_dish_recommendation_conv_steam_halvedchicken": "Recommandation vapeur : demi-poulet",
           "cooking_oven_program_dish_recommendation_conv_steam_lasagnefrozen": "Recommandation vapeur : lasagnes (surgelées)",
           "cooking_oven_program_dish_recommendation_conv_steam_leavenedcake": "Recommandation vapeur : gâteau à pâte levée",
-          "cooking_oven_program_dish_recommendation_conv_steam_partcookedbreadrollsorbaguette": "Part cooked bread rolls or baguette",
+          "cooking_oven_program_dish_recommendation_conv_steam_partcookedbreadrollsorbaguette": "Recommandation vapeur : petits pains ou baguette précuits",
           "cooking_oven_program_dish_recommendation_conv_steam_partcookedrollsorbaguettefrozen": "Recommandation vapeur : petits pains ou baguette précuits (surgelés)",
           "cooking_oven_program_dish_recommendation_conv_steam_potatogratinrawingredients4cmdeep": "Recommandation vapeur : gratin de pommes de terre crues, 4 cm d'épaisseur",
           "cooking_oven_program_dish_recommendation_conv_steam_pretzelsdough": "Recommandation vapeur : bretzels (pâte)",
@@ -1165,7 +1189,7 @@
           "cooking_oven_program_dish_recommendation_conv_steam_yeaststollen": "Recommandation vapeur : stollen à la levure",
           "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_bonelesslegoflambmedium": "Vapeur, thermomètre à viande : gigot d'agneau désossé (à point)",
           "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_bonelesslegoflambwelldone": "Vapeur, thermomètre à viande : gigot d'agneau désossé (bien cuit)",
-          "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_bonelessporkneckjoint": "Boneless pork neck joint",
+          "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_bonelessporkneckjoint": "Vapeur, thermomètre à viande : échine de porc désossée",
           "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_breastofvealstuffed": "Vapeur, thermomètre à viande : poitrine de veau (farcie)",
           "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_duckbreast": "Vapeur, thermomètre à viande : magret de canard",
           "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_filletofpork": "Vapeur, thermomètre à viande : filet de porc",
@@ -1186,7 +1210,7 @@
           "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_sirloinrare": "Vapeur, thermomètre à viande : faux-filet (saignant)",
           "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_smokedporkonthebone": "Vapeur, thermomètre à viande : porc fumé avec os",
           "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_tenderloinmedium": "Vapeur, thermomètre à viande : filet (à point)",
-          "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_turkeybreast": "Turkey breast",
+          "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_turkeybreast": "Vapeur, thermomètre à viande : blanc de dinde",
           "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_turkeythigh": "Vapeur, thermomètre à viande : cuisse de dinde",
           "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_unstuffedchicken": "Vapeur, thermomètre à viande : poulet non farci",
           "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_unstuffedduck": "Vapeur, thermomètre à viande : canard non farci",
@@ -1202,7 +1226,7 @@
           "cooking_oven_program_dish_recommendation_fullsteam_boiledpotatoeswskinmedium": "100 % vapeur : pommes de terre en robe des champs (moyennes)",
           "cooking_oven_program_dish_recommendation_fullsteam_boiledpotatoeswskinsmall": "100 % vapeur : pommes de terre en robe des champs (petites)",
           "cooking_oven_program_dish_recommendation_fullsteam_boiledsausages": "100 % vapeur : saucisses pochées",
-          "cooking_oven_program_dish_recommendation_fullsteam_broccoli": "Broccoli",
+          "cooking_oven_program_dish_recommendation_fullsteam_broccoli": "100 % vapeur : brocolis",
           "cooking_oven_program_dish_recommendation_fullsteam_brownrice": "100 % vapeur : riz complet",
           "cooking_oven_program_dish_recommendation_fullsteam_brusselssprouts": "100 % vapeur : choux de Bruxelles",
           "cooking_oven_program_dish_recommendation_fullsteam_canellinibeanspresoftened": "100 % vapeur : haricots cannellini (trempés)",
@@ -1294,14 +1318,14 @@
           "cooking_oven_program_dish_sousvide_fullsteam_saddleoflamb": "Sous vide : selle d'agneau",
           "cooking_oven_program_dish_sousvide_fullsteam_scallops": "Sous vide : noix de Saint-Jacques",
           "cooking_oven_program_steammodes_defrosting": "Vapeur : décongélation",
-          "cooking_oven_program_steammodes_doughproving": "Dough proving",
-          "cooking_oven_program_steammodes_reheat": "Reheat",
+          "cooking_oven_program_steammodes_doughproving": "Vapeur : levée de pâte",
+          "cooking_oven_program_steammodes_reheat": "Vapeur : réchauffer",
           "cooking_oven_program_steammodes_sousvide": "Vapeur : sous vide",
           "cooking_oven_program_steammodes_steam": "Vapeur",
-          "cooking_oven_program_subsequentmode_continuecooking": "Continue cooking",
+          "cooking_oven_program_subsequentmode_continuecooking": "Mode suivant : prolonger la cuisson",
           "cooking_oven_program_subsequentmode_drying": "Mode suivant : séchage",
-          "cooking_oven_program_subsequentmode_keepwarm": "Keep warm",
-          "cooking_oven_program_subsequentmode_leavetorest": "Leave to rest",
+          "cooking_oven_program_subsequentmode_keepwarm": "Mode suivant : maintien au chaud",
+          "cooking_oven_program_subsequentmode_leavetorest": "Mode suivant : laisser reposer",
           "cooking_oven_program_subsequentmode_startbaking": "Mode suivant : démarrer la cuisson",
           "laundrycare_washer_program_automatic30_auto30_auto30": "Lavage - Automatique doux/30",
           "laundrycare_washer_program_auto60": "Auto 60 °C",
@@ -1312,7 +1336,7 @@
           "laundrycare_washer_program_darkwash_curtains_curtains": "Lavage - Rideaux",
           "laundrycare_washer_program_delicatessilk_delicatessilk_delicatessilk": "Lavage - Délicat/Soie",
           "laundrycare_washer_program_delicatessilk_delicatessilk_delicatessilkmp": "Lavage - Anti Micro-plastique",
-          "laundrycare_washer_program_downduvet_down_down": "Lavage - Down",
+          "laundrycare_washer_program_downduvet_down_down": "Lavage - Duvet",
           "laundrycare_washer_program_drumclean_drumclean_drumclean": "Nettoyage du tambour",
           "laundrycare_washer_program_drumclean_drumclean70_drumclean70": "Nettoyage du tambour",
           "laundrycare_washer_program_easycare_easycare_easycare": "Lavage - Easy Care",
@@ -1339,28 +1363,28 @@
           "laundrycare_common_program_memory6": "Mémoire 6",
           "laundrycare_common_program_memory7": "Mémoire 7",
           "laundrycare_common_program_memory8": "Mémoire 8",
-          "laundrycare_dryer_program_blankets": "Sèchage - Down Wear",
+          "laundrycare_dryer_program_blankets": "Séchage - Vêtements en duvet",
           "laundrycare_dryer_program_businessshirts": "Chemises",
-          "laundrycare_dryer_program_cotton": "Sèchage - Coton",
-          "laundrycare_dryer_program_dessous": "Sèchage - Lingerie",
-          "laundrycare_dryer_program_hygiene": "Sèchage - Hygiène",
-          "laundrycare_dryer_program_inbasket": "Sèchage - Laine en filet",
-          "laundrycare_dryer_program_mix": "Sèchage - Mixed Fabrics",
-          "laundrycare_dryer_program_outdoor": "Sèchage - Outdoor",
-          "laundrycare_dryer_program_pillow": "Sèchage - Duvet",
-          "laundrycare_dryer_program_super40": "Sèchage - Rapide 40min",
-          "laundrycare_dryer_program_synthetic": "Sèchage -  Easy-Care",
+          "laundrycare_dryer_program_cotton": "Séchage - Coton",
+          "laundrycare_dryer_program_dessous": "Séchage - Lingerie",
+          "laundrycare_dryer_program_hygiene": "Séchage - Hygiène",
+          "laundrycare_dryer_program_inbasket": "Séchage - Laine en filet",
+          "laundrycare_dryer_program_mix": "Séchage - Textiles mélangés",
+          "laundrycare_dryer_program_outdoor": "Séchage - Outdoor",
+          "laundrycare_dryer_program_pillow": "Séchage - Couette",
+          "laundrycare_dryer_program_super40": "Séchage - Rapide 40min",
+          "laundrycare_dryer_program_synthetic": "Séchage -  Easy-Care",
           "laundrycare_dryer_program_timecold": "Temps Progr. Froid",
           "laundrycare_dryer_program_timewarm": "Temps Progr. Tiède",
-          "laundrycare_dryer_program_towels": "Sèchage - Serviettes",
-          "laundrycare_dryer_program_shirtsblouses_sportfitness": "Sèchage - Vêtements de sport",
-          "laundrycare_washerdryer_program_towels_towels": "Lavage & sèchage - Towels",
-          "laundrycare_washerdryer_program_cotton_cotton": "Lavage & sèchage - Cotton",
-          "laundrycare_washerdryer_program_mix_mix": "Lavage & sèchage - Mixte",
-          "laundrycare_washerdryer_program_wool_wool": "Lavage & sèchage - Laine",
-          "laundrycare_washerdryer_program_sportfitness_sportfitness": "Lavage & sèchage - Vêtements de sport",
-          "laundrycare_washerdryer_program_washanddry_60": "Lavage & sèchage - 60'",
-          "laundrycare_washerdryer_program_downduvet_down": "Lavage & sèchage - Down",
+          "laundrycare_dryer_program_towels": "Séchage - Serviettes",
+          "laundrycare_dryer_program_shirtsblouses_sportfitness": "Séchage - Vêtements de sport",
+          "laundrycare_washerdryer_program_towels_towels": "Lavage & séchage - Serviettes",
+          "laundrycare_washerdryer_program_cotton_cotton": "Lavage & séchage - Coton",
+          "laundrycare_washerdryer_program_mix_mix": "Lavage & séchage - Mixte",
+          "laundrycare_washerdryer_program_wool_wool": "Lavage & séchage - Laine",
+          "laundrycare_washerdryer_program_sportfitness_sportfitness": "Lavage & séchage - Vêtements de sport",
+          "laundrycare_washerdryer_program_washanddry_60": "Lavage & séchage - 60'",
+          "laundrycare_washerdryer_program_downduvet_down": "Lavage & séchage - Duvet",
           "laundrycare_washer_program_cotton_colour": "Coton couleur",
           "laundrycare_washer_program_cotton_eco4060": "Coton éco 40/60 °C",
           "laundrycare_washer_program_delicatessilk": "Délicat soie",
@@ -1376,7 +1400,7 @@
           "laundrycare_washer_program_easycare_antistainlight_butteroil": "Easy Care – Anti-taches (beurre/huile)",
           "laundrycare_washer_program_easycare_antistainlight_cosmetics": "Easy Care – Anti-taches (cosmétiques)",
           "laundrycare_washer_program_easycare_antistainlight_tea": "Easy Care – Anti-taches (thé)",
-          "consumerproducts_coffeemaker_program_beverage_caffegrande": "Beurre/huile",
+          "consumerproducts_coffeemaker_program_beverage_caffegrande": "Caffè Grande",
           "consumerproducts_coffeemaker_program_beverage_caffelatte": "Caffè Latte",
           "consumerproducts_coffeemaker_program_beverage_cappuccino": "Cappuccino",
           "consumerproducts_coffeemaker_program_beverage_coffee": "Café",
@@ -1673,7 +1697,7 @@
         "name": "Température actuelle{group_name}"
       },
       "sensor_oven_current_meatprobe_temperature": {
-        "name": "Température actuelle de la sonde à viande"
+        "name": "Température actuelle du thermomètre à viande"
       },
       "sensor_heatup_progress": {
         "name": "Progression du chauffage"
@@ -1858,6 +1882,35 @@
       },
       "sensor_machinecare_remaining_runs": {
         "name": "Cycles MachineCare restants"
+      },
+      "sensor_energy_consumed": {
+        "name": "Énergie consommée"
+      },
+      "sensor_water_consumed": {
+        "name": "Eau consommée"
+      },
+      "sensor_laundry_load": {
+        "name": "Charge de linge"
+      },
+      "sensor_laundry_detergent_consumed": {
+        "name": "Lessive consommée"
+      },
+      "sensor_laundry_softener_consumed": {
+        "name": "Adoucissant consommé"
+      },
+      "sensor_laundry_peak_spin_speed": {
+        "name": "Vitesse d'essorage maximale"
+      },
+      "sensor_stopwatch_state": {
+        "name": "État du chronomètre",
+        "state": {
+          "off": "Arrêté",
+          "running": "En cours",
+          "paused": "En pause"
+        }
+      },
+      "sensor_stopwatch_time": {
+        "name": "Temps du chronomètre"
       }
     },
     "select": {
@@ -2033,7 +2086,7 @@
           "favorite_010": "Favori 10",
           "cooking_common_program_hood_venting": "Ventilation",
           "cooking_common_program_hood_automatic": "Automatique",
-          "cooking_common_program_hood_interval": "Interval",
+          "cooking_common_program_hood_interval": "Ventilation par intervalles",
           "cooking_common_program_hood_delayedshutoff": "Arrêt différé",
           "cooking_hob_program_cookingsensor": "Capteur de cuisson",
           "cooking_hob_program_dish_cookingsensor_beansinpressurecooker": "Capteur de cuisson : haricots en autocuiseur",
@@ -2159,9 +2212,9 @@
           "cooking_hob_program_dish_fryingsensor_toastingpinenuts": "Capteur de rôtissage : pignons de pin grillés",
           "cooking_hob_program_dish_fryingsensor_tomatosaucewithvegetables": "Capteur de rôtissage : sauce tomate aux légumes",
           "cooking_hob_program_dish_fryingsensor_vienneseschnitzel": "Capteur de rôtissage : escalope viennoise",
-          "cooking_hob_program_fryingsensormode": "Frying sensor mode",
-          "cooking_hob_program_powerlevelmode": "Power level mode",
-          "cooking_hob_program_powermovemode": "Power move mode",
+          "cooking_hob_program_fryingsensormode": "Mode capteur de rôtissage",
+          "cooking_hob_program_powerlevelmode": "Mode niveau de puissance",
+          "cooking_hob_program_powermovemode": "Mode PowerMove",
           "favorite_011": "Favori 11",
           "favorite_012": "Favori 12",
           "favorite_013": "Favori 13",
@@ -2182,28 +2235,28 @@
           "favorite_028": "Favori 28",
           "favorite_029": "Favori 29",
           "favorite_030": "Favori 30",
-          "cooking_oven_program_heatingmode_bottomheating": "Bottom Heating",
-          "cooking_oven_program_heatingmode_frozenheatupspecial": "CoolStart function",
-          "cooking_oven_program_heatingmode_grillargearea": "Grill, large area",
-          "cooking_oven_program_heatingmode_grillsmallarea": "Grill, small area",
+          "cooking_oven_program_heatingmode_bottomheating": "Chaleur de sole",
+          "cooking_oven_program_heatingmode_frozenheatupspecial": "Fonction CoolStart",
+          "cooking_oven_program_heatingmode_grillargearea": "Gril grande surface",
+          "cooking_oven_program_heatingmode_grillsmallarea": "Gril petite surface",
           "cooking_oven_program_heatingmode_hotair": "Chaleur tournante",
-          "cooking_oven_program_heatingmode_hotaireco": "Hot Air eco",
+          "cooking_oven_program_heatingmode_hotaireco": "Chaleur tournante éco",
           "cooking_oven_program_heatingmode_hotairgrilling": "Gril à chaleur tournante",
           "cooking_oven_program_heatingmode_keepwarm": "Maintien au chaud",
           "cooking_oven_program_heatingmode_pizzasetting": "Fonction pizza",
           "cooking_oven_program_heatingmode_preheatovenware": "Préchauffer le plat",
-          "cooking_oven_program_heatingmode_sabbathprogramme": "Sabbath program",
+          "cooking_oven_program_heatingmode_sabbathprogramme": "Programme Sabbat",
           "cooking_oven_program_heatingmode_slowcook": "Cuisson lente",
           "cooking_oven_program_heatingmode_topbottomheating": "Chaleur voûte et sole",
-          "cooking_oven_program_heatingmode_topbottomheatingeco": "Top/Bottom Heating eco",
+          "cooking_oven_program_heatingmode_topbottomheatingeco": "Chaleur voûte et sole éco",
           "cooking_oven_program_microwave_90watt": "Micro-ondes 90 W",
           "cooking_oven_program_microwave_180watt": "Micro-ondes 180 W",
           "cooking_oven_program_microwave_360watt": "Micro-ondes 360 W",
           "cooking_oven_program_microwave_600watt": "Micro-ondes 600 W",
-          "cooking_oven_program_microwave_max": "Microwave maximaal",
-          "cooking_oven_program_cleaning_drying": "Drying",
+          "cooking_oven_program_microwave_max": "Micro-ondes max",
+          "cooking_oven_program_cleaning_drying": "Nettoyage : séchage",
           "cooking_oven_program_cleaning_easyclean": "Nettoyage : EasyClean",
-          "cooking_oven_program_cleaning_pyrolysis": "Pyrolysis",
+          "cooking_oven_program_cleaning_pyrolysis": "Nettoyage : pyrolyse",
           "cooking_oven_program_dish_automatic_conv_beefroulade": "Auto : paupiettes de bœuf",
           "cooking_oven_program_dish_automatic_conv_belly": "Auto : poitrine",
           "cooking_oven_program_dish_automatic_conv_bonelesslegoflambmedium": "Auto : gigot d'agneau désossé (à point)",
@@ -2397,29 +2450,29 @@
           "cooking_oven_program_dish_recommendation_swissroll": "Recommandation : gâteau roulé",
           "cooking_oven_program_dish_recommendation_vegetablegratin": "Recommandation : gratin de légumes",
           "cooking_oven_program_dish_recommendation_wholemealbreads": "Recommandation : pains complets",
-          "cooking_oven_program_heatingmode_defrost": "Dégivrage",
+          "cooking_oven_program_heatingmode_defrost": "Décongélation",
           "cooking_oven_program_heatingmode_desiccation": "Dessiccation",
           "cooking_oven_program_heatingmode_proofdough": "Levée de pâte",
           "cooking_oven_program_heatingmode_steamassist": "Assistance vapeur",
           "cooking_oven_program_heatingmode_intensiveheat": "Chaleur intensive",
-          "cooking_oven_program_heatingmode_fullsurfacegrill": "Full surface grill",
+          "cooking_oven_program_heatingmode_fullsurfacegrill": "Gril pleine surface",
           "cooking_oven_program_heatingmode_economygrill": "Gril économique",
           "cooking_oven_program_heatingmode_circuitedgrill": "Gril air pulsé",
           "cooking_oven_program_heatingmode_warmingdrawer": "Tiroir chauffant",
-          "cooking_oven_program_microwave_900watt": "900 watts",
-          "cooking_oven_program_microwave_1000watt": "1000 watts",
+          "cooking_oven_program_microwave_900watt": "Micro-ondes 900 W",
+          "cooking_oven_program_microwave_1000watt": "Micro-ondes 1000 W",
           "cooking_oven_program_subsequentmode_subsequentmicrowavecooking": "Mode suivant : cuisson micro-ondes",
           "cooking_oven_program_subsequentmode_subsequentbrowning": "Mode suivant : dorage",
           "cooking_oven_program_subsequentmode_subsequentkeepwarm": "Mode suivant : maintien au chaud",
           "cooking_oven_program_cleaning_descale": "Nettoyage : détartrage",
-          "cooking_oven_program_cleaning_draining": "Draining",
-          "cooking_oven_program_cleaning_ecolysis": "Ecolysis",
+          "cooking_oven_program_cleaning_draining": "Nettoyage : vidange",
+          "cooking_oven_program_cleaning_ecolysis": "Nettoyage : écolyse",
           "cooking_oven_program_cleaning_flushing": "Nettoyage : rinçage",
-          "cooking_oven_program_cleaningmodes_autosteamcalibration": "Auto steam calibration",
+          "cooking_oven_program_cleaningmodes_autosteamcalibration": "Nettoyage : calibrage automatique de la vapeur",
           "cooking_oven_program_heatingmode_airfry": "Friture à air",
-          "cooking_oven_program_heatingmode_grilllargearea": "Grill, large area",
+          "cooking_oven_program_heatingmode_grilllargearea": "Gril grande surface",
           "cooking_oven_program_heatingmode_hotairgentle": "Air chaud doux",
-          "cooking_oven_program_heatingmode_letrest": "Let rest",
+          "cooking_oven_program_heatingmode_letrest": "Laisser reposer",
           "cooking_oven_program_heatingmode_preheating": "Préchauffage",
           "cooking_oven_program_dish_automatic_conv_bakeditems": "Auto : pâtisseries",
           "cooking_oven_program_dish_automatic_conv_bonedlegoflambmedium": "Auto : gigot d'agneau désossé (à point)",
@@ -2433,7 +2486,7 @@
           "cooking_oven_program_dish_automatic_conv_steam_bonelesslegoflambwelldone": "Auto vapeur : gigot d'agneau désossé (bien cuit)",
           "cooking_oven_program_dish_automatic_conv_steam_bonelesslegofroevenison": "Auto vapeur : cuissot de chevreuil désossé",
           "cooking_oven_program_dish_automatic_conv_steam_bonelesslegofvenison": "Auto vapeur : cuissot de gibier désossé",
-          "cooking_oven_program_dish_automatic_conv_steam_bonelessporkneckjoint": "Boneless pork neck joint",
+          "cooking_oven_program_dish_automatic_conv_steam_bonelessporkneckjoint": "Auto vapeur : échine de porc désossée",
           "cooking_oven_program_dish_automatic_conv_steam_breastofvealstuffed": "Auto vapeur : poitrine de veau (farcie)",
           "cooking_oven_program_dish_automatic_conv_steam_chickenparts": "Auto vapeur : morceaux de poulet",
           "cooking_oven_program_dish_automatic_conv_steam_fatlessspongecake": "Auto vapeur : génoise sans matière grasse",
@@ -2601,7 +2654,7 @@
           "cooking_oven_program_dish_recommendation_conv_meatprobe_breastofvealstuffed": "Thermomètre à viande : poitrine de veau (farcie)",
           "cooking_oven_program_dish_recommendation_conv_meatprobe_chickenbreastfillet": "Thermomètre à viande : filet de blanc de poulet",
           "cooking_oven_program_dish_recommendation_conv_meatprobe_duckbreast": "Thermomètre à viande : magret de canard",
-          "cooking_oven_program_dish_recommendation_conv_meatprobe_goosebreast": "Goose breast",
+          "cooking_oven_program_dish_recommendation_conv_meatprobe_goosebreast": "Thermomètre à viande : magret d'oie",
           "cooking_oven_program_dish_recommendation_conv_meatprobe_gooselegs": "Thermomètre à viande : cuisses d'oie",
           "cooking_oven_program_dish_recommendation_conv_meatprobe_jointofporkwithcracklingegshoulder": "Thermomètre à viande : rôti de porc avec couenne (épaule)",
           "cooking_oven_program_dish_recommendation_conv_meatprobe_jointofveallean": "Thermomètre à viande : rôti de veau (maigre)",
@@ -2644,7 +2697,7 @@
           "cooking_oven_program_dish_recommendation_conv_steam_halvedchicken": "Recommandation vapeur : demi-poulet",
           "cooking_oven_program_dish_recommendation_conv_steam_lasagnefrozen": "Recommandation vapeur : lasagnes (surgelées)",
           "cooking_oven_program_dish_recommendation_conv_steam_leavenedcake": "Recommandation vapeur : gâteau à pâte levée",
-          "cooking_oven_program_dish_recommendation_conv_steam_partcookedbreadrollsorbaguette": "Part cooked bread rolls or baguette",
+          "cooking_oven_program_dish_recommendation_conv_steam_partcookedbreadrollsorbaguette": "Recommandation vapeur : petits pains ou baguette précuits",
           "cooking_oven_program_dish_recommendation_conv_steam_partcookedrollsorbaguettefrozen": "Recommandation vapeur : petits pains ou baguette précuits (surgelés)",
           "cooking_oven_program_dish_recommendation_conv_steam_potatogratinrawingredients4cmdeep": "Recommandation vapeur : gratin de pommes de terre crues, 4 cm d'épaisseur",
           "cooking_oven_program_dish_recommendation_conv_steam_pretzelsdough": "Recommandation vapeur : bretzels (pâte)",
@@ -2662,7 +2715,7 @@
           "cooking_oven_program_dish_recommendation_conv_steam_yeaststollen": "Recommandation vapeur : stollen à la levure",
           "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_bonelesslegoflambmedium": "Vapeur, thermomètre à viande : gigot d'agneau désossé (à point)",
           "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_bonelesslegoflambwelldone": "Vapeur, thermomètre à viande : gigot d'agneau désossé (bien cuit)",
-          "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_bonelessporkneckjoint": "Boneless pork neck joint",
+          "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_bonelessporkneckjoint": "Vapeur, thermomètre à viande : échine de porc désossée",
           "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_breastofvealstuffed": "Vapeur, thermomètre à viande : poitrine de veau (farcie)",
           "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_duckbreast": "Vapeur, thermomètre à viande : magret de canard",
           "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_filletofpork": "Vapeur, thermomètre à viande : filet de porc",
@@ -2683,7 +2736,7 @@
           "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_sirloinrare": "Vapeur, thermomètre à viande : faux-filet (saignant)",
           "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_smokedporkonthebone": "Vapeur, thermomètre à viande : porc fumé avec os",
           "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_tenderloinmedium": "Vapeur, thermomètre à viande : filet (à point)",
-          "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_turkeybreast": "Turkey breast",
+          "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_turkeybreast": "Vapeur, thermomètre à viande : blanc de dinde",
           "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_turkeythigh": "Vapeur, thermomètre à viande : cuisse de dinde",
           "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_unstuffedchicken": "Vapeur, thermomètre à viande : poulet non farci",
           "cooking_oven_program_dish_recommendation_conv_steam_meatprobe_unstuffedduck": "Vapeur, thermomètre à viande : canard non farci",
@@ -2699,7 +2752,7 @@
           "cooking_oven_program_dish_recommendation_fullsteam_boiledpotatoeswskinmedium": "100 % vapeur : pommes de terre en robe des champs (moyennes)",
           "cooking_oven_program_dish_recommendation_fullsteam_boiledpotatoeswskinsmall": "100 % vapeur : pommes de terre en robe des champs (petites)",
           "cooking_oven_program_dish_recommendation_fullsteam_boiledsausages": "100 % vapeur : saucisses pochées",
-          "cooking_oven_program_dish_recommendation_fullsteam_broccoli": "Broccoli",
+          "cooking_oven_program_dish_recommendation_fullsteam_broccoli": "100 % vapeur : brocolis",
           "cooking_oven_program_dish_recommendation_fullsteam_brownrice": "100 % vapeur : riz complet",
           "cooking_oven_program_dish_recommendation_fullsteam_brusselssprouts": "100 % vapeur : choux de Bruxelles",
           "cooking_oven_program_dish_recommendation_fullsteam_canellinibeanspresoftened": "100 % vapeur : haricots cannellini (trempés)",
@@ -2791,14 +2844,14 @@
           "cooking_oven_program_dish_sousvide_fullsteam_saddleoflamb": "Sous vide : selle d'agneau",
           "cooking_oven_program_dish_sousvide_fullsteam_scallops": "Sous vide : noix de Saint-Jacques",
           "cooking_oven_program_steammodes_defrosting": "Vapeur : décongélation",
-          "cooking_oven_program_steammodes_doughproving": "Dough proving",
-          "cooking_oven_program_steammodes_reheat": "Reheat",
+          "cooking_oven_program_steammodes_doughproving": "Vapeur : levée de pâte",
+          "cooking_oven_program_steammodes_reheat": "Vapeur : réchauffer",
           "cooking_oven_program_steammodes_sousvide": "Vapeur : sous vide",
           "cooking_oven_program_steammodes_steam": "Vapeur",
-          "cooking_oven_program_subsequentmode_continuecooking": "Continue cooking",
+          "cooking_oven_program_subsequentmode_continuecooking": "Mode suivant : prolonger la cuisson",
           "cooking_oven_program_subsequentmode_drying": "Mode suivant : séchage",
-          "cooking_oven_program_subsequentmode_keepwarm": "Keep warm",
-          "cooking_oven_program_subsequentmode_leavetorest": "Leave to rest",
+          "cooking_oven_program_subsequentmode_keepwarm": "Mode suivant : maintien au chaud",
+          "cooking_oven_program_subsequentmode_leavetorest": "Mode suivant : laisser reposer",
           "cooking_oven_program_subsequentmode_startbaking": "Mode suivant : démarrer la cuisson",
           "laundrycare_washer_program_automatic30_auto30_auto30": "Lavage - Automatique doux/30",
           "laundrycare_washer_program_auto60": "Auto 60 °C",
@@ -2809,7 +2862,7 @@
           "laundrycare_washer_program_darkwash_curtains_curtains": "Lavage - Rideaux",
           "laundrycare_washer_program_delicatessilk_delicatessilk_delicatessilk": "Lavage - Délicat/Soie",
           "laundrycare_washer_program_delicatessilk_delicatessilk_delicatessilkmp": "Lavage - Anti Micro-plastique",
-          "laundrycare_washer_program_downduvet_down_down": "Lavage - Down",
+          "laundrycare_washer_program_downduvet_down_down": "Lavage - Duvet",
           "laundrycare_washer_program_drumclean_drumclean_drumclean": "Nettoyage du tambour",
           "laundrycare_washer_program_drumclean_drumclean70_drumclean70": "Nettoyage du tambour",
           "laundrycare_washer_program_easycare_easycare_easycare": "Lavage - Easy Care",
@@ -2837,28 +2890,28 @@
           "laundrycare_common_program_memory6": "Mémoire 6",
           "laundrycare_common_program_memory7": "Mémoire 7",
           "laundrycare_common_program_memory8": "Mémoire 8",
-          "laundrycare_dryer_program_blankets": "Sèchage - Down Wear",
+          "laundrycare_dryer_program_blankets": "Séchage - Vêtements en duvet",
           "laundrycare_dryer_program_businessshirts": "Chemises",
-          "laundrycare_dryer_program_cotton": "Sèchage - Coton",
-          "laundrycare_dryer_program_dessous": "Sèchage - Lingerie",
-          "laundrycare_dryer_program_hygiene": "Sèchage - Hygiène",
-          "laundrycare_dryer_program_inbasket": "Sèchage - Laine en filet",
-          "laundrycare_dryer_program_mix": "Sèchage - Mixed Fabrics",
-          "laundrycare_dryer_program_outdoor": "Sèchage - Outdoor",
-          "laundrycare_dryer_program_pillow": "Sèchage - Duvet",
-          "laundrycare_dryer_program_super40": "Sèchage - Rapide 40min",
-          "laundrycare_dryer_program_synthetic": "Sèchage -  Easy-Care",
+          "laundrycare_dryer_program_cotton": "Séchage - Coton",
+          "laundrycare_dryer_program_dessous": "Séchage - Lingerie",
+          "laundrycare_dryer_program_hygiene": "Séchage - Hygiène",
+          "laundrycare_dryer_program_inbasket": "Séchage - Laine en filet",
+          "laundrycare_dryer_program_mix": "Séchage - Textiles mélangés",
+          "laundrycare_dryer_program_outdoor": "Séchage - Outdoor",
+          "laundrycare_dryer_program_pillow": "Séchage - Couette",
+          "laundrycare_dryer_program_super40": "Séchage - Rapide 40min",
+          "laundrycare_dryer_program_synthetic": "Séchage -  Easy-Care",
           "laundrycare_dryer_program_timecold": "Temps Progr. Froid",
           "laundrycare_dryer_program_timewarm": "Temps Progr. Tiède",
-          "laundrycare_dryer_program_towels": "Sèchage - Serviettes",
-          "laundrycare_dryer_program_shirtsblouses_sportfitness": "Sèchage - Vêtements de sport",
-          "laundrycare_washerdryer_program_towels_towels": "Lavage & sèchage - Towels",
-          "laundrycare_washerdryer_program_cotton_cotton": "Lavage & sèchage - Cotton",
-          "laundrycare_washerdryer_program_mix_mix": "Lavage & sèchage - Mixte",
-          "laundrycare_washerdryer_program_wool_wool": "Lavage & sèchage - Laine",
-          "laundrycare_washerdryer_program_sportfitness_sportfitness": "Lavage & sèchage - Vêtements de sport",
-          "laundrycare_washerdryer_program_washanddry_60": "Lavage & sèchage - 60'",
-          "laundrycare_washerdryer_program_downduvet_down": "Lavage & sèchage - Down",
+          "laundrycare_dryer_program_towels": "Séchage - Serviettes",
+          "laundrycare_dryer_program_shirtsblouses_sportfitness": "Séchage - Vêtements de sport",
+          "laundrycare_washerdryer_program_towels_towels": "Lavage & séchage - Serviettes",
+          "laundrycare_washerdryer_program_cotton_cotton": "Lavage & séchage - Coton",
+          "laundrycare_washerdryer_program_mix_mix": "Lavage & séchage - Mixte",
+          "laundrycare_washerdryer_program_wool_wool": "Lavage & séchage - Laine",
+          "laundrycare_washerdryer_program_sportfitness_sportfitness": "Lavage & séchage - Vêtements de sport",
+          "laundrycare_washerdryer_program_washanddry_60": "Lavage & séchage - 60'",
+          "laundrycare_washerdryer_program_downduvet_down": "Lavage & séchage - Duvet",
           "laundrycare_washer_program_cotton_colour": "Coton couleur",
           "laundrycare_washer_program_cotton_eco4060": "Coton éco 40/60 °C",
           "laundrycare_washer_program_delicatessilk": "Délicat soie",
@@ -2874,7 +2927,7 @@
           "laundrycare_washer_program_easycare_antistainlight_butteroil": "Easy Care – Anti-taches (beurre/huile)",
           "laundrycare_washer_program_easycare_antistainlight_cosmetics": "Easy Care – Anti-taches (cosmétiques)",
           "laundrycare_washer_program_easycare_antistainlight_tea": "Easy Care – Anti-taches (thé)",
-          "consumerproducts_coffeemaker_program_beverage_caffegrande": "Beurre/huile",
+          "consumerproducts_coffeemaker_program_beverage_caffegrande": "Caffè Grande",
           "consumerproducts_coffeemaker_program_beverage_caffelatte": "Caffè Latte",
           "consumerproducts_coffeemaker_program_beverage_cappuccino": "Cappuccino",
           "consumerproducts_coffeemaker_program_beverage_coffee": "Café",
@@ -3195,7 +3248,7 @@
         }
       },
       "select_laundry_spin_speed_before_drying": {
-        "name": "Vitesse d'essorage avant sèchage",
+        "name": "Vitesse d'essorage avant séchage",
         "state": {
           "off": "Désactivé",
           "rpm400": "400 tpm",
@@ -3226,7 +3279,7 @@
         "state": {
           "shirt1": "Chemise 1",
           "shirt5": "Chemise 5",
-          "business": "Cuisson du pain"
+          "business": "Tenue de ville"
         }
       },
       "select_laundry_idos2_content": {
@@ -3316,7 +3369,7 @@
           "babyfood": "Aliments pour bébé",
           "perspiration": "Transpiration",
           "socks": "Chaussettes",
-          "butteroil": "Tenue de ville",
+          "butteroil": "Beurre/huile",
           "tea": "Thé",
           "tomatosauce": "Sauce tomate",
           "strawberry": "Fraise",
@@ -3374,7 +3427,7 @@
           "automaticoperation": "Fonctionnement automatique",
           "automaticoperationwithmicrowave": "Fonctionnement automatique avec micro-ondes",
           "bakingsensoroperation": "Fonctionnement du capteur pâtisserie",
-          "bottomheating": "Bottom Heating",
+          "bottomheating": "Chaleur de sole",
           "defrosting": "Décongélation",
           "desiccation": "Dessiccation",
           "doughproving": "Levée de pâte",
@@ -3382,7 +3435,7 @@
           "grilllargearea": "Gril grande surface",
           "grillsmallarea": "Gril petite surface",
           "hotair": "Chaleur tournante",
-          "hotaireco": "Chaleur tournante Eco",
+          "hotaireco": "Chaleur tournante éco",
           "hotairgrilling": "Gril à chaleur tournante",
           "intensiveheat": "Chaleur intense",
           "keepwarm": "Maintien au chaud",
@@ -3394,13 +3447,13 @@
           "slowcook": "Cuisson lente",
           "steam": "Vapeur",
           "topbottomheating": "Chaleur voûte et sole",
-          "topbottomheatingeco": "Chaleur voûte et sole Eco",
-          "breadbaking": "Sole",
+          "topbottomheatingeco": "Chaleur voûte et sole éco",
+          "breadbaking": "Cuisson du pain",
           "steamwithsteamset": "Vapeur avec kit vapeur"
         }
       },
       "select_pyrolysis_level": {
-        "name": "Niveau de Pyrolysise",
+        "name": "Niveau de pyrolyse",
         "state": {
           "level01": "Niveau 1",
           "level02": "Niveau 2",
@@ -3450,6 +3503,22 @@
       },
       "select_refrigerator_door_assistant_freezer_force": {
         "name": "Force de l'assistant de porte du congélateur",
+        "state": {
+          "lowforce": "Faible",
+          "middleforce": "Moyen",
+          "highforce": "Élevé"
+        }
+      },
+      "select_refrigerator_door_assistant_fridge_trigger": {
+        "name": "Déclenchement de l'assistant de porte du réfrigérateur",
+        "state": {
+          "push": "Pousser",
+          "pull": "Tirer",
+          "pushpull": "Pousser-tirer"
+        }
+      },
+      "select_refrigerator_door_assistant_fridge_force": {
+        "name": "Force de l'assistant de porte du réfrigérateur",
         "state": {
           "lowforce": "Faible",
           "middleforce": "Moyen",
@@ -3530,6 +3599,143 @@
           "turnofflight": "Éteindre",
           "keeplighton": "Laisser allumé"
         }
+      },
+      "select_laundry_soak_temperature": {
+        "name": "Température de trempage",
+        "state": {
+          "cold": "Froid",
+          "gc20": "20°C",
+          "ulcold": "Ultra froid",
+          "ulwarm": "Ultra tiède",
+          "ulhot": "Ultra chaud",
+          "ulextrahot": "Ultra extra chaud",
+          "gc30": "30°C",
+          "auto": "Auto",
+          "max": "Max",
+          "gc40": "40°C",
+          "gc50": "50°C",
+          "gc60": "60°C",
+          "gc70": "70°C",
+          "gc80": "80°C",
+          "gc90": "90°C"
+        }
+      },
+      "select_interior_light_mode": {
+        "name": "Mode d'éclairage intérieur",
+        "state": {
+          "applianceondooropen": "À l'ouverture de la porte, si l'appareil est allumé",
+          "alwaysondooropen": "Toujours à l'ouverture de la porte"
+        }
+      },
+      "select_oven_meatprobe_temperature": {
+        "name": "Température du thermomètre à viande",
+        "state": {
+          "off": "Désactivé",
+          "30dc": "30 °C",
+          "31dc": "31 °C",
+          "32dc": "32 °C",
+          "33dc": "33 °C",
+          "34dc": "34 °C",
+          "35dc": "35 °C",
+          "36dc": "36 °C",
+          "37dc": "37 °C",
+          "38dc": "38 °C",
+          "39dc": "39 °C",
+          "40dc": "40 °C",
+          "41dc": "41 °C",
+          "42dc": "42 °C",
+          "43dc": "43 °C",
+          "44dc": "44 °C",
+          "45dc": "45 °C",
+          "46dc": "46 °C",
+          "47dc": "47 °C",
+          "48dc": "48 °C",
+          "49dc": "49 °C",
+          "50dc": "50 °C",
+          "51dc": "51 °C",
+          "52dc": "52 °C",
+          "53dc": "53 °C",
+          "54dc": "54 °C",
+          "55dc": "55 °C",
+          "56dc": "56 °C",
+          "57dc": "57 °C",
+          "58dc": "58 °C",
+          "59dc": "59 °C",
+          "60dc": "60 °C",
+          "61dc": "61 °C",
+          "62dc": "62 °C",
+          "63dc": "63 °C",
+          "64dc": "64 °C",
+          "65dc": "65 °C",
+          "66dc": "66 °C",
+          "67dc": "67 °C",
+          "68dc": "68 °C",
+          "69dc": "69 °C",
+          "70dc": "70 °C",
+          "71dc": "71 °C",
+          "72dc": "72 °C",
+          "73dc": "73 °C",
+          "74dc": "74 °C",
+          "75dc": "75 °C",
+          "76dc": "76 °C",
+          "77dc": "77 °C",
+          "78dc": "78 °C",
+          "79dc": "79 °C",
+          "80dc": "80 °C",
+          "81dc": "81 °C",
+          "82dc": "82 °C",
+          "83dc": "83 °C",
+          "84dc": "84 °C",
+          "85dc": "85 °C",
+          "86dc": "86 °C",
+          "87dc": "87 °C",
+          "88dc": "88 °C",
+          "89dc": "89 °C",
+          "90dc": "90 °C",
+          "91dc": "91 °C",
+          "92dc": "92 °C",
+          "93dc": "93 °C",
+          "94dc": "94 °C",
+          "95dc": "95 °C",
+          "96dc": "96 °C",
+          "97dc": "97 °C",
+          "98dc": "98 °C",
+          "99dc": "99 °C"
+        }
+      },
+      "select_cooking_button_tone_type": {
+        "name": "Son des touches",
+        "state": {
+          "off": "Désactivé",
+          "tone01": "Son 1",
+          "tone02": "Son 2"
+        }
+      },
+      "select_oven_idle_screen": {
+        "name": "Écran de veille",
+        "state": {
+          "standard": "Standard",
+          "reduced": "Réduit"
+        }
+      },
+      "select_oven_touchkey_color": {
+        "name": "Couleur des touches tactiles",
+        "state": {
+          "grey": "Gris",
+          "white": "Blanc"
+        }
+      },
+      "select_oven_standby_display": {
+        "name": "Affichage en veille",
+        "state": {
+          "off": "Désactivé",
+          "clock": "Horloge",
+          "clockandlogo": "Horloge et logo",
+          "date": "Date",
+          "dateandlogo": "Date et logo",
+          "clockanddate": "Horloge et date",
+          "clockanddateandlogo": "Horloge, date et logo"
+        }
       }
     },
     "button": {
@@ -3562,6 +3768,21 @@
       },
       "button_water_filter_reset": {
         "name": "Réinitialisation du filtre à eau"
+      },
+      "button_refrigerator_open_door": {
+        "name": "Ouvrir la porte"
+      },
+      "button_acknowledge_alarm": {
+        "name": "Arrêter la minuterie"
+      },
+      "button_oven_acknowledge_alarm": {
+        "name": "Arrêter la minuterie{group_name}"
+      },
+      "button_stopwatch_start_pause_resume": {
+        "name": "Chronomètre"
+      },
+      "button_stopwatch_reset": {
+        "name": "Réinitialisation du chronomètre"
       }
     },
     "number": {
@@ -3627,6 +3848,21 @@
       },
       "number_setting_alarm_clock_groupe": {
         "name": "Minuterie{group_name}"
+      },
+      "number_door_assistant_timeout_freezer": {
+        "name": "Délai de l'assistant de porte du congélateur"
+      },
+      "number_door_assistant_timeout_fridge": {
+        "name": "Délai de l'assistant de porte du réfrigérateur"
+      },
+      "number_oven_meatprobe_temperature": {
+        "name": "Température du thermomètre à viande"
+      },
+      "number_cooking_button_tone_volume": {
+        "name": "Volume du son des touches"
+      },
+      "number_cooking_signal_volume": {
+        "name": "Volume du signal"
       }
     },
     "light": {
@@ -3652,6 +3888,48 @@
     "fan": {
       "fan_hood": {
         "name": "Ventilateur"
+      }
+    },
+    "event": {
+      "event_program": {
+        "name": "Événement du programme",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "program_finished": "Terminé",
+              "program_aborted": "Annulé",
+              "preheat_finished": "Préchauffage terminé",
+              "drying_finished": "Séchage terminé"
+            }
+          }
+        }
+      },
+      "event_favourite_button": {
+        "name": "Touche favorite",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "long_press_end": "Fin d'appui long",
+              "long_press_start": "Début d'appui long",
+              "press_end": "Fin d'appui",
+              "press_start": "Début d'appui"
+            }
+          }
+        }
+      },
+      "event_oven_cavity": {
+        "name": "Événement du four{group_name}",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "program_finished": "Programme terminé",
+              "program_aborted": "Programme annulé",
+              "preheat_finished": "Préchauffage normal terminé",
+              "fast_preheat_finished": "Préchauffage rapide terminé",
+              "alarm_clock_elapsed": "Minuterie écoulée"
+            }
+          }
+        }
       }
     }
   },
@@ -3691,6 +3969,46 @@
           "description": "Définit le temps dans lequel le programme doit se Terminer"
         }
       }
+    },
+    "set_finish_in": {
+      "name": "Définir le délai de fin",
+      "description": "Définit le délai avant la fin",
+      "fields": {
+        "device_id": {
+          "name": "Appareil",
+          "description": "L'appareil sur lequel le délai de fin sera défini"
+        },
+        "finish_in": {
+          "name": "Terminer dans",
+          "description": "Définit le temps dans lequel le programme doit se terminer"
+        }
+      }
+    },
+    "acknowledge_event": {
+      "name": "Acquitter un événement",
+      "description": "Acquitte un événement sur l'appareil",
+      "fields": {
+        "device_id": {
+          "name": "Appareil"
+        },
+        "event": {
+          "name": "Événement",
+          "description": "Le nom de l'événement à acquitter"
+        }
+      }
+    },
+    "reject_event": {
+      "name": "Rejeter un événement",
+      "description": "Rejette un événement sur l'appareil",
+      "fields": {
+        "device_id": {
+          "name": "Appareil"
+        },
+        "event": {
+          "name": "Événement",
+          "description": "Le nom de l'événement à rejeter"
+        }
+      }
     }
   },
   "exceptions": {
@@ -3707,7 +4025,7 @@
       "message": "Aucun programme sélectionné"
     },
     "auth_failed": {
-      "message": "Échec de l'authentification {host}"
+      "message": "Échec de l'authentification"
     },
     "cannot_connect": {
       "message": "Impossible de se connecter à {host}"
@@ -3729,6 +4047,15 @@
     },
     "not_connected": {
       "message": "Le client n'est pas connecté"
+    },
+    "connection_error": {
+      "message": "Erreur de connexion"
+    },
+    "event_unknown": {
+      "message": "Événement inconnu"
+    },
+    "timeout_error": {
+      "message": "L'appareil n'a pas répondu"
     }
   }
 }
