@@ -6,10 +6,14 @@ import logging
 from typing import TYPE_CHECKING
 
 from aiohttp.client_exceptions import ClientConnectionResetError
-from homeassistant.components.sensor import SensorEntity
+from homeassistant.components.sensor import DEVICE_CLASS_UNITS, SensorDeviceClass, SensorEntity
+from homeassistant.components.sensor import DOMAIN as SENSOR_DOMAIN
+from homeassistant.const import UnitOfVolume
+from homeassistant.helpers import entity_registry as er
 from homeconnect_websocket import NotConnectedError
 from propcache.api import cached_property
 
+from .const import DOMAIN
 from .entity import HCEntity
 from .helpers import create_entities
 
@@ -25,12 +29,35 @@ if TYPE_CHECKING:
 PARALLEL_UPDATES = 0
 
 
+def _fix_water_consumed_unit(hass: HomeAssistant, device_id: str) -> None:
+    """
+    Switch an existing water consumed sensor with an invalid unit to litres.
+
+    Home Assistant keeps the unit an entity was registered with, and the UI only
+    offers a unit selection when that unit is valid for the device class.
+    """
+    registry = er.async_get(hass)
+    entity_id = registry.async_get_entity_id(
+        SENSOR_DOMAIN, DOMAIN, f"{device_id}-sensor_water_consumed"
+    )
+    if entity_id is None:
+        return
+    unit = registry.async_get(entity_id).unit_of_measurement
+    if unit not in DEVICE_CLASS_UNITS[SensorDeviceClass.WATER]:
+        registry.async_update_entity_options(
+            entity_id,
+            f"{SENSOR_DOMAIN}.private",
+            {"suggested_unit_of_measurement": UnitOfVolume.LITERS},
+        )
+
+
 async def async_setup_entry(
-    hass: HomeAssistant,  # noqa: ARG001
+    hass: HomeAssistant,
     config_entry: HCConfigEntry,
     async_add_entites: AddEntitiesCallback,
 ) -> None:
     """Set up sensor platform."""
+    _fix_water_consumed_unit(hass, config_entry.runtime_data.appliance.info["deviceID"])
     entities = create_entities(
         {
             "sensor": HCSensor,

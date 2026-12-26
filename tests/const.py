@@ -25,7 +25,13 @@ from custom_components.homeconnect_ws.entity_descriptions import (
 )
 from homeassistant.components.diagnostics import REDACTED
 from homeassistant.components.sensor import SensorDeviceClass
-from homeassistant.const import CONF_DESCRIPTION, CONF_DEVICE_ID, CONF_HOST, CONF_NAME
+from homeassistant.const import (
+    CONF_DESCRIPTION,
+    CONF_DEVICE_ID,
+    CONF_HOST,
+    CONF_NAME,
+    UnitOfVolume,
+)
 from homeconnect_websocket.entities import (
     Access,
     DeviceDescription,
@@ -181,9 +187,11 @@ ENTITY_DESCRIPTIONS: _EntityDescriptionsType = {
             device_class=SensorDeviceClass.ENUM,
         ),
         HCSensorEntityDescription(
-            key="Test.Sensor.ValueFn",
-            name="Sensor.ValueFn",
+            key="sensor_water_consumed",
+            name="Water consumed",
             entity="Test.Sensor",
+            device_class=SensorDeviceClass.WATER,
+            native_unit_of_measurement=UnitOfVolume.LITERS,
             value_fn=lambda entity: entity.value / 1000,
         ),
     ],
