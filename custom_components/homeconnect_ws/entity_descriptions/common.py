@@ -451,8 +451,10 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             key="sensor_water_consumed",
             entity="BSH.Common.Status.Program.All.Water.Consumed",
             device_class=SensorDeviceClass.WATER,
-            native_unit_of_measurement=UnitOfVolume.MILLILITERS,
+            native_unit_of_measurement=UnitOfVolume.LITERS,
+            suggested_display_precision=1,
             state_class=SensorStateClass.TOTAL_INCREASING,
+            value_fn=lambda entity: entity.value / 1000,
         ),
         HCSensorEntityDescription(
             key="sensor_stopwatch_time",

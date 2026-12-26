@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from homeassistant.components.sensor import ATTR_OPTIONS
-from homeassistant.const import ATTR_FRIENDLY_NAME
+from homeassistant.const import ATTR_FRIENDLY_NAME, STATE_UNKNOWN
 
 from . import setup_config_entry
 from .const import CONFIG_ENTRIES
@@ -88,6 +88,39 @@ async def test_update_enum(
 
     state = hass.states.get(entity_id)
     assert state.state == "On"
+
+
+async def test_update_value_fn(
+    hass: HomeAssistant,
+    mock_appliance: MockAppliance,
+    patch_entity_description: None,
+) -> None:
+    """Test updating entity with value_fn."""
+    entity_id = "sensor.fake_brand_homeappliance_sensor_valuefn"
+    await setup_config_entry(hass, CONFIG_ENTRIES[0])
+
+    await mock_appliance.entities["Test.Sensor"].update({"value": 45300})
+    await hass.async_block_till_done()
+
+    state = hass.states.get(entity_id)
+    assert state.state == "45.3"
+
+
+async def test_update_value_fn_none(
+    hass: HomeAssistant,
+    mock_appliance: MockAppliance,
+    patch_entity_description: None,
+) -> None:
+    """Test updating entity with value_fn when the value is None."""
+    entity_id = "sensor.fake_brand_homeappliance_sensor_valuefn"
+    await setup_config_entry(hass, CONFIG_ENTRIES[0])
+
+    await mock_appliance.entities["Test.Sensor"].update({"value": 45300})
+    await mock_appliance.entities["Test.Sensor"].update({"value": None})
+    await hass.async_block_till_done()
+
+    state = hass.states.get(entity_id)
+    assert state.state == STATE_UNKNOWN
 
 
 async def test_update_event(

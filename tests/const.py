@@ -180,6 +180,12 @@ ENTITY_DESCRIPTIONS: _EntityDescriptionsType = {
             entity="Test.Sensor.Enum",
             device_class=SensorDeviceClass.ENUM,
         ),
+        HCSensorEntityDescription(
+            key="Test.Sensor.ValueFn",
+            name="Sensor.ValueFn",
+            entity="Test.Sensor",
+            value_fn=lambda entity: entity.value / 1000,
+        ),
     ],
     "start_button": [
         HCButtonEntityDescription(
