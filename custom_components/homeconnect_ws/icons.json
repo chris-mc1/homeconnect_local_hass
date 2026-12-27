@@ -19,11 +19,9 @@
             "switch_silence_on_demand": {
                 "default": "mdi:volume-off"
             },
-            "switch_extra_dry": {},
             "switch_speed_on_demand": {
                 "default": "mdi:speedometer"
             },
-            "switch_info_light": {},
             "switch_brilliance_dry": {
                 "default": "mdi:shimmer"
             },
@@ -59,8 +57,6 @@
             }
         },
         "binary_sensor": {
-            "connection": {},
-            "binary_sensor_door_state": {},
             "binary_sensor_intensiv_zone_active": {
                 "default": "mdi:arrow-decision"
             },
@@ -73,7 +69,6 @@
             "binary_sensor_pretreatment_active": {
                 "default": "mdi:pot-steam-outline"
             },
-            "binary_sensor_eco_dry_active": {},
             "binary_sensor_aqua_stop": {
                 "default": "mdi:water-check-outline",
                 "state": {
@@ -86,7 +81,6 @@
                     "on": "mdi:water-remove-outline"
                 }
             },
-            "binary_sensor_bean_container_empty": {},
             "binary_remote_start_allowed": {
                 "state": {
                     "on": "mdi:remote",
@@ -164,6 +158,12 @@
                 "state": {
                     "on": "mdi:water-alert"
                 }
+            },
+            "binary_sensor_alarm_clock_elapsed": {
+                "default": "mdi:alarm"
+            },
+            "binary_sensor_oven_alarm_clock_elapsed": {
+                "default": "mdi:alarm"
             }
         },
         "sensor": {
@@ -175,7 +175,7 @@
             },
             "sensor_elapsed_program_time": {
                 "default": "mdi:progress-clock"
-            },            
+            },
             "sensor_program_progress": {
                 "default": "mdi:progress-check"
             },
@@ -191,9 +191,6 @@
             "sensor_program_phase": {
                 "default": "mdi:progress-check"
             },
-            "sensor_active_program": {},
-            "sensor_rinse_aid": {},
-            "sensor_salt": {},
             "sensor_water_tank": {
                 "default": "mdi:water",
                 "state": {
@@ -210,9 +207,6 @@
                     "full": "mdi:tray-alert"
                 }
             },
-            "sensor_start_in": {},
-            "sensor_count_started": {},
-            "sensor_end_trigger": {},
             "sensor_interval_time_off": {
                 "default": "mdi:timer-pause-outline"
             },
@@ -240,9 +234,6 @@
                     "ajar": "mdi:door-open"
                 }
             },
-            "sensor_laundry_spin_speed": {
-                "default": "mdi:office-building-cog"
-            },
             "sensor_estimated_remaining_program_time": {
                 "default": "mdi:progress-clock"
             },
@@ -266,9 +257,6 @@
             },
             "sensor_count_coffee_milk": {
                 "default": "mdi:coffee"
-            },
-            "sensor_count_frothy_milk": {
-                "default": "mdi:cup"
             },
             "sensor_count_frothy_milk": {
                 "default": "mdi:cup"
@@ -299,14 +287,32 @@
             },
             "sensor_coffeemaker_process_phase": {
                 "default": "mdi:state-machine"
+            },
+            "sensor_water_consumed": {
+                "default": "mdi:water"
+            },
+            "sensor_energy_consumed": {
+                "default": "mdi:lightning-bolt"
+            },
+            "sensor_laundry_peak_spin_speed": {
+                "default": "mdi:lightning-bolt"
+            },
+            "sensor_stopwatch_time": {
+                "default": "mdi:timer-outline"
+            },
+            "sensor_stopwatch_state": {
+                "default": "mdi:timer-outline",
+                "state": {
+                    "off": "mdi:timer-off-outline",
+                    "running": "mdi:timer-play-outline",
+                    "paused": "mdi:timer-pause-outline"
+                }
             }
         },
         "select": {
-            "select_drying_assistant_all_programs": {},
             "select_hot_water": {
                 "default": "mdi:water-thermometer-outline"
             },
-            "select_rinse_aid": {},
             "select_sound_level_signal": {
                 "default": "mdi:volume-high",
                 "state": {
@@ -316,7 +322,6 @@
                     "off": "mdi:volume-off"
                 }
             },
-            "select_water_hardness": {},
             "select_shot_count": {
                 "default": "mdi:coffee"
             },
@@ -331,18 +336,15 @@
                     "permanentremotestart": "mdi:remote"
                 }
             },
-            "select_program": {},
             "select_sensitivity_turbidity": {
                 "default": "mdi:water-opacity"
             },
-            "select_eco_as_default": {},
             "select_power_state": {
                 "default": "mdi:power"
             },
             "select_coffee_temperature": {
                 "default": "mdi:thermometer"
             },
-            "select_bean_amount": {},
             "select_beverage_size": {
                 "default": "mdi:resize"
             },
@@ -358,6 +360,9 @@
                     "celsius": "mdi:temperature-celsius",
                     "fahrenheit": "mdi:temperature-fahrenheit"
                 }
+            },
+            "select_interior_light_mode": {
+                "default": "mdi:lightbulb-auto"
             }
         },
         "button": {
@@ -390,10 +395,24 @@
             },
             "button_water_filter_reset": {
                 "default": "mdi:restore"
+            },
+            "button_refrigerator_open_door": {
+                "default": "mdi:door"
+            },
+            "button_acknowledge_alarm": {
+                "default": "mdi:alarm-check"
+            },
+            "button_oven_acknowledge_alarm": {
+                "default": "mdi:alarm-check"
+            },
+            "button_stopwatch_start_pause_resume": {
+                "default": "mdi:timer-outline"
+            },
+            "button_stopwatch_reset": {
+                "default": "mdi:timer-refresh-outline"
             }
         },
         "number": {
-            "number_fill_quantity": {},
             "number_idos1_base_level": {
                 "default": "mdi:tune"
             },
@@ -402,12 +421,35 @@
             },
             "number_light_internal_brightness": {
                 "default": "mdi:lightbulb"
+            },
+            "number_setting_alarm_clock": {
+                "default": "mdi:alarm"
+            },
+            "number_setting_alarm_clock_groupe": {
+                "default": "mdi:alarm"
+            },
+            "number_cooking_button_tone_volume": {
+                "default": "mdi:volume-high"
+            },
+            "number_cooking_signal_volume": {
+                "default": "mdi:volume-high"
+            }
+        },
+        "event": {
+            "event_favourite_button": {
+                "default": "mdi:gesture-tap-button"
             }
         }
     },
     "services": {
         "start_program": {
             "service": "mdi:play"
+        },
+        "acknowledge_event": {
+            "service": "mdi:check-circle-outline"
+        },
+        "reject_event": {
+            "service": "mdi:close-circle-outline"
         }
     }
 }
