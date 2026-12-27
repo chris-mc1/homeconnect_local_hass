@@ -35,6 +35,9 @@
   },
   "entity": {
     "switch": {
+      "switch_time_light": {
+        "name": "TimeLight"
+      },
       "switch_power_state": {
         "name": "Einschalter"
       },
