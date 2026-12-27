@@ -12,6 +12,13 @@
         "title": "Gerät auswählen",
         "description": "Wählen Sie das Gerät aus, das Sie einrichten möchten"
       },
+      "reconfigure": {
+        "title": "Host ändern",
+        "description": "Hostname oder IP-Adresse des Geräts eingeben",
+        "data": {
+          "host": "Host / IP-Adresse"
+        }
+      },
       "host": {
         "title": "Hostnamen eingeben",
         "description": "Versuchen Sie, den Hostnamen oder die IP-Adresse Ihres Geräts manuell einzugeben",
@@ -26,6 +33,7 @@
     },
     "abort": {
       "auth_failed": "Authentifizierung fehlgeschlagen",
+      "reconfigure_successful": "Host geändert",
       "reauth_successful": "Erneute Authentifizierung war erfolgreich",
       "invalid_profile_file": "Profildatei ist ungültig",
       "profile_file_parser_error": "Profildatei ist ungültig: {error}",

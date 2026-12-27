@@ -12,6 +12,13 @@
         "title": "Select your Appliance",
         "description": "Select the Appliance you want to setup"
       },
+      "reconfigure": {
+        "title": "Change Host",
+        "description": "Enter the Appliance Hostname or IP-Address",
+        "data": {
+          "host": "Host / IP-Address"
+        }
+      },
       "host": {
         "title": "Enter Hostname",
         "description": "Try manually entering your Appliance Hostname or IP-Address",
@@ -26,6 +33,7 @@
     },
     "abort": {
       "auth_failed": "Authentication failed",
+      "reconfigure_successful": "Host changed",
       "reauth_successful": "Re-authentication successful",
       "invalid_profile_file": "Profile File is invalid",
       "profile_file_parser_error": "Profile File is invalid: {error}",
