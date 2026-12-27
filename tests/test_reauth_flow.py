@@ -3,54 +3,73 @@
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
+from unittest.mock import ANY
 from uuid import uuid4
 
-from custom_components.homeconnect_ws import config_flow
+import pytest
 from custom_components.homeconnect_ws.const import (
     CONF_AES_IV,
+    CONF_APPLIANCE_INFO,
+    CONF_DESCRIPTION_FILENAME,
+    CONF_FEATURE_FILENAME,
     CONF_FILE,
     CONF_PSK,
     DOMAIN,
 )
+from homeassistant.const import CONF_DESCRIPTION, CONF_DEVICE_ID, CONF_HOST, CONF_NAME
 from homeassistant.data_entry_flow import FlowResultType
 from homeconnect_websocket import AuthenticationError, ConnectionFailedError, ParserError
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
-from . import MockAppliance
-from .const import MOCK_AES_DEVICE_ID, MOCK_AES_DEVICE_INFO
-from .const import MOCK_CONFIG_DATA_1 as MOCK_CONFIG_DATA
+from .const import (
+    DEVICE_DESCRIPTION,
+    MOCK_AES_DEVICE_ID,
+    MOCK_CONFIG_DATA_1,
+    MOCK_CONFIG_DATA_2,
+)
 
 if TYPE_CHECKING:
     from unittest.mock import AsyncMock, MagicMock, Mock
 
-    import pytest
     from homeassistant.core import HomeAssistant
+    from homeconnect_websocket.testutils import MockAppliance
 
 UPLOADED_FILE = str(uuid4())
 
 
+@pytest.mark.parametrize(
+    ("config_entry"),
+    [
+        MockConfigEntry(
+            domain=DOMAIN,
+            data=MOCK_CONFIG_DATA_1,
+            unique_id=MOCK_AES_DEVICE_ID,
+            version=1,
+        ),
+        MockConfigEntry(
+            domain=DOMAIN,
+            data=MOCK_CONFIG_DATA_2,
+            unique_id=MOCK_AES_DEVICE_ID,
+            version=2,
+        ),
+    ],
+)
 async def test_reauth(
+    config_entry: MockConfigEntry,
     hass: HomeAssistant,
     mock_process_profile_file: MagicMock,
-    monkeypatch: pytest.MonkeyPatch,
     mock_setup_entry: AsyncMock,
+    mock_write_file: MagicMock,
     mock_parse_device_description: Mock,
+    patch_create_appliance: Mock,
 ) -> None:
     """Test a reauthentication flow."""
-    appliance = MockAppliance(MOCK_AES_DEVICE_INFO)
-    monkeypatch.setattr(config_flow, "HomeAppliance", appliance)
-
     mock_process_profile_file.return_value[MOCK_AES_DEVICE_ID]["info"]["key"] = "New_AES_PSK_KEY"
     mock_process_profile_file.return_value[MOCK_AES_DEVICE_ID]["info"]["iv"] = "New_AES_IV"
 
-    mock_config = MockConfigEntry(
-        domain=DOMAIN,
-        data=MOCK_CONFIG_DATA,
-        unique_id=MOCK_AES_DEVICE_ID,
-    )
-    mock_config.add_to_hass(hass)
+    config_entry.add_to_hass(hass)
 
-    result = await mock_config.start_reauth_flow(hass)
+    result = await config_entry.start_reauth_flow(hass)
     assert result["type"] is FlowResultType.FORM
     assert result["step_id"] == "upload"
 
@@ -62,13 +81,37 @@ async def test_reauth(
     )
     await hass.async_block_till_done()
 
+    patch_create_appliance.assert_called_once_with(
+        description=DEVICE_DESCRIPTION,
+        host="1.2.3.4",
+        app_id="Test_Device_ID",
+        psk64="New_AES_PSK_KEY",
+        iv64="New_AES_IV",
+        connection_callback=ANY,
+    )
+
+    appliance: MockAppliance = patch_create_appliance.return_value
+    appliance.session._connect.assert_awaited_once()
+    appliance.session._close.assert_awaited_once()
+
+    mock_process_profile_file.assert_called_once_with(ANY, UPLOADED_FILE)
+
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "reauth_successful"
-    assert mock_config.data[CONF_PSK] == "New_AES_PSK_KEY"
-    assert mock_config.data[CONF_AES_IV] == "New_AES_IV"
+    assert config_entry.data[CONF_PSK] == "New_AES_PSK_KEY"
+    assert config_entry.data[CONF_AES_IV] == "New_AES_IV"
+    assert config_entry.data[CONF_HOST] == "1.2.3.4"
+    assert config_entry.data[CONF_DEVICE_ID] == "Test_Device_ID"
+    assert config_entry.data[CONF_NAME] == "Fake_Brand HomeAppliance"
+    if config_entry.version == 1:
+        assert config_entry.data[CONF_DESCRIPTION] == DEVICE_DESCRIPTION
+    else:
+        assert (
+            config_entry.data[CONF_DESCRIPTION_FILENAME] == "Test_Device_ID/DeviceDescription.xml"
+        )
+        assert config_entry.data[CONF_FEATURE_FILENAME] == "Test_Device_ID/FeatureMapping.xml"
+        assert config_entry.data[CONF_APPLIANCE_INFO] == DEVICE_DESCRIPTION["info"]
 
-    appliance._connect.assert_awaited_once()
-    appliance._close.assert_awaited_once()
     mock_setup_entry.assert_awaited_once()
 
 
@@ -77,14 +120,12 @@ async def test_reauth_appliance_not_in_profile(
     mock_process_profile_file: MagicMock,
     mock_setup_entry: AsyncMock,
     monkeypatch: pytest.MonkeyPatch,
+    patch_create_appliance: MockAppliance,
 ) -> None:
     """Test a reauthentication flow when appliance not in profile."""
-    appliance = MockAppliance(MOCK_AES_DEVICE_INFO)
-    monkeypatch.setattr(config_flow, "HomeAppliance", appliance)
-
     mock_config = MockConfigEntry(
         domain=DOMAIN,
-        data=MOCK_CONFIG_DATA,
+        data=MOCK_CONFIG_DATA_1,
         unique_id="other_id",
     )
     mock_config.add_to_hass(hass)
@@ -106,19 +147,17 @@ async def test_reauth_auth_failed_ssl_error(
     mock_setup_entry: AsyncMock,
     monkeypatch: pytest.MonkeyPatch,
     mock_parse_device_description: Mock,
+    mock_appliance: MockAppliance,
 ) -> None:
     """Test a reauthentication flow with ClientConnectorSSLError."""
-    appliance = MockAppliance(MOCK_AES_DEVICE_INFO)
-    monkeypatch.setattr(config_flow, "HomeAppliance", appliance)
-
     mock_config = MockConfigEntry(
         domain=DOMAIN,
-        data=MOCK_CONFIG_DATA,
+        data=MOCK_CONFIG_DATA_1,
         unique_id=MOCK_AES_DEVICE_ID,
     )
     mock_config.add_to_hass(hass)
 
-    appliance._connect.side_effect = AuthenticationError()
+    mock_appliance.session._connect.side_effect = AuthenticationError()
 
     result = await mock_config.start_reauth_flow(hass)
     result = await hass.config_entries.flow.async_configure(
@@ -130,7 +169,7 @@ async def test_reauth_auth_failed_ssl_error(
 
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "auth_failed"
-    appliance._close.assert_awaited_once()
+    mock_appliance.session._close.assert_awaited_once()
     mock_setup_entry.assert_not_awaited()
 
 
@@ -140,19 +179,17 @@ async def test_reauth_connection_failed_timeout(
     mock_setup_entry: AsyncMock,
     monkeypatch: pytest.MonkeyPatch,
     mock_parse_device_description: Mock,
+    mock_appliance: MockAppliance,
 ) -> None:
     """Test a reauthentication flow with TimeoutError."""
-    appliance = MockAppliance(MOCK_AES_DEVICE_INFO)
-    monkeypatch.setattr(config_flow, "HomeAppliance", appliance)
-
     mock_config = MockConfigEntry(
         domain=DOMAIN,
-        data=MOCK_CONFIG_DATA,
+        data=MOCK_CONFIG_DATA_1,
         unique_id=MOCK_AES_DEVICE_ID,
     )
     mock_config.add_to_hass(hass)
 
-    appliance._connect.side_effect = TimeoutError()
+    mock_appliance.session._connect.side_effect = TimeoutError()
 
     result = await mock_config.start_reauth_flow(hass)
     result = await hass.config_entries.flow.async_configure(
@@ -166,7 +203,7 @@ async def test_reauth_connection_failed_timeout(
     assert result["step_id"] == "host"
     assert result["errors"]["base"] == "cannot_connect"
 
-    appliance._close.assert_awaited_once()
+    mock_appliance.session._close.assert_awaited_once()
     hass.config_entries.flow.async_abort(result["flow_id"])
     mock_setup_entry.assert_not_awaited()
 
@@ -177,19 +214,17 @@ async def test_reauth_connection_failed_connection_error(
     mock_setup_entry: AsyncMock,
     monkeypatch: pytest.MonkeyPatch,
     mock_parse_device_description: Mock,
+    mock_appliance: MockAppliance,
 ) -> None:
     """Test a reauthentication flow with ClientConnectionError."""
-    appliance = MockAppliance(MOCK_AES_DEVICE_INFO)
-    monkeypatch.setattr(config_flow, "HomeAppliance", appliance)
-
     mock_config = MockConfigEntry(
         domain=DOMAIN,
-        data=MOCK_CONFIG_DATA,
+        data=MOCK_CONFIG_DATA_1,
         unique_id=MOCK_AES_DEVICE_ID,
     )
     mock_config.add_to_hass(hass)
 
-    appliance._connect.side_effect = ConnectionFailedError()
+    mock_appliance.session._connect.side_effect = ConnectionFailedError()
 
     result = await mock_config.start_reauth_flow(hass)
     result = await hass.config_entries.flow.async_configure(
@@ -203,7 +238,7 @@ async def test_reauth_connection_failed_connection_error(
     assert result["step_id"] == "host"
     assert result["errors"]["base"] == "cannot_connect"
 
-    appliance._close.assert_awaited_once()
+    mock_appliance.session._close.assert_awaited_once()
     hass.config_entries.flow.async_abort(result["flow_id"])
     mock_setup_entry.assert_not_awaited()
 
@@ -216,7 +251,7 @@ async def test_reauth_invalid_config_parser(
     """Test a reauthentication flow with error in config parser."""
     mock_config = MockConfigEntry(
         domain=DOMAIN,
-        data=MOCK_CONFIG_DATA,
+        data=MOCK_CONFIG_DATA_1,
         unique_id=MOCK_AES_DEVICE_ID,
     )
     mock_config.add_to_hass(hass)
@@ -246,7 +281,7 @@ async def test_reauth_invalid_profile_no_info(
 
     mock_config = MockConfigEntry(
         domain=DOMAIN,
-        data=MOCK_CONFIG_DATA,
+        data=MOCK_CONFIG_DATA_1,
         unique_id=MOCK_AES_DEVICE_ID,
     )
     mock_config.add_to_hass(hass)
@@ -274,7 +309,7 @@ async def test_reauth_invalid_profile_info(
 
     mock_config = MockConfigEntry(
         domain=DOMAIN,
-        data=MOCK_CONFIG_DATA,
+        data=MOCK_CONFIG_DATA_1,
         unique_id=MOCK_AES_DEVICE_ID,
     )
     mock_config.add_to_hass(hass)
