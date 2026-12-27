@@ -3,15 +3,17 @@
 from __future__ import annotations
 
 from homeassistant.components.binary_sensor import BinarySensorDeviceClass
+from homeassistant.components.number import NumberDeviceClass
 from homeassistant.components.sensor import (
     SensorDeviceClass,
 )
 from homeassistant.components.switch import SwitchDeviceClass
-from homeassistant.const import EntityCategory
+from homeassistant.const import EntityCategory, UnitOfTime
 
 from .descriptions_definitions import (
     HCBinarySensorEntityDescription,
     HCLightEntityDescription,
+    HCNumberEntityDescription,
     HCSelectEntityDescription,
     HCSensorEntityDescription,
     HCSwitchEntityDescription,
@@ -301,6 +303,22 @@ DISHCARE_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
         HCSensorEntityDescription(
             key="sensor_machinecare_remaining_runs",
             entity="Dishcare.Dishwasher.Status.MachineCareReminder.RemainingProgramRuns",
+        ),
+        HCSensorEntityDescription(
+            key="sensor_silence_on_demand_remaining_time",
+            entity="Dishcare.Dishwasher.Status.SilenceOnDemandRemainingTime",
+            device_class=SensorDeviceClass.DURATION,
+            native_unit_of_measurement=UnitOfTime.SECONDS,
+            suggested_unit_of_measurement=UnitOfTime.MINUTES,
+        ),
+    ],
+    "number": [
+        HCNumberEntityDescription(
+            key="number_silence_on_demand_default_time",
+            entity="Dishcare.Dishwasher.Setting.SilenceOnDemandDefaultTime",
+            entity_category=EntityCategory.CONFIG,
+            device_class=NumberDeviceClass.DURATION,
+            native_unit_of_measurement=UnitOfTime.SECONDS,
         ),
     ],
     "switch": [
