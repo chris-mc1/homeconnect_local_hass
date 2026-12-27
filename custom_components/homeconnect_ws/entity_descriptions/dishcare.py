@@ -364,6 +364,13 @@ DISHCARE_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity_registry_enabled_default=False,
         ),
         HCSwitchEntityDescription(
+            key="switch_time_light",
+            entity="Dishcare.Dishwasher.Setting.TimeLight",
+            device_class=SwitchDeviceClass.SWITCH,
+            entity_category=EntityCategory.CONFIG,
+            value_mapping=("On", "Off"),
+        ),
+        HCSwitchEntityDescription(
             key="switch_half_load",
             entity="Dishcare.Dishwasher.Option.HalfLoad",
             device_class=SwitchDeviceClass.SWITCH,
