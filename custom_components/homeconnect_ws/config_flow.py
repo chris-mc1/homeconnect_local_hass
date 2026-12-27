@@ -13,8 +13,9 @@ from zipfile import ZipFile
 
 import homeassistant.helpers.config_validation as cv
 import probatio
+from homeassistant.components import network
 from homeassistant.components.file_upload import process_uploaded_file
-from homeassistant.config_entries import SOURCE_IGNORE, ConfigFlow
+from homeassistant.config_entries import SOURCE_IGNORE, ConfigEntryState, ConfigFlow
 from homeassistant.const import (
     CONF_DEVICE,
     CONF_DEVICE_ID,
@@ -30,6 +31,7 @@ from homeassistant.helpers.selector import (
     SelectSelectorConfig,
 )
 from homeassistant.helpers.storage import STORAGE_DIR
+from homeassistant.util.network import is_ipv4_address
 from homeconnect_websocket import (
     AuthenticationError,
     ConnectionFailedError,
@@ -370,6 +372,44 @@ class HomeConnectConfigFlow(ConfigFlow, domain=DOMAIN):
 
         return await self.async_step_test_connection()
 
+    async def _async_zeroconf_host(
+        self, info: ZeroconfServiceInfo, entry: HCConfigEntry | None
+    ) -> str | None:
+        """Choose a discovered host or keep the configured one."""
+        current = entry.data.get(CONF_HOST, "") if entry else ""
+        if entry and (
+            entry.source == SOURCE_IGNORE
+            or entry.data.get(CONF_MANUAL_HOST, False)
+            or current in info.addresses
+        ):
+            return None
+
+        if info.ip_address.version == 4:
+            return info.host
+
+        # The most recent announcement may be IPv6 even on an IPv4-only host.
+        families = {
+            address.version
+            for address in await network.async_get_enabled_source_ips(self.hass)
+            if not (address.is_link_local or address.is_unspecified or address.is_loopback)
+        }
+        if 4 in families:
+            for address in info.ip_addresses:
+                if (
+                    address.version == 4
+                    and not address.is_link_local
+                    and not address.is_unspecified
+                ):
+                    return str(address)
+
+        # A lone AAAA record does not mean a working IPv4 address has gone away.
+        if entry and is_ipv4_address(current):
+            if 6 not in families:
+                return None
+            if entry.state is ConfigEntryState.LOADED and entry.runtime_data.coordinator.connected:
+                return None
+        return info.host
+
     async def async_step_zeroconf(self, discovery_info: ZeroconfServiceInfo) -> FlowResult:
         try:
             _LOGGER.debug(
@@ -378,17 +418,9 @@ class HomeConnectConfigFlow(ConfigFlow, domain=DOMAIN):
                 discovery_info.host,
             )
             config_entry = await self.async_set_unique_id(discovery_info.properties["id"])
-            updates = None
-            if (
-                config_entry
-                and not config_entry.data.get(CONF_MANUAL_HOST, False)
-                and config_entry.source != SOURCE_IGNORE
-                and config_entry.data.get(CONF_HOST, "")
-                not in [str(address) for address in discovery_info.ip_addresses]
-            ):
-                updates = {CONF_HOST: str(discovery_info.ip_address)}
-            self._abort_if_unique_id_configured(updates=updates)
-            self.data[CONF_HOST] = str(discovery_info.ip_address)
+            host = await self._async_zeroconf_host(discovery_info, config_entry)
+            self._abort_if_unique_id_configured(updates={CONF_HOST: host} if host else None)
+            self.data[CONF_HOST] = host
             self.data[CONF_NAME] = (
                 f"{discovery_info.properties['brand']} {discovery_info.properties['type']}"
             )

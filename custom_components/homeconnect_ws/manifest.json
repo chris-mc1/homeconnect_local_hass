@@ -2,7 +2,8 @@
   "domain": "homeconnect_ws",
   "name": "Home Connect Local",
   "after_dependencies": [
-    "file_upload"
+    "file_upload",
+    "network"
   ],
   "categories": [
     "appliances_cleaning"
