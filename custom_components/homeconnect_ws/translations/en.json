@@ -488,6 +488,9 @@
       }
     },
     "sensor": {
+      "sensor_silence_on_demand_remaining_time": {
+        "name": "Silence on Demand remaining time"
+      },
       "sensor_remaining_program_time": {
         "name": "Remaining Program Time"
       },
@@ -3739,6 +3742,9 @@
       }
     },
     "number": {
+      "number_silence_on_demand_default_time": {
+        "name": "Silence on Demand duration"
+      },
       "number_fill_quantity": {
         "name": "Fill quantity"
       },
