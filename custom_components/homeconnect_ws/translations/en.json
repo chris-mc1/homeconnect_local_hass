@@ -3996,6 +3996,9 @@
     },
     "timeout_error": {
       "message": "Appliance did not respond"
+    },
+    "power_on_not_supported": {
+      "message": "The appliance can only be switched on at the appliance itself"
     }
   }
 }

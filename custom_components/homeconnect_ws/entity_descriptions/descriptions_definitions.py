@@ -138,7 +138,9 @@ class EntityDescriptions(TypedDict):
     select: list[HCSelectEntityDescription]
     sensor: list[HCSensorEntityDescription]
     start_button: list[HCButtonEntityDescription]
+    start_pause_button: list[HCButtonEntityDescription]
     switch: list[HCSwitchEntityDescription]
+    mains_power_switch: list[HCSwitchEntityDescription]
     wifi: list[HCSensorEntityDescription]
     light: list[HCLightEntityDescription]
     fan: list[HCFanEntityDescription]
@@ -182,6 +184,7 @@ _EntityDescriptionsType = dict[
         "select",
         "sensor",
         "start_button",
+        "start_pause_button",
         "switch",
         "wifi",
         "light",
