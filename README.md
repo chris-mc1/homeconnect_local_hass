@@ -35,6 +35,10 @@ To use this integration, you must first create a Home Connect account and connec
 - Select Appliance: Select the Appliance you want to setup
 - Host / IP-Address: Manually enter your Appliance Hostname or IP-Address
 
+## Cookit recipes
+
+A Bosch Cookit takes recipes via `BSH.Common.Program.GuidedProgram` and the two content options `BSH.Common.Option.Content.SourceId` and `BSH.Common.Option.Content.VariantId`. The current recipe ids are exported as the diagnostic sensors *Content Source ID* and *Content Variant ID* whenever the appliance provides the options, so they can be used in automations (eg. to record which recipe was opened on the appliance).
+
 ## Remove integration
 
 This integration follows standard integration removal, no extra steps are required.

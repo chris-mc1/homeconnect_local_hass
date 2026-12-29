@@ -1327,6 +1327,12 @@
           "poor": "Poor",
           "filled": "Gefüllt"
         }
+      },
+      "sensor_content_source_id": {
+        "name": "Rezept-Quell-ID"
+      },
+      "sensor_content_variant_id": {
+        "name": "Rezept-Varianten-ID"
       }
     },
     "select": {

@@ -145,3 +145,27 @@ async def test_update_active_program(
 
     state = hass.states.get(entity_id)
     assert state.state == "Named Favorite"
+
+
+async def test_content_ids(
+    hass: HomeAssistant,
+    mock_appliance: MockAppliance,
+    patch_entity_description: None,
+) -> None:
+    """Test the recipe content id sensors reflect the current option values."""
+    await setup_config_entry(hass, CONFIG_ENTRIES[0])
+
+    source_id = "0f1d1043-2086-4696-a654-e1d300b6ad80"
+    variant_id = "0d2d3c3e-3f26-4070-88f1-a27e94f8d546"
+    await mock_appliance.entities["BSH.Common.Option.Content.SourceId"].update({"value": source_id})
+    await mock_appliance.entities["BSH.Common.Option.Content.VariantId"].update(
+        {"value": variant_id}
+    )
+    await hass.async_block_till_done()
+
+    source_state = hass.states.get("sensor.fake_brand_homeappliance_content_source_id")
+    assert source_state
+    assert source_state.state == source_id
+    variant_state = hass.states.get("sensor.fake_brand_homeappliance_content_variant_id")
+    assert variant_state
+    assert variant_state.state == variant_id

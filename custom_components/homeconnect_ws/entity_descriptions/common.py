@@ -466,6 +466,16 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             device_class=SensorDeviceClass.ENUM,
             has_state_translation=True,
         ),
+        HCSensorEntityDescription(
+            key="sensor_content_source_id",
+            entity="BSH.Common.Option.Content.SourceId",
+            entity_category=EntityCategory.DIAGNOSTIC,
+        ),
+        HCSensorEntityDescription(
+            key="sensor_content_variant_id",
+            entity="BSH.Common.Option.Content.VariantId",
+            entity_category=EntityCategory.DIAGNOSTIC,
+        ),
     ],
     "start_button": [generate_start_button],
     "switch": [
