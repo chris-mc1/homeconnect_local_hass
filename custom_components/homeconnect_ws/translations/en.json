@@ -3889,7 +3889,7 @@
   "services": {
     "start_program": {
       "name": "Start Program",
-      "description": "Start the selected Program",
+      "description": "Start a Program on the Appliance",
       "fields": {
         "device_id": {
           "name": "Appliance",
@@ -3902,6 +3902,18 @@
         "finish_in": {
           "name": "Finish in",
           "description": "Time the Program should be finished in"
+        },
+        "program": {
+          "name": "Program",
+          "description": "Program name, eg. BSH.Common.Program.GuidedProgram"
+        },
+        "options": {
+          "name": "Options",
+          "description": "Program options by option name"
+        },
+        "select_only": {
+          "name": "Select only",
+          "description": "Only select the Program, do not start it"
         }
       }
     },
@@ -3996,6 +4008,15 @@
     },
     "timeout_error": {
       "message": "Appliance did not respond"
+    },
+    "program_not_available": {
+      "message": "Program is not available on this Appliance"
+    },
+    "option_not_available": {
+      "message": "Option is not available on this Appliance"
+    },
+    "select_only_without_program": {
+      "message": "'select_only' requires a 'program'"
     }
   }
 }
