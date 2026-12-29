@@ -1889,6 +1889,12 @@
       },
       "sensor_stopwatch_time": {
         "name": "Stopwatch time"
+      },
+      "sensor_content_source_id": {
+        "name": "Content Source ID"
+      },
+      "sensor_content_variant_id": {
+        "name": "Content Variant ID"
       }
     },
     "select": {

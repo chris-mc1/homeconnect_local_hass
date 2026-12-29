@@ -173,6 +173,16 @@ ENTITY_DESCRIPTIONS: _EntityDescriptionsType = {
         ),
     ],
     "sensor": [
+        HCSensorEntityDescription(
+            key="sensor_content_source_id",
+            name="Content Source ID",
+            entity="BSH.Common.Option.Content.SourceId",
+        ),
+        HCSensorEntityDescription(
+            key="sensor_content_variant_id",
+            name="Content Variant ID",
+            entity="BSH.Common.Option.Content.VariantId",
+        ),
         HCSensorEntityDescription(key="Test.Sensor", name="Sensor", entity="Test.Sensor"),
         HCSensorEntityDescription(
             key="Test.Sensor.Enum",
@@ -501,6 +511,18 @@ DEVICE_DESCRIPTION = DeviceDescription(
             default=0,
             min=0,
             max=86340,
+        ),
+        EntityDescription(
+            uid=407,
+            name="BSH.Common.Option.Content.SourceId",
+            available=True,
+            access=Access.READ,
+        ),
+        EntityDescription(
+            uid=408,
+            name="BSH.Common.Option.Content.VariantId",
+            available=True,
+            access=Access.READ,
         ),
     ],
     program=[
