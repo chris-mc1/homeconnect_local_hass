@@ -35,6 +35,44 @@ To use this integration, you must first create a Home Connect account and connec
 - Select Appliance: Select the Appliance you want to setup
 - Host / IP-Address: Manually enter your Appliance Hostname or IP-Address
 
+## Actions
+
+### `homeconnect_ws.start_program`
+
+Starts or selects a Program on the Appliance.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `device_id` | yes | The Appliance to write the Program to |
+| `start_in` | no | Delay the Program start |
+| `finish_in` | no | Time the Program should be finished in |
+| `program` | no | Program name, eg. `BSH.Common.Program.GuidedProgram`. Without it the currently selected Program is used |
+| `options` | no | Program options by option name, eg. `BSH.Common.Option.Content.SourceId: <uuid>` |
+| `select_only` | no | Only select the Program, do not start it (requires `program`) |
+
+A named `program` is written with only the given `options`; the already selected Program is started with its whole option set unless `select_only` is used.
+
+Some Appliances refuse to start certain Programs directly, eg. a Cookit expects `BSH.Common.Program.GuidedProgram` to be selected and the start to be confirmed on the Appliance. For those, set `select_only: true`.
+
+```yaml
+action: homeconnect_ws.start_program
+data:
+  device_id: 6c3d4b4e0e0b4c0eb87b0e0e0e0e0e0e0e
+  program: BSH.Common.Program.GuidedProgram
+  select_only: true
+  options:
+    BSH.Common.Option.Content.SourceId: 0f1d1043-2086-4696-a654-e1d300b6ad80
+    BSH.Common.Option.Content.VariantId: 0d2d3c3e-3f26-4070-88f1-a27e94f8d546
+```
+
+### `homeconnect_ws.set_start_in`
+
+Sets the start delay of the selected Program (`device_id`, `start_in`).
+
+### `homeconnect_ws.set_finish_in`
+
+Sets the time the selected Program should be finished in (`device_id`, `finish_in`).
+
 ## Remove integration
 
 This integration follows standard integration removal, no extra steps are required.

@@ -2641,7 +2641,7 @@
   "services": {
     "start_program": {
       "name": "Programm starten",
-      "description": "Startet das ausgewählte Programm",
+      "description": "Programm auf dem Gerät starten",
       "fields": {
         "device_id": {
           "name": "Gerät",
@@ -2654,6 +2654,18 @@
         "finish_in": {
           "name": "Fertig in",
           "description": "Zeit, in der das Programm fertig sein soll"
+        },
+        "program": {
+          "name": "Programm",
+          "description": "Programmname, z. B. BSH.Common.Program.GuidedProgram"
+        },
+        "options": {
+          "name": "Optionen",
+          "description": "Programmoptionen nach Optionsname"
+        },
+        "select_only": {
+          "name": "Nur auswählen",
+          "description": "Programm nur auswählen, nicht starten"
         }
       }
     },
@@ -2674,6 +2686,17 @@
           "description": "Zeit einstellen, in der das Programm fertig sein soll"
         }
       }
+    }
+  },
+  "exceptions": {
+    "program_not_available": {
+      "message": "Programm ist an diesem Gerät nicht verfügbar"
+    },
+    "option_not_available": {
+      "message": "Option ist an diesem Gerät nicht verfügbar"
+    },
+    "select_only_without_program": {
+      "message": "„select_only“ erfordert ein „program“"
     }
   }
 }

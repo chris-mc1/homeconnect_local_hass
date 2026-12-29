@@ -122,13 +122,37 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:  # noqa:
             )
             options[entity.uid] = duration_to_seconds(call.data["finish_in"])
 
-        if appliance.selected_program:
-            await appliance.selected_program.start(options)
-        else:
+        for key, value in call.data.get("options", {}).items():
+            entity = _get_entity_or_raise(appliance, key, "option_not_available")
+            options[entity.uid] = value
+
+        select_only = call.data.get("select_only", False)
+        program_name = call.data.get("program")
+        override_options = program_name is not None
+        if select_only and program_name is None:
             raise ServiceValidationError(
                 translation_domain=DOMAIN,
-                translation_key="no_program_selected",
+                translation_key="select_only_without_program",
             )
+        if program_name is not None:
+            program = appliance.programs.get(program_name)
+            if program is None:
+                raise ServiceValidationError(
+                    translation_domain=DOMAIN,
+                    translation_key="program_not_available",
+                )
+        else:
+            program = appliance.selected_program
+            if program is None:
+                raise ServiceValidationError(
+                    translation_domain=DOMAIN,
+                    translation_key="no_program_selected",
+                )
+
+        if select_only:
+            await program.select(options)
+        else:
+            await program.start(options, override_options=override_options)
 
     @error_decorator
     async def handle_set_start_in(call: ServiceCall) -> ServiceResponse:
