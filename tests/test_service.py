@@ -19,7 +19,7 @@ from homeconnect_websocket import CodeResponsError
 from homeconnect_websocket.message import Action, Message
 
 from . import setup_config_entry
-from .const import CONFIG_ENTRIES
+from .const import CONFIG_ENTRIES, MOCK_AES_DEVICE_ID
 
 if TYPE_CHECKING:
     from unittest.mock import Mock
@@ -54,11 +54,15 @@ async def test_start_program(
     """Test start_program service."""
     await mock_appliance.entities["Test.SelectedProgram"].update({"value": 500})
     config_entry = await setup_config_entry(hass, CONFIG_ENTRIES[0])
+    device = device_registry.async_get_device_by_identifier(
+        (DOMAIN, MOCK_AES_DEVICE_ID), config_entry.entry_id
+    )
+
     await hass.services.async_call(
         DOMAIN,
         SERVICE_START_PROGRAM,
         {
-            ATTR_DEVICE_ID: config_entry.entry_id,
+            ATTR_DEVICE_ID: device.id,
             "start_in": {"hours": 1, "minutes": 10, "seconds": 15},
             "finish_in": {"hours": 1, "minutes": 10, "seconds": 15},
         },
@@ -88,11 +92,15 @@ async def test_set_start_in(
 ) -> None:
     """Test set_start_in service."""
     config_entry = await setup_config_entry(hass, CONFIG_ENTRIES[0])
+    device = device_registry.async_get_device_by_identifier(
+        (DOMAIN, MOCK_AES_DEVICE_ID), config_entry.entry_id
+    )
+
     await hass.services.async_call(
         DOMAIN,
         SERVICE_SET_START_IN,
         {
-            ATTR_DEVICE_ID: config_entry.entry_id,
+            ATTR_DEVICE_ID: device.id,
             "start_in": {"hours": 1, "minutes": 10, "seconds": 15},
         },
         blocking=True,
@@ -114,11 +122,15 @@ async def test_set_finish_in(
 ) -> None:
     """Test set_finish_in service."""
     config_entry = await setup_config_entry(hass, CONFIG_ENTRIES[0])
+    device = device_registry.async_get_device_by_identifier(
+        (DOMAIN, MOCK_AES_DEVICE_ID), config_entry.entry_id
+    )
+
     await hass.services.async_call(
         DOMAIN,
         SERVICE_SET_FINISH_IN,
         {
-            ATTR_DEVICE_ID: config_entry.entry_id,
+            ATTR_DEVICE_ID: device.id,
             "finish_in": {"hours": 1, "minutes": 10, "seconds": 15},
         },
         blocking=True,
@@ -139,11 +151,15 @@ async def test_acknowledge_event(
 ) -> None:
     """Test set_finish_in service."""
     config_entry = await setup_config_entry(hass, CONFIG_ENTRIES[0])
+    device = device_registry.async_get_device_by_identifier(
+        (DOMAIN, MOCK_AES_DEVICE_ID), config_entry.entry_id
+    )
+
     await hass.services.async_call(
         DOMAIN,
         SERVICE_ACKNOWLEDGE_EVENT,
         {
-            ATTR_DEVICE_ID: config_entry.entry_id,
+            ATTR_DEVICE_ID: device.id,
             "event": "Test.Event1",
         },
         blocking=True,
@@ -168,7 +184,7 @@ async def test_acknowledge_event(
             DOMAIN,
             SERVICE_ACKNOWLEDGE_EVENT,
             {
-                ATTR_DEVICE_ID: config_entry.entry_id,
+                ATTR_DEVICE_ID: device.id,
                 "event": "Test.Event1",
             },
             blocking=True,
@@ -181,7 +197,7 @@ async def test_acknowledge_event(
             DOMAIN,
             SERVICE_ACKNOWLEDGE_EVENT,
             {
-                ATTR_DEVICE_ID: config_entry.entry_id,
+                ATTR_DEVICE_ID: device.id,
                 "event": "Test.Not_existing_Event",
             },
             blocking=True,
@@ -195,11 +211,15 @@ async def test_reject_event(
 ) -> None:
     """Test set_finish_in service."""
     config_entry = await setup_config_entry(hass, CONFIG_ENTRIES[0])
+    device = device_registry.async_get_device_by_identifier(
+        (DOMAIN, MOCK_AES_DEVICE_ID), config_entry.entry_id
+    )
+
     await hass.services.async_call(
         DOMAIN,
         SERVICE_REJECT_EVENT,
         {
-            ATTR_DEVICE_ID: config_entry.entry_id,
+            ATTR_DEVICE_ID: device.id,
             "event": "Test.Event1",
         },
         blocking=True,
@@ -224,7 +244,7 @@ async def test_reject_event(
             DOMAIN,
             SERVICE_REJECT_EVENT,
             {
-                ATTR_DEVICE_ID: config_entry.entry_id,
+                ATTR_DEVICE_ID: device.id,
                 "event": "Test.Event1",
             },
             blocking=True,
@@ -237,7 +257,7 @@ async def test_reject_event(
             DOMAIN,
             SERVICE_REJECT_EVENT,
             {
-                ATTR_DEVICE_ID: config_entry.entry_id,
+                ATTR_DEVICE_ID: device.id,
                 "event": "Test.Not_existing_Event",
             },
             blocking=True,

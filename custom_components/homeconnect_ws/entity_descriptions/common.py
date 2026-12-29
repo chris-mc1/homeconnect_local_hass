@@ -125,17 +125,18 @@ def generate_door_state(appliance: HomeAppliance) -> EntityDescriptions:
 
     ## Appliance does not have specific door sensors
     if APPLIANCE_SPECIFIC_DOORS.isdisjoint(appliance.entities):
-        descriptions["binary_sensor"] = [
-            HCBinarySensorEntityDescription(
-                key="binary_sensor_door_state",
-                entity="BSH.Common.Status.DoorState",
-                device_class=BinarySensorDeviceClass.DOOR,
-                value_on={"Open", "Ajar"},
-                value_off={"Closed", "Locked"},
-            )
-        ]
-
         entity = appliance.entities.get("BSH.Common.Status.DoorState")
+        if entity:
+            descriptions["binary_sensor"] = [
+                HCBinarySensorEntityDescription(
+                    key="binary_sensor_door_state",
+                    entity="BSH.Common.Status.DoorState",
+                    device_class=BinarySensorDeviceClass.DOOR,
+                    value_on={"Open", "Ajar"},
+                    value_off={"Closed", "Locked"},
+                    entity_registry_enabled_default=len(entity.enum) <= 2,
+                )
+            ]
         if entity and len(entity.enum) > 2:
             descriptions["sensor"] = [
                 HCSensorEntityDescription(
