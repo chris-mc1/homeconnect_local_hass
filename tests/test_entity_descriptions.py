@@ -27,6 +27,7 @@ from custom_components.homeconnect_ws.entity_descriptions.refrigeration import (
 from custom_components.homeconnect_ws.helpers import merge_dicts
 from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.components.switch import SwitchDeviceClass
+from homeassistant.const import EntityCategory
 from homeconnect_websocket.entities import Access, DeviceDescription, EntityDescription
 
 if TYPE_CHECKING:
@@ -155,6 +156,45 @@ async def test_power_switch(mock_homeconnect_appliance: MockApplianceType) -> No
         device_class=SwitchDeviceClass.SWITCH,
         value_mapping=("Standby", "Off"),
     )
+
+
+async def test_smart_start_switches(mock_homeconnect_appliance: MockApplianceType) -> None:
+    """Test the Smart Start switches are created only if the appliance has Smart Start."""
+    description = DeviceDescription(
+        setting=[
+            EntityDescription(
+                uid=631,
+                name="BSH.Common.Setting.SmartEnergyService.AutoSmartStartEnabled",
+                access=Access.READ_WRITE,
+                available=True,
+            )
+        ],
+        option=[
+            EntityDescription(
+                uid=632,
+                name="BSH.Common.Option.SmartEnergyService.SmartStartEnabled",
+                access=Access.READ_WRITE,
+                available=True,
+            )
+        ],
+    )
+    appliance = await mock_homeconnect_appliance(description=description)
+    assert entity_descriptions.get_available_entities(appliance)["switch"] == [
+        HCSwitchEntityDescription(
+            key="switch_auto_smart_start",
+            entity="BSH.Common.Setting.SmartEnergyService.AutoSmartStartEnabled",
+            device_class=SwitchDeviceClass.SWITCH,
+            entity_category=EntityCategory.CONFIG,
+        ),
+        HCSwitchEntityDescription(
+            key="switch_smart_start",
+            entity="BSH.Common.Option.SmartEnergyService.SmartStartEnabled",
+            device_class=SwitchDeviceClass.SWITCH,
+        ),
+    ]
+
+    appliance = await mock_homeconnect_appliance(description=DeviceDescription())
+    assert entity_descriptions.get_available_entities(appliance)["switch"] == []
 
 
 PROGRAM = DeviceDescription(

@@ -4,6 +4,12 @@
             "switch_power_state": {
                 "default": "mdi:power"
             },
+            "switch_auto_smart_start": {
+                "default": "mdi:clock-start"
+            },
+            "switch_smart_start": {
+                "default": "mdi:clock-start"
+            },
             "switch_hygiene_plus": {
                 "default": "mdi:thermometer-plus"
             },

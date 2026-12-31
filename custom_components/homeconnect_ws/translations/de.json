@@ -77,6 +77,12 @@
       "switch_child_lock": {
         "name": "Kindersicherung"
       },
+      "switch_auto_smart_start": {
+        "name": "Automatischer Smart Start"
+      },
+      "switch_smart_start": {
+        "name": "Smart Start"
+      },
       "switch_door_light_ring": {
         "name": "Tür Ringlicht"
       },

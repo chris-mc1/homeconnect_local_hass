@@ -474,6 +474,17 @@ COMMON_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity="BSH.Common.Setting.ChildLock",
             device_class=SwitchDeviceClass.SWITCH,
         ),
+        HCSwitchEntityDescription(
+            key="switch_auto_smart_start",
+            entity="BSH.Common.Setting.SmartEnergyService.AutoSmartStartEnabled",
+            device_class=SwitchDeviceClass.SWITCH,
+            entity_category=EntityCategory.CONFIG,
+        ),
+        HCSwitchEntityDescription(
+            key="switch_smart_start",
+            entity="BSH.Common.Option.SmartEnergyService.SmartStartEnabled",
+            device_class=SwitchDeviceClass.SWITCH,
+        ),
     ],
     "number": [
         HCNumberEntityDescription(
