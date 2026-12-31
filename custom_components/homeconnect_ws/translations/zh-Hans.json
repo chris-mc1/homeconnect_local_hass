@@ -77,6 +77,12 @@
       "switch_child_lock": {
         "name": "童锁"
       },
+      "switch_auto_smart_start": {
+        "name": "自动 Smart Start"
+      },
+      "switch_smart_start": {
+        "name": "Smart Start"
+      },
       "switch_door_light_ring": {
         "name": "门环形灯"
       },
