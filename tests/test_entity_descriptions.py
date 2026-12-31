@@ -27,6 +27,7 @@ from custom_components.homeconnect_ws.entity_descriptions.refrigeration import (
 from custom_components.homeconnect_ws.helpers import merge_dicts
 from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.components.switch import SwitchDeviceClass
+from homeassistant.const import EntityCategory
 from homeconnect_websocket.entities import Access, DeviceDescription, EntityDescription
 
 if TYPE_CHECKING:
@@ -325,6 +326,33 @@ async def test_event_description(
                 "Test.Event2": "",
                 "Test.Event3_None": "",
             },
+        )
+    ]
+
+
+GAP_ILLUMINATION = DeviceDescription(
+    setting=[
+        EntityDescription(
+            uid=0x5101,
+            name="Dishcare.Dishwasher.Setting.GapIllumination",
+            access=Access.READ_WRITE,
+            available=True,
+        ),
+    ]
+)
+
+
+async def test_gap_illumination(mock_homeconnect_appliance: MockApplianceType) -> None:
+    """Test the dishwasher gap illumination becomes an on/off switch."""
+    appliance = await mock_homeconnect_appliance(description=GAP_ILLUMINATION)
+    switches = entity_descriptions.get_available_entities(appliance)["switch"]
+    assert switches == [
+        HCSwitchEntityDescription(
+            key="switch_gap_illumination",
+            entity="Dishcare.Dishwasher.Setting.GapIllumination",
+            device_class=SwitchDeviceClass.SWITCH,
+            entity_category=EntityCategory.CONFIG,
+            entity_registry_enabled_default=False,
         )
     ]
 
