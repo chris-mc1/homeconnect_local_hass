@@ -20,7 +20,7 @@ dev = [
     "prek==0.6.1",
 ]
 lint = ["ruff==0.17.8"]
-test = ["pytest-homeassistant==2026.12.3"]
+test = ["pytest-homeassistant==2026.12.4"]
 
 [tool.uv]
 constraint-dependencies = ["cffi==2.0.0", "habluetooth==7.2.1"]
