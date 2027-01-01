@@ -2,15 +2,21 @@
 
 from __future__ import annotations
 
+import logging
 from pathlib import Path
 from typing import TYPE_CHECKING
 from unittest.mock import ANY, Mock
 
 import pytest
 from custom_components import homeconnect_ws
+from custom_components.homeconnect_ws import coordinator
 from custom_components.homeconnect_ws.const import DOMAIN
 from homeassistant.config_entries import SOURCE_REAUTH, ConfigEntryState
-from homeconnect_websocket.errors import AuthenticationError
+from homeconnect_websocket.errors import (
+    AuthenticationError,
+    ConnectionFailedError,
+    HCHandshakeError,
+)
 from homeconnect_websocket.session import ConnectionState
 from pytest_homeassistant.common import MockConfigEntry
 
@@ -121,3 +127,44 @@ async def test_reauth_setup(
     await setup_config_entry(hass, config_entry)
 
     assert any(config_entry.async_get_active_flows(hass, {SOURCE_REAUTH}))
+
+
+@pytest.mark.parametrize(
+    ("exception", "expected_errors"),
+    [
+        # Appliance is turned off or unreachable
+        (ConnectionFailedError, 0),
+        # Appliance is reachable, but something is wrong
+        (HCHandshakeError, 1),
+    ],
+)
+async def test_connect_retry_logging(
+    exception: type[Exception],
+    expected_errors: int,
+    hass: HomeAssistant,
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+    patch_create_appliance: Mock,
+) -> None:
+    """Test log level and retry when connecting fails."""
+    caplog.set_level(logging.DEBUG)
+    load_description_mock = Mock(return_value=DEVICE_DESCRIPTION)
+    monkeypatch.setattr(homeconnect_ws, "load_description", load_description_mock)
+    monkeypatch.setattr(coordinator, "INITIAL_RECONNECT_DELAY", 0)
+    appliance: MockAppliance = patch_create_appliance.return_value
+    appliance.session._connect.side_effect = [exception(), exception(), None]
+
+    config_entry = MockConfigEntry(
+        domain=DOMAIN,
+        data=MOCK_CONFIG_DATA,
+        unique_id=MOCK_TLS_DEVICE_ID,
+    )
+    await setup_config_entry(hass, config_entry)
+    await hass.async_block_till_done(wait_background_tasks=True)
+
+    assert appliance.session._connect.await_count == 3
+    assert config_entry.runtime_data.coordinator.connected
+
+    records = [record for record in caplog.records if record.name == coordinator.__name__]
+    assert sum("retrying" in record.getMessage() for record in records) == 2
+    assert sum(record.levelno >= logging.ERROR for record in records) == expected_errors

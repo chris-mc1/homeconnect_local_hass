@@ -94,7 +94,15 @@ class HomeConnectCoordinator[bool](DataUpdateCoordinator):
                     self.connected = True
                     self.async_set_updated_data(None)
                     return
-            except (ConnectionFailedError, HCHandshakeError):
+            except ConnectionFailedError:
+                # Expected while the appliance is turned off, so not an error
+                await self.appliance.close()
+                self.logger.debug(
+                    "Can't connect to %s, retrying", self.config_entry.data[CONF_HOST]
+                )
+                await asyncio.sleep(backoff)
+                backoff = min(backoff * 2, MAX_RECONNECT_DELAY)
+            except HCHandshakeError:
                 await self.appliance.close()
                 msg = f"Can't connect to {self.config_entry.data[CONF_HOST]}, retrying"
                 if first_failure:
