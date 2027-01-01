@@ -237,6 +237,10 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             entity="Refrigeration.Common.Status.Dispenser.IceHopperFull",
         ),
         HCBinarySensorEntityDescription(
+            key="binary_sensor_ice_hopper_presence",
+            entity="Refrigeration.Common.Status.Dispenser.IceHopperPresence",
+        ),
+        HCBinarySensorEntityDescription(
             key="binary_sensor_water_filter_almost_full",
             entity="Refrigeration.Common.Event.Dispenser.WaterFilterAlmostFull",
             entity_category=EntityCategory.DIAGNOSTIC,
