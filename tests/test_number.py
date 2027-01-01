@@ -70,6 +70,12 @@ async def test_update(
     assert state.attributes[ATTR_MAX] == 50
     assert state.attributes[ATTR_STEP] == 5
 
+    await mock_appliance.entities["Test.Number"].update({"stepSize": None})
+    await hass.async_block_till_done()
+
+    state = hass.states.get(entity_id)
+    assert state.attributes[ATTR_STEP] == 1
+
 
 async def test_set_value(
     hass: HomeAssistant,
