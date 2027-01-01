@@ -59,7 +59,7 @@ def generate_internal_light_brightness(
         entity="Refrigeration.Common.Setting.Light.Internal.Brightness",
         native_unit_of_measurement=PERCENTAGE,
         mode=NumberMode.AUTO,
-        step=1,
+        native_step=1,
         entity_registry_enabled_default=not owned_by_light,
     )
 
@@ -316,7 +316,7 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             native_unit_of_measurement=UnitOfTemperature.CELSIUS,
             device_class=NumberDeviceClass.TEMPERATURE,
             mode=NumberMode.AUTO,
-            step=1,
+            native_step=1,
         ),
         HCNumberEntityDescription(
             key="number_setpoint_refrigerator",
@@ -324,7 +324,7 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             native_unit_of_measurement=UnitOfTemperature.CELSIUS,
             device_class=NumberDeviceClass.TEMPERATURE,
             mode=NumberMode.AUTO,
-            step=1,
+            native_step=1,
         ),
         HCNumberEntityDescription(
             key="number_setpoint_freezer",
@@ -332,7 +332,7 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             native_unit_of_measurement=UnitOfTemperature.CELSIUS,
             device_class=NumberDeviceClass.TEMPERATURE,
             mode=NumberMode.AUTO,
-            step=1,
+            native_step=1,
         ),
         HCNumberEntityDescription(
             key="number_setpoint_freezer_fahrenheit",
@@ -341,7 +341,7 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             native_unit_of_measurement=UnitOfTemperature.FAHRENHEIT,
             device_class=NumberDeviceClass.TEMPERATURE,
             mode=NumberMode.AUTO,
-            step=1,
+            native_step=1,
         ),
         HCNumberEntityDescription(
             key="number_setpoint_refrigerator",
@@ -349,7 +349,7 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             native_unit_of_measurement=UnitOfTemperature.CELSIUS,
             device_class=NumberDeviceClass.TEMPERATURE,
             mode=NumberMode.AUTO,
-            step=1,
+            native_step=1,
         ),
         HCNumberEntityDescription(
             key="number_setpoint_refrigerator_fahrenheit",
@@ -358,7 +358,7 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             native_unit_of_measurement=UnitOfTemperature.FAHRENHEIT,
             device_class=NumberDeviceClass.TEMPERATURE,
             mode=NumberMode.AUTO,
-            step=1,
+            native_step=1,
         ),
         # This is only available when the `ChillerCommon.Preset` is `custom`.
         HCNumberEntityDescription(
@@ -368,7 +368,7 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             device_class=NumberDeviceClass.TEMPERATURE,
             entity_registry_enabled_default=False,
             mode=NumberMode.AUTO,
-            step=1,
+            native_step=1,
         ),
         # This is only available when the `ChillerCommon.Preset` is `custom`.
         HCNumberEntityDescription(
@@ -379,7 +379,7 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             device_class=NumberDeviceClass.TEMPERATURE,
             entity_registry_enabled_default=False,
             mode=NumberMode.AUTO,
-            step=1,
+            native_step=1,
         ),
         HCNumberEntityDescription(
             key="number_door_assistant_timeout_freezer",
@@ -388,7 +388,7 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             device_class=NumberDeviceClass.DURATION,
             entity_category=EntityCategory.CONFIG,
             mode=NumberMode.AUTO,
-            step=1,
+            native_step=1,
         ),
         HCNumberEntityDescription(
             key="number_door_assistant_timeout_fridge",
@@ -397,7 +397,7 @@ REFRIGERATION_ENTITY_DESCRIPTIONS: _EntityDescriptionsDefinitionsType = {
             device_class=NumberDeviceClass.DURATION,
             entity_category=EntityCategory.CONFIG,
             mode=NumberMode.AUTO,
-            step=1,
+            native_step=1,
         ),
         generate_internal_light_brightness,
     ],

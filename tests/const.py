@@ -141,7 +141,11 @@ ENTITY_DESCRIPTIONS: _EntityDescriptionsType = {
             options=["Event2", "Event1", "No Event"],
         ),
     ],
-    "number": [HCNumberEntityDescription(key="Test.Number", name="Number", entity="Test.Number")],
+    "number": [
+        HCNumberEntityDescription(
+            key="Test.Number", name="Number", entity="Test.Number", native_step=1
+        )
+    ],
     "program": [
         HCSelectEntityDescription(
             key="Test.SelectedProgram",

@@ -66,7 +66,7 @@ class HCNumber(HCEntity, NumberEntity):
     def native_step(self) -> float | None:
         if hasattr(self._entity, "step") and self._entity.step is not None:
             return self._entity.step
-        return None
+        return self.entity_description.native_step
 
     @error_decorator
     async def async_set_native_value(self, value: float) -> None:
